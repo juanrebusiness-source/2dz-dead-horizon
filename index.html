@@ -1473,6 +1473,264 @@ input[type="text"], select.mc-sel {
   #fuelHud { bottom: calc(168px + var(--safe-b)); }
 }
 
+/* ===== Wild Rift-style arcade HUD ===== */
+#hud .topline, #hud .topbtns { display: none !important; }
+#mmCluster {
+  position: fixed; z-index: 16; pointer-events: none;
+  top: calc(6px + var(--safe-t)); left: calc(6px + var(--safe-l));
+  display: flex; flex-direction: column; gap: 5px; width: 132px;
+}
+#minimap {
+  pointer-events: auto; width: 118px; height: 118px; display: block;
+  border-radius: 16px; border: 2px solid rgba(212, 175, 90, 0.72);
+  background: rgba(8, 12, 16, 0.55); box-shadow: 0 6px 16px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(80, 220, 230, 0.18);
+  cursor: pointer;
+}
+#mmSideBtns {
+  position: absolute; left: 122px; top: 6px; display: flex; flex-direction: column; gap: 6px; pointer-events: auto;
+}
+.mm-round, .rm-btn, .mm-tile, .rad-btn {
+  pointer-events: auto; border: 0; cursor: pointer; color: #f8f1d8;
+  font-family: inherit; font-weight: 800; text-shadow: 0 1px 2px #000;
+}
+.mm-round {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(48,56,68,0.95), rgba(12,14,18,0.92));
+  box-shadow: 0 0 0 1.5px rgba(212,175,90,0.7), 0 3px 8px rgba(0,0,0,0.4);
+  font-size: 12px; line-height: 26px; padding: 0;
+}
+#mmUnder { display: flex; align-items: center; gap: 4px; pointer-events: auto; }
+#dukeChip {
+  min-width: 52px; height: 26px; padding: 0 7px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(10,12,16,0.72); color: #f6d56a; font-size: 11px;
+  box-shadow: 0 0 0 1px rgba(212,175,90,0.45), 0 3px 8px rgba(0,0,0,0.35);
+}
+.mm-tile {
+  width: 26px; height: 26px; border-radius: 7px; font-size: 13px; padding: 0;
+  background: rgba(12,16,22,0.78);
+  box-shadow: 0 0 0 1px rgba(120, 210, 220, 0.35), 0 3px 8px rgba(0,0,0,0.35);
+}
+#statusStrip {
+  position: fixed; z-index: 16; pointer-events: none;
+  top: calc(6px + var(--safe-t)); right: calc(52px + var(--safe-r));
+  display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+  max-width: min(420px, calc(var(--vvw) - 220px));
+  text-shadow: 0 1px 3px rgba(0,0,0,0.85);
+}
+#statusStrip .st-line { display: flex; gap: 8px; align-items: center; justify-content: flex-end; flex-wrap: wrap; font-size: 12px; }
+#statusStrip .st-sub { font-size: 10px; color: #d6dee8; opacity: 0.92; }
+#hudDay { color: #f6d56a; }
+#hudClock { color: #f4f7fb; }
+#statusStrip #btnSpeed { pointer-events: auto; padding: 2px 7px !important; font-size: 10px !important; min-height: 20px; }
+#survPills { display: flex; gap: 5px; justify-content: flex-end; flex-wrap: wrap; }
+.surv-pill {
+  min-width: 72px; height: 16px; border-radius: 999px; position: relative; overflow: hidden;
+  background: rgba(8,10,14,0.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: flex-end; padding: 0 6px;
+  font-size: 9px; color: #fff;
+}
+.surv-pill i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; opacity: 0.88; }
+.surv-pill span { position: relative; z-index: 1; }
+.surv-pill.hp i { background: linear-gradient(90deg, #16a34a, #4ade80); }
+.surv-pill.hunger i { background: linear-gradient(90deg, #b45309, #f59e0b); }
+.surv-pill.water i { background: linear-gradient(90deg, #0369a1, #38bdf8); }
+.surv-pill.armor i { background: linear-gradient(90deg, #64748b, #e2e8f0); }
+.surv-pill.stam i { background: linear-gradient(90deg, #0e7490, #67e8f9); }
+.surv-pill.low { animation: stamPulse 0.7s ease-in-out infinite; }
+@keyframes stamPulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.45); } }
+#rightMenu {
+  position: fixed; z-index: 16; pointer-events: auto;
+  top: calc(78px + var(--safe-t)); right: calc(8px + var(--safe-r));
+  display: flex; flex-direction: column; gap: 6px;
+}
+.rm-btn {
+  position: relative;
+  width: 34px; height: 34px; border-radius: 50%; font-size: 8px; padding: 0; letter-spacing: 0.2px;
+  background: radial-gradient(circle at 35% 28%, rgba(42,48,58,0.94), rgba(10,12,16,0.92));
+  box-shadow: 0 0 0 1.5px rgba(212,175,90,0.62), 0 0 0 3px rgba(56, 189, 248, 0.12), 0 4px 10px rgba(0,0,0,0.4);
+}
+.rm-btn.active { box-shadow: 0 0 0 2px #67e8f9, 0 0 12px rgba(103,232,249,0.45); }
+.rm-btn .badge { top: -3px; right: -3px; min-width: 13px; height: 13px; line-height: 13px; font-size: 9px; }
+#hud .hud-bottom {
+  width: min(430px, calc(var(--vvw) - 250px));
+  max-width: min(430px, calc(var(--vvw) - 250px));
+  bottom: calc(6px + var(--safe-b));
+  gap: 3px;
+}
+#hud #heldName { font-size: 11px; min-height: 14px; text-shadow: 0 1px 3px #000; }
+#vitalBars { display: none; }
+#hud #hotbar, #hotbar {
+  max-width: 100% !important; width: 100%;
+  background: rgba(8,10,14,0.55) !important;
+  border: 1px solid rgba(212,175,90,0.28) !important;
+  border-radius: 10px !important;
+  padding: 3px !important; gap: 3px !important;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35) !important;
+}
+#hud .hb-slot { border-radius: 7px !important; }
+#hud .hb-slot.sel {
+  outline: 2px solid #f6d56a !important;
+  box-shadow: 0 0 10px rgba(246,213,106,0.45) !important;
+}
+#stealthBadge { top: calc(132px + var(--safe-t)); left: calc(8px + var(--safe-l)); }
+#effects { top: calc(78px + var(--safe-t)); right: calc(50px + var(--safe-r)); }
+#waypointHud { top: calc(8px + var(--safe-t)); }
+#fuelHud { left: calc(8px + var(--safe-l)); bottom: calc(58px + var(--safe-b)); }
+#chatLog { bottom: calc(52px + var(--safe-b)); left: calc(148px + var(--safe-l)); width: min(280px, 34vw); }
+#promptEl { bottom: calc(54px + var(--safe-b)); }
+#searchBar, #buildBar { bottom: calc(58px + var(--safe-b)); }
+
+#joyBase {
+  background: rgba(8, 16, 22, 0.28) !important;
+  border: 2px solid rgba(103, 232, 249, 0.55) !important;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.22), inset 0 0 18px rgba(8, 20, 28, 0.35) !important;
+}
+#joyArc {
+  position: absolute; inset: -3px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from var(--joy-ang, 0deg), rgba(34,211,238,0.0) 0 70%, rgba(34,211,238,0.85) 78%, rgba(246,213,106,0.7) 86%, rgba(34,211,238,0) 94%);
+  opacity: 0; transition: opacity 0.08s linear;
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 64%);
+  mask: radial-gradient(circle, transparent 62%, #000 64%);
+}
+#joyBase.tilted #joyArc { opacity: 1; }
+#joyNub {
+  background: radial-gradient(circle at 35% 30%, rgba(186, 250, 255, 0.95), rgba(14, 116, 144, 0.92)) !important;
+  border: 1px solid rgba(255,255,255,0.35) !important;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.55) !important;
+}
+#touch .actpad.radial {
+  position: fixed; pointer-events: none;
+  right: calc(6px + var(--safe-r)); bottom: calc(8px + var(--safe-b));
+  width: 168px; height: 168px; display: block;
+}
+#touch .actpad.radial .rad-btn { position: absolute; pointer-events: auto; }
+#hud #touch .actpad.radial .rad-btn, .rad-btn {
+  border-radius: 50% !important; padding: 0; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 28%, rgba(36,44,56,0.94), rgba(8,10,14,0.92)) !important;
+  border: 0 !important;
+  box-shadow: 0 0 0 2px rgba(212,175,90,0.7), 0 0 0 4px rgba(56,189,248,0.16), 0 5px 12px rgba(0,0,0,0.45) !important;
+  font-size: 16px; color: #f8f1d8;
+}
+#hud #touch .actpad.radial .rad-atk, .rad-atk {
+  width: 74px; height: 74px; right: 4px; bottom: 4px; font-size: 26px;
+  background: radial-gradient(circle at 35% 28%, #3a4658, #12161d) !important;
+  box-shadow: 0 0 0 3px #d4af5a, 0 0 0 6px rgba(56,189,248,0.35), 0 0 18px rgba(56,189,248,0.28), 0 6px 14px rgba(0,0,0,0.5) !important;
+}
+.rad-use { width: 46px; height: 46px; right: 86px; bottom: 18px; }
+.rad-sprint { width: 46px; height: 46px; right: 78px; bottom: 72px; }
+.rad-build { width: 42px; height: 42px; right: 28px; bottom: 86px; font-size: 15px; }
+.rad-sneak { width: 42px; height: 42px; right: 8px; bottom: 86px; font-size: 15px; }
+.rad-ride { width: 42px; height: 42px; right: 108px; bottom: 86px; font-size: 15px; }
+.rad-btn.on, .rad-sprint.on {
+  box-shadow: 0 0 0 2px #67e8f9, 0 0 14px rgba(103,232,249,0.7), 0 0 0 5px rgba(246,213,106,0.35);
+}
+.rad-sprint .stam-ring {
+  position: absolute; inset: -4px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(#67e8f9 calc(var(--stam, 100) * 1%), rgba(255,255,255,0.12) 0);
+  -webkit-mask: radial-gradient(circle, transparent 68%, #000 70%);
+  mask: radial-gradient(circle, transparent 68%, #000 70%);
+}
+#buildTouch.radial-build {
+  position: fixed; pointer-events: none;
+  right: calc(6px + var(--safe-r)); bottom: calc(8px + var(--safe-b));
+  width: 168px; height: 168px; display: none;
+}
+#buildTouch.radial-build:not(.hidden) { display: block; }
+#buildTouch.radial-build button {
+  position: absolute; pointer-events: auto; width: 52px; height: 52px; border-radius: 50%;
+  font-size: 10px; padding: 0;
+}
+#btPlace { right: 8px; bottom: 10px; width: 70px !important; height: 70px !important; font-size: 12px !important; }
+#btUpgrade { right: 86px; bottom: 28px; }
+#btCancel { right: 78px; bottom: 88px; }
+#touch.building .actpad { display: none !important; }
+
+@media (pointer: coarse), (max-width: 900px) {
+  #touch { display: block; }
+  #joyZone { left: calc(4px + var(--safe-l)); bottom: calc(8px + var(--safe-b)); width: 132px; height: 132px; }
+  #joyBase { width: 108px; height: 108px; left: 10px; bottom: 10px; }
+  #hud .hud-bottom { width: min(360px, calc(var(--vvw) - 280px)); max-width: min(360px, calc(var(--vvw) - 280px)); }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  #mmCluster { width: 92px; gap: 3px; top: calc(3px + var(--safe-t)); left: calc(3px + var(--safe-l)); }
+  #minimap { width: 78px; height: 78px; border-radius: 12px; }
+  #mmSideBtns { left: 82px; top: 2px; gap: 4px; }
+  .mm-round, .mm-tile { width: 22px; height: 22px; font-size: 11px; line-height: 22px; }
+  #dukeChip { height: 22px; min-width: 44px; font-size: 10px; padding: 0 5px; }
+  #statusStrip { right: calc(40px + var(--safe-r)); max-width: calc(var(--vvw) - 180px); gap: 2px; }
+  #statusStrip .st-line { font-size: 10px; gap: 5px; }
+  #statusStrip .st-sub { font-size: 9px; }
+  #hudEnv { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .surv-pill { min-width: 58px; height: 13px; font-size: 8px; }
+  #rightMenu { top: calc(52px + var(--safe-t)); gap: 4px; }
+  .rm-btn { width: 26px; height: 26px; font-size: 12px; }
+  #hud .hud-bottom {
+    width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 310px);
+    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 310px);
+    bottom: calc(3px + var(--safe-b));
+  }
+  #rightMenu {
+    top: calc(64px + var(--safe-t));
+    right: calc(6px + var(--safe-r));
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    width: 132px;
+    gap: 3px;
+  }
+  #hud #heldName { display: none; }
+  #hud .hb-slot { height: 30px; }
+  #joyZone { width: 92px; height: 92px; }
+  #joyBase { width: 78px; height: 78px; left: 6px; bottom: 6px; }
+  #joyNub { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+  #touch .actpad.radial, #buildTouch.radial-build { width: 128px; height: 128px; }
+  .rad-atk { width: 56px; height: 56px; font-size: 20px; }
+  .rad-use, .rad-sprint { width: 36px; height: 36px; font-size: 13px; }
+  .rad-build, .rad-sneak, .rad-ride { width: 32px; height: 32px; font-size: 12px; }
+  .rad-use { right: 64px; bottom: 12px; }
+  .rad-sprint { right: 58px; bottom: 52px; }
+  .rad-build { right: 22px; bottom: 64px; }
+  .rad-sneak { right: 4px; bottom: 64px; }
+  .rad-ride { right: 82px; bottom: 64px; }
+  #btPlace { width: 54px !important; height: 54px !important; }
+  #btUpgrade, #btCancel { width: 40px; height: 40px; }
+  #stealthBadge { top: calc(90px + var(--safe-t)); font-size: 9px; }
+  #effects { top: calc(52px + var(--safe-t)); }
+  #chatLog { display: none; }
+  #promptEl, #searchBar, #buildBar { top: calc(36px + var(--safe-t)); bottom: auto; }
+  #fuelHud { bottom: calc(40px + var(--safe-b)); left: calc(98px + var(--safe-l)); }
+}
+@media (orientation: landscape) and (max-height: 480px) and (max-width: 720px) {
+  #hud .hud-bottom {
+    width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 300px);
+    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 300px);
+  }
+  #statusStrip { max-width: calc(var(--vvw) - 160px); }
+}
+@media (orientation: portrait) and (max-width: 430px) {
+  #mmCluster { width: 108px; }
+  #minimap { width: 96px; height: 96px; }
+  #mmSideBtns { left: 100px; }
+  #statusStrip { right: calc(8px + var(--safe-r)); max-width: calc(var(--vvw) - 150px); }
+  #statusStrip .st-line { font-size: 10px; gap: 5px; }
+  #survPills { max-width: 210px; }
+  .surv-pill { min-width: 62px; }
+  #rightMenu { top: calc(148px + var(--safe-t)); }
+  .rm-btn { width: 30px; height: 30px; font-size: 8px; }
+  #hud .hud-bottom {
+    width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 16px);
+    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 16px);
+    bottom: calc(186px + var(--safe-b));
+  }
+  #joyZone { bottom: calc(8px + var(--safe-b)); }
+  #touch .actpad.radial, #buildTouch.radial-build { bottom: calc(8px + var(--safe-b)); }
+  #promptEl { bottom: calc(224px + var(--safe-b)); }
+  #fuelHud { bottom: calc(224px + var(--safe-b)); }
+  #chatLog { bottom: calc(224px + var(--safe-b)); left: calc(8px + var(--safe-l)); width: calc(100vw - 16px); }
+  #stealthBadge { top: calc(118px + var(--safe-t)); }
+}
+
 </style>
 </head>
 <body>
@@ -1550,28 +1808,47 @@ input[type="text"], select.mc-sel {
 <!-- IN-GAME HUD -->
 <div id="gameScreen" class="hidden">
   <div id="hud">
-    <div class="topline">
-      <div class="pill">
+    <div id="mmCluster">
+      <canvas id="minimap" width="148" height="148" title="World Map"></canvas>
+      <div id="mmSideBtns">
+        <button id="btnMenu" class="mm-round" title="Settings / Pause">⚙</button>
+        <button id="btnMute" class="mm-round" title="Mute / Audio">♪</button>
+      </div>
+      <div id="mmUnder">
+        <div id="dukeChip" title="Duke's Tokens">◆ <span id="hudDukes">0</span></div>
+        <button class="mm-tile" data-panel="craft" title="Craft (V)">⚒</button>
+        <button class="mm-tile" data-panel="bag" title="Bag (I)">🎒</button>
+      </div>
+    </div>
+    <div id="statusStrip">
+      <div class="st-line">
         <span id="hudDay">Day 1</span>
         <span id="hudClock">☀ 08:00</span>
         <span id="hudCycle" class="cyc-day">WALKERS</span>
+        <span id="hudKills">Kills 0</span>
+        <button id="btnSpeed" class="mc-btn pe">1x</button>
+        <span id="saveInd"></span>
+      </div>
+      <div class="st-line st-sub">
         <span id="hudEnv">PINE FOREST · clear · 70°F</span>
         <span id="hudGS" class="gs-tag">GS 2</span>
-        <span id="hudKills">Kills 0</span>
       </div>
-      <button id="btnSpeed" class="mc-btn pe" style="padding:4px 7px;font-size:11px;">1x</button>
+      <div id="survPills">
+        <div class="surv-pill hp" id="pillHp"><i id="hpFill"></i><span id="hpNum">100/100</span></div>
+        <div class="surv-pill hunger" id="pillHunger"><i id="hungerFill"></i><span id="hungerNum">100</span></div>
+        <div class="surv-pill water" id="pillWater"><i id="waterFill"></i><span id="waterNum">100</span></div>
+        <div class="surv-pill armor" id="pillArmor"><i id="armorFill"></i><span id="armorNum">0</span></div>
+        <div class="surv-pill stam" id="pillStam"><i id="stamFill"></i><span id="stamNum">100</span></div>
+      </div>
     </div>
-    <div class="topbtns pe">
-      <button class="mc-btn icon-btn" data-panel="char" id="btnChar" title="Character (P)">CHR<small>P</small></button>
-      <button class="mc-btn icon-btn" data-panel="bag" id="btnBag" title="Inventory (I / Tab)">BAG<small>I</small></button>
-      <button class="mc-btn icon-btn" data-panel="craft" title="Crafting (C)">CR<small>C</small></button>
-      <button class="mc-btn icon-btn" data-panel="build" title="Building (B)">BLD<small>B</small></button>
-      <button class="mc-btn icon-btn" data-panel="skills" id="btnSkills" title="Skills (K)">SK<small>K</small></button>
-      <button class="mc-btn icon-btn" data-panel="trader" id="btnTrader" title="Trader &amp; Quests (T)">TR<small>T</small></button>
-      <button class="mc-btn icon-btn" id="btnMap" title="World Map (M)">MAP<small>M</small></button>
-      <button class="mc-btn icon-btn" id="btnMute" title="Mute / Audio">SND<small>♪</small></button>
-      <button class="mc-btn icon-btn" id="btnMenu" title="Menu (Esc)">☰</button>
-      <span id="saveInd"></span>
+    <div id="rightMenu">
+      <button class="rm-btn" data-panel="bag" id="btnBag" title="Bag (I)">BAG</button>
+      <button class="rm-btn" data-panel="craft" title="Craft (V)">CR</button>
+      <button class="rm-btn" data-panel="build" title="Build (B)">BLD</button>
+      <button class="rm-btn" data-panel="skills" id="btnSkills" title="Skills (K)">SK</button>
+      <button class="rm-btn" data-panel="trader" id="btnTrader" title="Trader (T)">TR</button>
+      <button class="rm-btn" data-panel="char" id="btnChar" title="Character (P)">CHR</button>
+      <button class="rm-btn" id="btnMap" title="World Map (M)">MAP</button>
     </div>
     <div id="stealthBadge" class="hidden-st hidden">👁 HIDDEN</div>
     <div id="waypointHud"></div>
@@ -1584,39 +1861,25 @@ input[type="text"], select.mc-sel {
 
     <div class="hud-bottom">
       <div id="heldName"></div>
-      <div class="stat-rows">
-        <div class="stat-col">
-          <div class="icon-row armor" id="armorRow"></div>
-          <div class="icon-row" id="heartRow"></div>
-        </div>
-        <div class="stat-col right">
-          <div class="icon-row" id="waterRow"></div>
-          <div class="icon-row" id="foodRow"></div>
-        </div>
-      </div>
-      <div class="bars">
-        <div id="levelNum">1</div>
-        <div class="bar"><div id="xpFill"></div></div>
-        <div class="bar stam"><div id="stamFill"></div></div>
-      </div>
+      <div id="levelNum" class="hidden">1</div>
+      <div id="xpFill" class="hidden"></div>
       <div id="hotbar"></div>
     </div>
 
     <div id="touch">
-      <div id="joyZone"><div id="joyBase"><div id="joyNub"></div></div></div>
-      <div class="actpad">
-        <button id="btnAttack" class="mc-btn primary tbtn-atk">ATK</button>
-        <button id="btnInteract" class="mc-btn tbtn">USE</button>
-        <button id="btnRideMob" class="mc-btn tbtn-sm">RIDE</button>
-        <div class="tbtn-row">
-          <button id="btnSneakMob" class="mc-btn tbtn-sm">SNEAK</button>
-          <button id="btnQuickBuild" class="mc-btn tbtn-sm">BUILD</button>
-        </div>
+      <div id="joyZone"><div id="joyBase"><div id="joyArc"></div><div id="joyNub"></div></div></div>
+      <div class="actpad radial">
+        <button id="btnAttack" class="rad-btn rad-atk" title="Attack">⚔</button>
+        <button id="btnInteract" class="rad-btn rad-use" title="Use / Loot">✋</button>
+        <button id="btnSprintMob" class="rad-btn rad-sprint" title="Sprint"><span class="stam-ring" id="sprintRing"></span>👢</button>
+        <button id="btnQuickBuild" class="rad-btn rad-build" title="Build">🔨</button>
+        <button id="btnSneakMob" class="rad-btn rad-sneak" title="Sneak">👁</button>
+        <button id="btnRideMob" class="rad-btn rad-ride" title="Ride / Heal">💊</button>
       </div>
-      <div id="buildTouch" class="hidden">
-        <button id="btPlace" class="mc-btn primary">PLACE</button>
-        <button id="btUpgrade" class="mc-btn warn">UPGRADE</button>
-        <button id="btCancel" class="mc-btn danger">CANCEL</button>
+      <div id="buildTouch" class="hidden radial-build">
+        <button id="btPlace" class="rad-btn">PLACE</button>
+        <button id="btUpgrade" class="rad-btn">UPG</button>
+        <button id="btCancel" class="rad-btn">✕</button>
       </div>
     </div>
   </div>
@@ -1672,9 +1935,12 @@ input[type="text"], select.mc-sel {
 
 <script>
 (() => {
-  const CANVAS_W = 900, CANVAS_H = 520, CHUNK_W = 960, CHUNK_H = 960, TILE = 32, ROAD_W = 92;
-  const SAVE_KEY = "2dz_dead_horizon_html_v5";
+  const CANVAS_W = 900, CANVAS_H = 520, CHUNK_W = 1680, CHUNK_H = 1680, TILE = 32, ROAD_W = 108;
+  const SAVE_KEY = "2dz_dead_horizon_html_v6";
+  const SAVE_KEY_V5 = "2dz_dead_horizon_html_v5";
   const SAVE_KEY_V4 = "2dz_dead_horizon_html_v4";
+  const WALK_SPD = 108, SPRINT_MULT = 1.6, SNEAK_SPD = 62;
+  const FORAGE_STAMINA = 5;
   const TRUNK_SIZE = 8;
   const PLAY_MIN_Y = -1e9, PLAY_MAX_Y = 1e9;
   const BAG_SIZE = 30;
@@ -1711,22 +1977,22 @@ input[type="text"], select.mc-sel {
   const qualityForMag = (lvl) => Math.min(6, 1 + Math.floor((lvl || 0) / 2));
 
   const WEAPONS = {
-    fists:       { id:"fists",       name:"Bare Fists",     kind:"melee",  dmg:13, range:46,  stamina:9,  cooldown:0.80, color:"#e0ac82", chop:5/7, comic:"PUNCH!", mag:null },
-    stone_axe:   { id:"stone_axe",   name:"Stone Axe",      kind:"melee",  dmg:22, range:56,  stamina:13, cooldown:0.78, color:"#9ea6b2", chop:2.0, comic:"CHOP!",  mag:"mag_forge" },
-    club:        { id:"club",        name:"Wooden Club",    kind:"melee",  dmg:28, range:60,  stamina:14, cooldown:0.82, color:"#a06d3b", chop:1.0, comic:"THWACK!",mag:"mag_melee" },
-    bone_knife:  { id:"bone_knife",  name:"Bone Knife",     kind:"melee",  dmg:20, range:50,  stamina:8,  cooldown:0.46, color:"#e5e0d0", chop:0.6, comic:"SLASH!", bleed:true, mag:"mag_melee" },
-    stone_spear: { id:"stone_spear", name:"Stone Spear",    kind:"melee",  dmg:30, range:84,  stamina:15, cooldown:0.85, color:"#8d7355", chop:0.8, comic:"PIERCE!",mag:"mag_melee" },
-    pipe:        { id:"pipe",        name:"Lead Pipe",      kind:"melee",  dmg:32, range:62,  stamina:14, cooldown:0.82, color:"#8b95a5", chop:1.0, comic:"CLANG!", mag:"mag_melee" },
-    bat:         { id:"bat",         name:"Spiked Bat",     kind:"melee",  dmg:44, range:68,  stamina:16, cooldown:0.88, color:"#b67c46", chop:1.2, comic:"CRACK!", mag:"mag_melee" },
-    sledgehammer:{ id:"sledgehammer",name:"Sledgehammer",   kind:"melee",  dmg:68, range:72,  stamina:26, cooldown:1.18, color:"#5c6370", chop:2.2, comic:"SMASH!", mag:"mag_melee" },
-    katana:      { id:"katana",      name:"Katana",         kind:"melee",  dmg:56, range:78,  stamina:15, cooldown:0.72, color:"#d8e4f2", chop:1.6, comic:"SLICE!", bleed:true, mag:"mag_melee" },
-    chainsaw:    { id:"chainsaw",    name:"Chainsaw",       kind:"melee",  dmg:62, range:68,  stamina:11, cooldown:0.42, color:"#e05336", chop:3.2, comic:"BZZZT!", mag:"mag_melee" },
-    bow:         { id:"bow",         name:"Primitive Bow",  kind:"ranged", dmg:36, range:340, stamina:12, cooldown:0.78, ammo:"arrow",      pellets:1, spread:0.03, color:"#9e7140", silent:true, mag:"mag_melee" },
-    pistol:      { id:"pistol",      name:"9mm Pistol",     kind:"ranged", dmg:42, range:370, stamina:4,  cooldown:0.44, ammo:"ammo_9mm",   pellets:1, spread:0.04, color:"#4c5664", mag:"mag_firearm" },
-    shotgun:     { id:"shotgun",     name:"Pump Shotgun",   kind:"ranged", dmg:24, range:260, stamina:8,  cooldown:0.96, ammo:"ammo_shell", pellets:5, spread:0.20, color:"#5e4737", mag:"mag_firearm" },
-    rifle:       { id:"rifle",       name:"Hunting Rifle",  kind:"ranged", dmg:92, range:520, stamina:7,  cooldown:1.05, ammo:"ammo_rifle", pellets:1, spread:0.01, color:"#475946", mag:"mag_firearm" },
-    stone_pickaxe:{ id:"stone_pickaxe",name:"Stone Pickaxe", kind:"melee", dmg:18, range:54, stamina:12, cooldown:0.74, color:"#9ea6b2", chop:0.7, mine:2.2, comic:"CLINK!", mag:null },
-    iron_pickaxe:{ id:"iron_pickaxe", name:"Iron Pickaxe",  kind:"melee",  dmg:26, range:56,  stamina:11, cooldown:0.68, color:"#cbd5e1", chop:0.9, mine:3.2, comic:"CLANG!", mag:"mag_forge" }
+    fists:       { id:"fists",       name:"Bare Fists",     kind:"melee",  dmg:13, range:46,  stamina:5,  cooldown:0.92, color:"#e0ac82", chop:5/7, comic:"PUNCH!", mag:null },
+    stone_axe:   { id:"stone_axe",   name:"Stone Axe",      kind:"melee",  dmg:22, range:56,  stamina:15, cooldown:0.92, color:"#9ea6b2", chop:2.0, comic:"CHOP!",  mag:"mag_forge" },
+    club:        { id:"club",        name:"Wooden Club",    kind:"melee",  dmg:28, range:60,  stamina:11, cooldown:0.96, color:"#a06d3b", chop:1.0, comic:"THWACK!",mag:"mag_melee" },
+    bone_knife:  { id:"bone_knife",  name:"Bone Knife",     kind:"melee",  dmg:20, range:50,  stamina:8,  cooldown:0.54, color:"#e5e0d0", chop:0.6, comic:"SLASH!", bleed:true, mag:"mag_melee" },
+    stone_spear: { id:"stone_spear", name:"Stone Spear",    kind:"melee",  dmg:30, range:84,  stamina:12, cooldown:0.98, color:"#8d7355", chop:0.8, comic:"PIERCE!",mag:"mag_melee" },
+    pipe:        { id:"pipe",        name:"Lead Pipe",      kind:"melee",  dmg:32, range:62,  stamina:14, cooldown:0.96, color:"#8b95a5", chop:1.0, comic:"CLANG!", mag:"mag_melee" },
+    bat:         { id:"bat",         name:"Spiked Bat",     kind:"melee",  dmg:44, range:68,  stamina:17, cooldown:1.02, color:"#b67c46", chop:1.2, comic:"CRACK!", mag:"mag_melee" },
+    sledgehammer:{ id:"sledgehammer",name:"Sledgehammer",   kind:"melee",  dmg:68, range:72,  stamina:26, cooldown:1.36, color:"#5c6370", chop:2.2, comic:"SMASH!", mag:"mag_melee" },
+    katana:      { id:"katana",      name:"Katana",         kind:"melee",  dmg:56, range:78,  stamina:16, cooldown:0.86, color:"#d8e4f2", chop:1.6, comic:"SLICE!", bleed:true, mag:"mag_melee" },
+    chainsaw:    { id:"chainsaw",    name:"Chainsaw",       kind:"melee",  dmg:62, range:68,  stamina:22, cooldown:0.52, color:"#e05336", chop:3.2, comic:"BZZZT!", mag:"mag_melee" },
+    bow:         { id:"bow",         name:"Primitive Bow",  kind:"ranged", dmg:36, range:340, stamina:10, cooldown:0.92, ammo:"arrow",      pellets:1, spread:0.03, color:"#9e7140", silent:true, mag:"mag_melee" },
+    pistol:      { id:"pistol",      name:"9mm Pistol",     kind:"ranged", dmg:42, range:370, stamina:6,  cooldown:0.52, ammo:"ammo_9mm",   pellets:1, spread:0.04, color:"#4c5664", mag:"mag_firearm" },
+    shotgun:     { id:"shotgun",     name:"Pump Shotgun",   kind:"ranged", dmg:24, range:260, stamina:10, cooldown:1.12, ammo:"ammo_shell", pellets:5, spread:0.20, color:"#5e4737", mag:"mag_firearm" },
+    rifle:       { id:"rifle",       name:"Hunting Rifle",  kind:"ranged", dmg:92, range:520, stamina:8,  cooldown:1.22, ammo:"ammo_rifle", pellets:1, spread:0.01, color:"#475946", mag:"mag_firearm" },
+    stone_pickaxe:{ id:"stone_pickaxe",name:"Stone Pickaxe", kind:"melee", dmg:18, range:54, stamina:16, cooldown:0.88, color:"#9ea6b2", chop:0.7, mine:2.2, comic:"CLINK!", mag:null },
+    iron_pickaxe:{ id:"iron_pickaxe", name:"Iron Pickaxe",  kind:"melee",  dmg:26, range:56,  stamina:23, cooldown:0.82, color:"#cbd5e1", chop:0.9, mine:3.2, comic:"CLANG!", mag:"mag_forge" }
   };
   const WEAPON_ORDER = ["stone_axe","stone_pickaxe","iron_pickaxe","club","bone_knife","stone_spear","bow","pipe","bat","sledgehammer","katana","chainsaw","pistol","shotgun","rifle"];
 
@@ -2015,6 +2281,7 @@ input[type="text"], select.mc-sel {
 
   const HOTBAR_START = 20;
   const keys = {};
+  let sprintHeld = false, sprintToggle = false;
   const touchDir = { dx: 0, dy: 0 };
   const mouse = { x: -9999, y: -9999, on: false };
   const $ = (id) => document.getElementById(id);
@@ -2028,10 +2295,10 @@ input[type="text"], select.mc-sel {
     const d = Math.hypot(cx, cy);
     const n = (seeded(Math.floor(cx) * 19.7 + Math.floor(cy) * 11.3) - 0.5) * 1.35;
     const r = Math.max(0, d + n);
-    if (r <= 3.4) return "pine_forest";
-    if (r <= 7.2) return "burnt_forest";
-    if (r <= 11.2) return "desert";
-    if (r <= 15.2) return "snow";
+    if (r <= 5.8) return "pine_forest";
+    if (r <= 12.2) return "burnt_forest";
+    if (r <= 19.0) return "desert";
+    if (r <= 25.8) return "snow";
     return "wasteland";
   }
   function biomeIdForChunk(cx, cy) {
@@ -2138,6 +2405,22 @@ input[type="text"], select.mc-sel {
 
   // Hotbar directly equips whatever is in the selected slot!
   function heldHotbarStack() { return W ? W.slots[HOTBAR_START + hotbarSel] : null; }
+  function spendStamina(cost, cue) {
+    if (!W) return false;
+    if (W.stamina < cost) {
+      addFloat(W.px, W.py - 56, cue || "Low Stamina", "#fbbf24");
+      return false;
+    }
+    W.stamina = Math.max(0, W.stamina - cost);
+    return true;
+  }
+  function staminaRegenRate() {
+    const fort = (W.skills && W.skills.fortitude) || 0;
+    let rate = 13 + fort * 2.4;
+    if (W.hunger < 25 || W.thirst < 25) rate *= 0.45;
+    else if (W.hunger < 45 || W.thirst < 45) rate *= 0.72;
+    return rate;
+  }
   function currentWeapon() {
     const s = heldHotbarStack();
     if (s && WEAPONS[s.id]) return WEAPONS[s.id];
@@ -2337,6 +2620,86 @@ input[type="text"], select.mc-sel {
     W.oreNodes.push({ id, kind, x, y, hp, maxHp: hp, mined: false, hitFlash: 0 });
   }
 
+  function isNightHour(hr) { return hr >= 21 || hr < 5.5; }
+  function nearbyZombieCount(range) {
+    if (!W) return 0;
+    const r = range || 980;
+    let n = 0;
+    for (const z of W.zombies) if (Math.hypot(z.x - W.px, z.y - W.py) < r) n++;
+    return n;
+  }
+  function daytimeZombieCap() { return 4; }
+  function nightZombieCap() { return 16; }
+  function pickZombieKind(biomeId, rz) {
+    let kind = "walker";
+    if (biomeId === "wasteland" && rz > 0.55) kind = rz > 0.8 ? "charged" : "radiated";
+    else if (biomeId === "snow" && rz > 0.65) kind = "feral";
+    else if (rz > 0.85) kind = "tank";
+    else if (rz < 0.18) kind = "crawler";
+    if ((biomeId === "burnt_forest" || biomeId === "wasteland") && rz > 0.3 && rz < 0.46) kind = "soldier";
+    else if ((biomeId === "burnt_forest" || biomeId === "wasteland") && rz >= 0.46 && rz < 0.55) kind = "hazmat";
+    return kind;
+  }
+  function spawnChunkZombies(cx, cy, key, seed, biomeId, baseX, baseY) {
+    const night = W && isNightHour(W.hour);
+    const rz0 = seeded(seed + 5);
+    let count;
+    if (night) count = biomeId === "wasteland" ? 3 : rz0 < 0.28 ? 1 : 2;
+    else count = rz0 > 0.78 ? 1 : 0;
+    if (!night && nearbyZombieCount(1100) >= daytimeZombieCap()) count = 0;
+    const spacing = night ? 340 : 520;
+    for (let i = 0; i < count; i++) {
+      const rz = seeded(seed + i * 13);
+      const kind = night && rz > 0.72 ? "feral" : pickZombieKind(biomeId, rz);
+      const zx = baseX + 220 + i * spacing + rz * 80;
+      const zy = baseY + 220 + seeded(seed + i * 7) * (CHUNK_H - 440);
+      if (W.zombies.some((z) => Math.hypot(z.x - zx, z.y - zy) < (night ? 180 : 420))) continue;
+      const z = makeZombie("z_" + key + "_" + i, kind, zx, zy);
+      z.daySpawn = !night;
+      W.zombies.push(z);
+    }
+  }
+  function syncDayNightZombies(isNight, isBM) {
+    if (!W || isBM) return;
+    if (isNight) {
+      W.nightReinforced = W.nightReinforced || {};
+      const cx = Math.floor(W.px / CHUNK_W), cy = Math.floor(W.py / CHUNK_H);
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+        const key = chunkKey(cx + dx, cy + dy) + "@" + W.day;
+        if (W.nightReinforced[key]) continue;
+        W.nightReinforced[key] = true;
+        const biomeId = biomeIdForChunk(cx + dx, cy + dy);
+        const baseX = (cx + dx) * CHUNK_W, baseY = (cy + dy) * CHUNK_H;
+        const n = biomeId === "wasteland" ? 3 : 2;
+        for (let i = 0; i < n; i++) {
+          if (nearbyZombieCount(1400) >= nightZombieCap()) break;
+          const kind = i === 0 ? "feral" : "walker";
+          W.zombies.push(makeZombie("nr_" + key + "_" + i, kind, baseX + 280 + i * 360, baseY + 300 + i * 220));
+        }
+      }
+      if (nearbyZombieCount(1200) >= nightZombieCap()) return;
+      W.nightSpawnT = (W.nightSpawnT || 0) + 1;
+      if ((W.nightSpawnT % 90) !== 0) return;
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 520 + Math.random() * 180;
+      const kind = Math.random() < 0.35 ? "feral" : Math.random() < 0.18 ? "crawler" : "walker";
+      W.zombies.push(makeZombie("nz_" + Date.now(), kind, W.px + Math.cos(ang) * dist, W.py + Math.sin(ang) * dist));
+      return;
+    }
+    W.nightReinforced = {};
+    const cap = daytimeZombieCap();
+    const near = W.zombies.filter((z) => Math.hypot(z.x - W.px, z.y - W.py) < 1200);
+    if (near.length <= cap) return;
+    near.sort((a, b) => Math.hypot(b.x - W.px, b.y - W.py) - Math.hypot(a.x - W.px, a.y - W.py));
+    let extra = near.length - cap;
+    for (const z of near) {
+      if (extra <= 0) break;
+      if (z.kind === "screamer" || z.kind === "demolisher" || z.kind === "boss" || z.kind === "juggernaut") continue;
+      const idx = W.zombies.indexOf(z);
+      if (idx >= 0) { W.zombies.splice(idx, 1); extra--; }
+    }
+  }
+
   function ensureChunk(idx, idy) {
     if (idy === undefined) return ensureChunk2D(idx, 0);
     return ensureChunk2D(idx, idy);
@@ -2356,37 +2719,37 @@ input[type="text"], select.mc-sel {
     const seed = cx * 97 + cy * 53;
 
     if (cx === 0 && cy === 0) {
-      spawnPOI("b_home_0", "house", 90, biomeId, 300);
-      spawnPOI("b_tr_0", "trader", 560, biomeId, 300);
-      spawnCar("car_0_a", "destroyed", 430, 500, 0.2);
-      spawnCar("car_0_b", "abandoned", 760, 468, 0.5);
-      spawnOre("ore_0_b", "boulder", 300, 560);
-      spawnOre("ore_0_c", "coal", 640, 620);
-      W.strayDogs.push({ id: "stray_0", x: 200, y: 545 });
+      spawnPOI("b_home_0", "house", 160, biomeId, roadY - 180);
+      spawnPOI("b_tr_0", "trader", 980, biomeId, roadY - 180);
+      spawnCar("car_0_a", "destroyed", 620, roadY + 20, 0.2);
+      spawnCar("car_0_b", "abandoned", 1180, roadY - 16, 0.5);
+      spawnOre("ore_0_b", "boulder", 420, roadY + 80);
+      spawnOre("ore_0_c", "coal", 1040, roadY + 140);
+      W.strayDogs.push({ id: "stray_0", x: 300, y: roadY + 65 });
     } else {
       const r1 = seeded(seed + 3), r2 = seeded(seed + 9);
       const dist = Math.hypot(cx, cy);
-      const isTraderChunk = (Math.abs(dist - 4) < 0.6 || Math.abs(dist - 8) < 0.6 || Math.abs(dist - 12) < 0.6 || Math.abs(dist - 16) < 0.6) && seeded(seed + 1) > 0.45;
+      const isTraderChunk = (Math.abs(dist - 6) < 0.6 || Math.abs(dist - 13) < 0.6 || Math.abs(dist - 20) < 0.6 || Math.abs(dist - 27) < 0.6) && seeded(seed + 1) > 0.45;
       if (isTraderChunk) {
-        spawnPOI("b_tr_" + key, "trader", baseX + 260, biomeId, roadY - 156);
-      } else if (r2 > 0.18) {
+        spawnPOI("b_tr_" + key, "trader", baseX + 420, biomeId, roadY - 176);
+      } else if (r2 > 0.34) {
         const pool = Object.keys(POI_DEFS).filter((k) => k !== "trader" && POI_DEFS[k].biomes.includes(biomeId));
         const kind1 = pool[Math.floor(r1 * pool.length) % pool.length] || "house";
-        spawnPOI("b_" + key + "_1", kind1, baseX + 70 + Math.floor(r2 * 80), biomeId, roadY - 156);
-        if (r2 > 0.42) {
+        spawnPOI("b_" + key + "_1", kind1, baseX + 120 + Math.floor(r2 * 140), biomeId, roadY - 176);
+        if (r2 > 0.62) {
           const kind2 = pool[Math.floor(seeded(seed + 7) * pool.length) % pool.length] || "gas_station";
-          spawnPOI("b_" + key + "_2", kind2, baseX + 520 + Math.floor(r1 * 60), biomeId, roadY + 70);
+          spawnPOI("b_" + key + "_2", kind2, baseX + 980 + Math.floor(r1 * 90), biomeId, roadY + 86);
         }
       }
-      const carN = r1 > 0.3 ? 2 : 1;
+      const carN = r1 > 0.42 ? 2 : 1;
       for (let c = 0; c < carN; c++) {
         const cr = seeded(seed + c * 19);
-        spawnCar("car_" + key + "_" + c, cr > 0.45 ? "abandoned" : "destroyed", baseX + 180 + c * 360 + Math.floor(cr * 80), roadY + (cr > 0.5 ? -18 : 18), cr);
+        spawnCar("car_" + key + "_" + c, cr > 0.45 ? "abandoned" : "destroyed", baseX + 280 + c * 620 + Math.floor(cr * 80), roadY + (cr > 0.5 ? -18 : 18), cr);
       }
     }
 
-    const treeN = biomeId === "pine_forest" ? 10 : biomeId === "snow" ? 8 : biomeId === "burnt_forest" ? 6 : 3;
-    const grassN = biomeId === "pine_forest" ? 12 : biomeId === "desert" ? 4 : 7;
+    const treeN = biomeId === "pine_forest" ? 16 : biomeId === "snow" ? 12 : biomeId === "burnt_forest" ? 9 : 5;
+    const grassN = biomeId === "pine_forest" ? 16 : biomeId === "desert" ? 6 : 10;
     for (let k = 0; k < treeN; k++) { const p = pickSpot(cx, cy, k, 1); if (p) W.trees.push(makeTree("t_" + key + "_" + k, p.x, p.y, seeded(seed + k))); }
     for (let k = 0; k < grassN; k++) { const p = pickSpot(cx, cy, k, 5); if (p) W.grass.push({ id:"g_" + key + "_" + k, x:p.x, y:p.y, harvested:false, v:seeded(seed + k * 11) }); }
     const rockN = (biomeId === "desert" || biomeId === "wasteland") ? 12 : 8;
@@ -2403,15 +2766,15 @@ input[type="text"], select.mc-sel {
 
     if (cx === 0 && cy === 0) {
       const add = (arr, obj, minD) => { if (!arr.some((o) => Math.hypot(o.x - obj.x, o.y - obj.y) < minD)) arr.push(obj); };
-      add(W.grass,  { id:"g_0_s1", x:310, y:540, harvested:false, v:0.8 }, 22);
-      add(W.grass,  { id:"g_0_s2", x:180, y:560, harvested:false, v:0.3 }, 22);
-      add(W.rocks,  { id:"r_0_s1", x:280, y:548, taken:false, v:0.4 }, 20);
-      add(W.rocks,  { id:"r_0_s2", x:205, y:552, taken:false, v:0.7 }, 20);
-      add(W.rocks,  { id:"r_0_s3", x:340, y:536, taken:false, v:0.2 }, 20);
-      add(W.sticks, { id:"k_0_s1", x:256, y:544, taken:false, v:0.3 }, 20);
-      add(W.sticks, { id:"k_0_s2", x:185, y:538, taken:false, v:0.8 }, 20);
-      add(W.sticks, { id:"k_0_s3", x:325, y:568, taken:false, v:0.5 }, 20);
-      if (!W.trees.some((t) => Math.abs(t.x - 395) < 55 && Math.abs(t.y - 620) < 40)) W.trees.push(makeTree("t_0_s1", 395, 620, 0.4));
+      add(W.grass,  { id:"g_0_s1", x:360, y:roadY + 60, harvested:false, v:0.8 }, 22);
+      add(W.grass,  { id:"g_0_s2", x:230, y:roadY + 80, harvested:false, v:0.3 }, 22);
+      add(W.rocks,  { id:"r_0_s1", x:330, y:roadY + 68, taken:false, v:0.4 }, 20);
+      add(W.rocks,  { id:"r_0_s2", x:255, y:roadY + 72, taken:false, v:0.7 }, 20);
+      add(W.rocks,  { id:"r_0_s3", x:390, y:roadY + 56, taken:false, v:0.2 }, 20);
+      add(W.sticks, { id:"k_0_s1", x:306, y:roadY + 64, taken:false, v:0.3 }, 20);
+      add(W.sticks, { id:"k_0_s2", x:235, y:roadY + 58, taken:false, v:0.8 }, 20);
+      add(W.sticks, { id:"k_0_s3", x:375, y:roadY + 88, taken:false, v:0.5 }, 20);
+      if (!W.trees.some((t) => Math.abs(t.x - 470) < 55 && Math.abs(t.y - (roadY + 140)) < 40)) W.trees.push(makeTree("t_0_s1", 470, roadY + 140, 0.4));
     }
 
     if (biomeId === "pine_forest" && seeded(seed + 2) > 0.35) {
@@ -2419,21 +2782,9 @@ input[type="text"], select.mc-sel {
     }
 
     if (!(cx === 0 && cy === 0)) {
-      const rz0 = seeded(seed + 5);
-      const count = biomeId === "wasteland" ? 3 : rz0 < 0.28 ? 1 : 2;
-      for (let i = 0; i < count; i++) {
-        const rz = seeded(seed + i * 13);
-        let kind = "walker";
-        if (biomeId === "wasteland" && rz > 0.55) kind = rz > 0.8 ? "charged" : "radiated";
-        else if (biomeId === "snow" && rz > 0.65) kind = "feral";
-        else if (rz > 0.85) kind = "tank";
-        else if (rz < 0.18) kind = "crawler";
-        if ((biomeId === "burnt_forest" || biomeId === "wasteland") && rz > 0.3 && rz < 0.46) kind = "soldier";
-        else if ((biomeId === "burnt_forest" || biomeId === "wasteland") && rz >= 0.46 && rz < 0.55) kind = "hazmat";
-        W.zombies.push(makeZombie("z_" + key + "_" + i, kind, baseX + 180 + i * 280 + rz * 60, baseY + 180 + seeded(seed + i * 7) * 520));
-      }
-      if (W.settings.bandits && Math.hypot(cx, cy) >= 2 && seeded(seed + 4) > 0.55) {
-        W.bandits.push({ id:"bn_" + key, x: baseX + 460, y: roadY + 40, hp: 120, maxHp: 120, facing: -1, fireCd: 1.2, hitFlash: 0 });
+      spawnChunkZombies(cx, cy, key, seed, biomeId, baseX, baseY);
+      if (W.settings.bandits && Math.hypot(cx, cy) >= 3 && seeded(seed + 4) > 0.62) {
+        W.bandits.push({ id:"bn_" + key, x: baseX + 760, y: roadY + 40, hp: 120, maxHp: 120, facing: -1, fireCd: 1.2, hitFlash: 0 });
       }
     }
   }
@@ -2454,8 +2805,8 @@ input[type="text"], select.mc-sel {
     const maxHp = charCfg.perk === "medic" ? 120 : 100;
     return {
       day: 1, hour: 8, weather: "clear", weatherTimer: 90, temp: 70, lightningFlash: 0,
-      px: 240, py: 520, bedX: 240, bedY: 520, facing: 1, sneaking: false, stealthState: "hidden",
-      saveVer: 5,
+      px: 280, py: CHUNK_H / 2 + 40, bedX: 280, bedY: CHUNK_H / 2 + 40, facing: 1, sneaking: false, sprinting: false, stealthState: "hidden",
+      saveVer: 6,
       hp: maxHp, maxHp, hunger: 100, thirst: 100, stamina: 100,
       bleeding: false, infection: 0,
       buffs: { heat: 0, cold: 0, rad: 0 },
@@ -2469,7 +2820,7 @@ input[type="text"], select.mc-sel {
       mags: { mag_forge: 0, mag_melee: 0, mag_firearm: 0, mag_med: 0, mag_tech: 0 },
       skills: { xp: 0, level: 1, points: 1, perception: 0, strength: 0, fortitude: 0, agility: 0, intellect: 0 },
       quests: { active: null, completed: 0 },
-      dogX: 200, dogY: 545, dogAtkCd: 0, dogBarkTimer: 0, dogTamed: false, dogHp: 80, dogMaxHp: 80,
+      dogX: 300, dogY: CHUNK_H / 2 + 65, dogAtkCd: 0, dogBarkTimer: 0, dogTamed: false, dogHp: 80, dogMaxHp: 80,
       droppedPack: null, searching: null,
       generatedChunks: {}, buildings: [], lootNodes: [], trees: [], grass: [], rocks: [], sticks: [],
       structures: [], zombies: [], bandits: [], chickens: [], projectiles: [], floats: [], weatherParticles: [],
@@ -2510,6 +2861,7 @@ input[type="text"], select.mc-sel {
   // ---------- Foraging & Tree Chopping (No Stumps Left Behind!) ----------
   function harvestGrass(g) {
     if (!g || g.harvested) return false;
+    if (!spendStamina(FORAGE_STAMINA, "Low Stamina")) return false;
     g.harvested = true;
     const qty = randInt(1, 3);
     const got = giveItems([["plant_fiber", qty]], g.x, g.y);
@@ -2521,6 +2873,7 @@ input[type="text"], select.mc-sel {
   }
   function pickupProp(o, id, label) {
     if (!o || o.taken) return false;
+    if (!spendStamina(FORAGE_STAMINA, "Low Stamina")) return false;
     o.taken = true;
     const qty = randInt(1, 2);
     const got = giveItems([[id, qty]], o.x, o.y);
@@ -2861,7 +3214,13 @@ input[type="text"], select.mc-sel {
     if (W.searching) cancelSearch("Search canceled");
     const wep = currentWeapon();
     const qMult = Q_MULT[currentWeaponQuality()] || 1;
-    if (W.stamina < wep.stamina) { addFloat(W.px, W.py - 56, "TIRED", "#fbbf24"); return; }
+    const stamCost = wep.stamina || 5;
+    const heavy = stamCost >= 20;
+    let tiredSwing = false;
+    if (W.stamina < stamCost) {
+      if (heavy || W.stamina < 3) { addFloat(W.px, W.py - 56, "Low Stamina", "#fbbf24"); return; }
+      tiredSwing = true;
+    }
 
     const isSneak = W.sneaking && W.stealthState !== "detected";
     const sneakMult = isSneak ? 2.0 : 1.0;
@@ -2870,8 +3229,9 @@ input[type="text"], select.mc-sel {
     if (wep.kind === "ranged") {
       if (countItem(wep.ammo) <= 0) { pushToast("Out of " + itemName(wep.ammo) + "!"); return; }
       removeItem(wep.ammo, 1);
-      W.stamina = Math.max(0, W.stamina - wep.stamina);
-      W.atkCd = wep.cooldown; W.swingAnim = 1; W.swingDur = 0.28;
+      W.stamina = Math.max(0, W.stamina - (tiredSwing ? Math.max(2, stamCost * 0.45) : stamCost));
+      W.atkCd = wep.cooldown * (tiredSwing ? 1.55 : 1); W.swingAnim = 1; W.swingDur = 0.28;
+      if (tiredSwing) addFloat(W.px, W.py - 56, "Low Stamina", "#fbbf24");
       const scope = weaponHasMod("red_dot_mod") ? 1.22 : 1;
       const critR = Math.random() < (0.08 + (W.skills.perception || 0) * 0.06 + (weaponHasMod("red_dot_mod") ? 0.12 : 0)) ? 1.6 : 1;
       const baseDmg = wep.dmg * qMult * sneakMult * (onTower ? 1.2 : 1) * critR * (1 + (W.skills.perception || 0) * 0.08 + (wep.id === "bow" ? (W.skills.agility || 0) * 0.1 : 0));
@@ -2888,13 +3248,14 @@ input[type="text"], select.mc-sel {
       return;
     }
 
-    W.stamina = Math.max(0, W.stamina - wep.stamina);
-    W.atkCd = wep.cooldown; W.swingAnim = 1; W.swingDur = Math.min(0.65, wep.cooldown * 0.72);
+    W.stamina = Math.max(0, W.stamina - (tiredSwing ? Math.max(2, stamCost * 0.45) : stamCost));
+    W.atkCd = wep.cooldown * (tiredSwing ? 1.55 : 1); W.swingAnim = 1; W.swingDur = Math.min(0.72, wep.cooldown * 0.72);
+    if (tiredSwing) addFloat(W.px, W.py - 56, "Low Stamina", "#fbbf24");
     const modBonus = (weaponHasMod("spiked_mod") || (W.inv.mods && W.inv.mods.spiked)) && wep.id !== "fists" ? 1.25 : 1;
     const perkBonus = W.appearance.perk === "brawler" ? 1.15 : 1;
     const strBonus = 1 + (W.skills.strength || 0) * 0.12;
     const crit = Math.random() < (0.08 + (W.skills.perception || 0) * 0.06) ? 1.6 : 1;
-    const dmg = Math.round(wep.dmg * qMult * modBonus * perkBonus * strBonus * sneakMult * crit);
+    const dmg = Math.round(wep.dmg * qMult * modBonus * perkBonus * strBonus * sneakMult * crit * (tiredSwing ? 0.7 : 1));
 
     let hit = false;
     for (const z of W.zombies) {
@@ -2988,7 +3349,10 @@ input[type="text"], select.mc-sel {
       const d = Math.hypot(W.px - n.x, W.py - n.y);
       if (d < bestD) { bestD = d; bestNode = n; }
     }
-    if (bestNode) { startSearch(bestNode); return; }
+    if (bestNode) {
+      if (!spendStamina(4, "Low Stamina")) return;
+      startSearch(bestNode); return;
+    }
     // 5. Building front doors
     for (const b of W.buildings) {
       const dx = b.x + b.doorOff, dy = b.y + b.h;
@@ -7138,7 +7502,8 @@ input[type="text"], select.mc-sel {
       const tt = $("tooltip");
       const qTag = (s.q && s.q > 1) ? (' <span class="q-badge q' + s.q + '">' + Q_NAMES[s.q] + '</span>') : "";
       const modTag = (s.mods && s.mods.length) ? ('<div class="tt-desc">Mods: ' + s.mods.map(itemName).join(", ") + '</div>') : "";
-      tt.innerHTML = '<div>' + itemName(s.id) + qTag + (s.qty > 1 ? ' ×' + s.qty : '') + '</div><div class="tt-desc">' + ITEMS[s.id].desc + '</div>' + modTag;
+      const stamTag = WEAPONS[s.id] ? ('<div class="tt-desc">Stamina cost: ' + WEAPONS[s.id].stamina + '</div>') : "";
+      tt.innerHTML = '<div>' + itemName(s.id) + qTag + (s.qty > 1 ? ' ×' + s.qty : '') + '</div><div class="tt-desc">' + ITEMS[s.id].desc + '</div>' + stamTag + modTag;
       tt.style.display = "block"; positionTooltip(e);
     });
     el.addEventListener("pointermove", positionTooltip);
@@ -7592,6 +7957,7 @@ input[type="text"], select.mc-sel {
     $("hudGS").textContent = "GS " + gameStage();
     $("hudKills").textContent = "Kills " + W.kills;
     $("btnSpeed").textContent = speedMult + "x";
+    const dukesEl = $("hudDukes"); if (dukesEl) dukesEl.textContent = String(W.dukes || 0);
 
     // Skill badge
     const sb = $("btnSkills");
@@ -7645,23 +8011,32 @@ input[type="text"], select.mc-sel {
       }
     } else bBar.style.display = "none";
 
-    // Hearts, Bright Armor Icons, Water, Food, XP, Stamina
+    // Health / Hunger / Water / Armor / Stamina bars
     if (W.hp < lastHp - 0.5) heartFlashTimer = 0.25;
     lastHp = W.hp;
-    const hearts = $("heartRow");
-    iconRow(hearts, Math.max(0, W.hp), W.maxHp, HEART, { outline:"#1b1b1b", fill:"#e52521", R:"#e52521", empty:"#3a3a3a" });
-    hearts.classList.toggle("flash", heartFlashTimer > 0 || W.hitFlash > 0);
-    hearts.classList.toggle("bleed", !!W.bleeding);
+    const hpPct = clamp(W.hp / Math.max(1, W.maxHp), 0, 1);
+    const hpFill = $("hpFill"); if (hpFill) hpFill.style.width = (hpPct * 100) + "%";
+    const hpNum = $("hpNum"); if (hpNum) hpNum.textContent = Math.max(0, Math.round(W.hp)) + "/" + Math.round(W.maxHp);
+    const pillHp = $("pillHp"); if (pillHp) pillHp.classList.toggle("low", hpPct < 0.3 || heartFlashTimer > 0 || W.hitFlash > 0);
+    const hungerPct = clamp(W.hunger / 100, 0, 1);
+    const hungerFill = $("hungerFill"); if (hungerFill) hungerFill.style.width = (hungerPct * 100) + "%";
+    const hungerNum = $("hungerNum"); if (hungerNum) hungerNum.textContent = Math.round(W.hunger) + "%";
+    const pillHunger = $("pillHunger"); if (pillHunger) pillHunger.classList.toggle("low", W.hunger < 25);
+    const waterPct = clamp(W.thirst / 100, 0, 1);
+    const waterFill = $("waterFill"); if (waterFill) waterFill.style.width = (waterPct * 100) + "%";
+    const waterNum = $("waterNum"); if (waterNum) waterNum.textContent = Math.round(W.thirst) + "%";
+    const pillWater = $("pillWater"); if (pillWater) pillWater.classList.toggle("low", W.thirst < 25);
     const arm = armorStats().armor;
-    const armEl = $("armorRow");
-    armEl.dataset.html = "";
-    iconRow(armEl, arm, 10, ARMOR, { outline:"#050506", fill:"#ffffff", C:"#f4f6fa", empty:"#c9ced8" });
-    armEl.style.opacity = arm > 0 ? "1" : "0.9";
-    iconRow($("waterRow"), W.thirst, 100, DROP, { outline:"#1b1b1b", fill:"#2ea3f2", B:"#3cb5ff", empty:"#3a3a3a" });
-    iconRow($("foodRow"), W.hunger, 100, DRUM, { outline:"#1b1b1b", fill:"#b5651d", R:"#c2703a", W:"#eeeeee", empty:"#3a3a3a" });
+    const armorFill = $("armorFill"); if (armorFill) armorFill.style.width = clamp(arm / 10, 0, 1) * 100 + "%";
+    const armorNum = $("armorNum"); if (armorNum) armorNum.textContent = String(Math.round(arm));
     $("levelNum").textContent = W.skills.level;
     $("xpFill").style.width = clamp((W.skills.xp / (W.skills.level * 100)) * 100, 0, 100) + "%";
-    $("stamFill").style.width = clamp(W.stamina, 0, 100) + "%";
+    const stamPct = clamp(W.stamina, 0, 100);
+    $("stamFill").style.width = stamPct + "%";
+    const stamNum = $("stamNum"); if (stamNum) stamNum.textContent = Math.round(stamPct);
+    const pillStam = $("pillStam"); if (pillStam) pillStam.classList.toggle("low", stamPct < 18);
+    const sprintRing = $("sprintRing"); if (sprintRing) sprintRing.style.setProperty("--stam", String(stamPct));
+    const sprintBtn = $("btnSprintMob"); if (sprintBtn) sprintBtn.classList.toggle("on", !!(W.sprinting || sprintToggle));
 
     // Active Effects & Biome Hazards
     const effs = [];
@@ -7671,6 +8046,8 @@ input[type="text"], select.mc-sel {
     if (b.hazard === "cold" && armorStats().coldRes < 70) effs.push({ t:"FREEZING COLD (Coat / Campfire)", bad:true });
     if (b.hazard === "rad"  && armorStats().radRes  < 70) effs.push({ t:"RADIATION (Rad Tonic / Hazmat)", bad:true });
     if (W.ridingVehicle) effs.push({ t:"Riding " + itemName(W.ridingVehicle) + " (F)", bad:false });
+    if (W.sprinting) effs.push({ t:"SPRINT", bad:false });
+    if (W.stamina < 18) effs.push({ t:"Low Stamina", bad:true });
     $("effects").innerHTML = effs.map((e) => '<div class="eff' + (e.bad ? " bad" : "") + '">' + e.t + '</div>').join("");
 
     // Context Prompt
@@ -7822,7 +8199,7 @@ input[type="text"], select.mc-sel {
 
   function migrateLoadedWorld(raw) {
     if (!raw) return null;
-    if (raw.saveVer === 5 && raw.generatedChunks && Object.keys(raw.generatedChunks).some((k) => String(k).includes(","))) {
+    if (raw.saveVer === 6 && raw.generatedChunks && Object.keys(raw.generatedChunks).some((k) => String(k).includes(","))) {
       return raw;
     }
     const w = newWorld();
@@ -7835,7 +8212,9 @@ input[type="text"], select.mc-sel {
 
   function loadAnySave() {
     try {
-      const v5 = localStorage.getItem(SAVE_KEY);
+      const v6 = localStorage.getItem(SAVE_KEY);
+      if (v6) return migrateLoadedWorld(JSON.parse(v6));
+      const v5 = localStorage.getItem(SAVE_KEY_V5);
       if (v5) return migrateLoadedWorld(JSON.parse(v5));
       const v4 = localStorage.getItem(SAVE_KEY_V4);
       if (v4) return migrateLoadedWorld(JSON.parse(v4));
@@ -7865,6 +8244,7 @@ input[type="text"], select.mc-sel {
     const o = nearestOre(force ? 70 : 58);
     if (!o) return false;
     const wep = currentWeapon();
+    if (W.stamina < (wep.stamina || 5) && (wep.stamina || 5) >= 20) { addFloat(W.px, W.py - 56, "Low Stamina", "#fbbf24"); return false; }
     const pick = wep.id === "stone_pickaxe" || wep.id === "iron_pickaxe";
     if (o.kind !== "boulder" && !pick && !force) {
       addFloat(o.x, o.y - 22, "NEED PICKAXE", "#fbbf24");
@@ -7950,6 +8330,15 @@ input[type="text"], select.mc-sel {
     W.ridingVehicleId = v.id; W.ridingVehicle = v.kind;
     pushToast("Riding " + itemName(v.kind) + "!"); SFX.play("engine"); syncHud();
   }
+  function contextRideOrHeal() {
+    if (!W) return;
+    if (W.ridingVehicleId || nearestVehicle(74)) { toggleRide(); return; }
+    const order = ["medkit", "bandage", "painkillers", "canned_beans", "jerky", "boiled_water", "cooked_meat"];
+    for (const id of order) {
+      if (countItem(id) > 0) { useItemById(id); renderHotbar(); syncHud(); return; }
+    }
+    pushToast("No vehicle nearby and no quick heal / food ready.");
+  }
   function openVehicleTrunk(v) {
     openChestId = v.id;
     v.chest = v.trunk;
@@ -8019,6 +8408,7 @@ input[type="text"], select.mc-sel {
     }
     if (tryTameOrFeedDog()) return true;
     if (nearestOre(58) && (currentWeapon().id === "stone_pickaxe" || currentWeapon().id === "iron_pickaxe" || currentWeapon().id === "fists" || currentWeapon().id === "stone_axe")) {
+      if (!spendStamina(currentWeapon().stamina || 5, "Low Stamina")) return true;
       tryMineOre(true); return true;
     }
     for (const s of W.structures) {
@@ -8050,8 +8440,18 @@ input[type="text"], select.mc-sel {
     }
     if (walkPhase && !W.sneaking) {
       W.stepT += dt;
-      if (W.stepT > 0.32) { W.stepT = 0; SFX.play("step"); }
+      const stepGap = W.sprinting ? 0.20 : 0.42;
+      if (W.stepT > stepGap) { W.stepT = 0; SFX.play("step"); }
     }
+    if (W.sprinting && walkPhase) {
+      W.dust = W.dust || [];
+      if (Math.random() < dt * 14) W.dust.push({ x: W.px - W.facing * 10, y: W.py + 4, life: 0.38, vx: -W.facing * 18, vy: -8 });
+    }
+    if (W.dust) for (let i = W.dust.length - 1; i >= 0; i--) {
+      const p = W.dust[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+      if (p.life <= 0) W.dust.splice(i, 1);
+    }
+    syncDayNightZombies(isNight, isBM);
     if (W.weather === "storm" && Math.random() < dt * 0.08) SFX.play("thunder");
     if (isBM) {
       W.bmSirenT += dt;
@@ -8221,15 +8621,74 @@ input[type="text"], select.mc-sel {
       vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(80,0,8,0.45)");
       ctx.fillStyle = vg; ctx.fillRect(VL, VT, VW, VH);
     }
-    // Sun / moon HUD indicator
-    const hr = W.hour;
+    drawMinimap();
+  }
+
+  function drawOverheadBars(ctx, camX, camY) {
+    if (!W) return;
+    const x = W.px - camX, y = W.py - camY - 62;
+    const hpPct = clamp(W.hp / Math.max(1, W.maxHp), 0, 1);
+    const stamPct = clamp(W.stamina / 100, 0, 1);
     ctx.save();
-    ctx.translate(VL + VW - 36, VT + 28);
-    if (hr >= 6 && hr < 20) {
-      ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill();
-    } else {
-      ctx.fillStyle = isBM ? "#ef4444" : "#e2e8f0"; ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(8,10,14,0.72)";
+    ctx.beginPath(); ctx.arc(x - 28, y + 5, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#d4af5a"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = "#f6d56a"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(String(W.skills.level), x - 28, y + 5);
+    const bw = 52, bh = 7;
+    ctx.fillStyle = "rgba(8,10,14,0.8)"; ctx.fillRect(x - 16, y, bw, bh);
+    ctx.fillStyle = hpPct < 0.3 ? "#ef4444" : "#22c55e";
+    ctx.fillRect(x - 16, y, bw * hpPct, bh);
+    ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.lineWidth = 1;
+    for (let i = 1; i < 5; i++) { ctx.beginPath(); ctx.moveTo(x - 16 + (bw / 5) * i, y); ctx.lineTo(x - 16 + (bw / 5) * i, y + bh); ctx.stroke(); }
+    ctx.fillStyle = "rgba(8,10,14,0.8)"; ctx.fillRect(x - 16, y + 9, bw, 3);
+    ctx.fillStyle = "#38bdf8"; ctx.fillRect(x - 16, y + 9, bw * stamPct, 3);
+    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 9px sans-serif";
+    ctx.fillText(Math.max(0, Math.round(W.hp)) + "/" + Math.round(W.maxHp), x + 10, y - 8);
+    ctx.restore();
+  }
+
+  function drawMinimap() {
+    const c = $("minimap"); if (!c || !W) return;
+    const ctx = c.getContext("2d");
+    const w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+    const range = 980;
+    const scale = w / (range * 2);
+    const ox = w / 2 - W.px * scale, oy = h / 2 - W.py * scale;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, w, h);
+    ctx.clip();
+    const cx0 = Math.floor((W.px - range) / CHUNK_W), cy0 = Math.floor((W.py - range) / CHUNK_H);
+    const cx1 = Math.floor((W.px + range) / CHUNK_W), cy1 = Math.floor((W.py + range) / CHUNK_H);
+    for (let cx = cx0; cx <= cx1; cx++) for (let cy = cy0; cy <= cy1; cy++) {
+      ctx.fillStyle = BIOMES[biomeIdForChunk(cx, cy)].ground;
+      ctx.globalAlpha = 0.92;
+      ctx.fillRect(ox + cx * CHUNK_W * scale, oy + cy * CHUNK_H * scale, CHUNK_W * scale + 1, CHUNK_H * scale + 1);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "rgba(70,70,74,0.85)";
+      const roadY = cy * CHUNK_H + CHUNK_H / 2, roadX = cx * CHUNK_W + CHUNK_W / 2;
+      ctx.fillRect(ox + cx * CHUNK_W * scale, oy + (roadY - ROAD_W / 2) * scale, CHUNK_W * scale, Math.max(2, ROAD_W * scale));
+      ctx.fillRect(ox + (roadX - ROAD_W / 2) * scale, oy + cy * CHUNK_H * scale, Math.max(2, ROAD_W * scale), CHUNK_H * scale);
     }
+    for (const b of W.buildings) {
+      if (Math.hypot(b.x - W.px, b.y - W.py) > range) continue;
+      ctx.fillStyle = b.kind === "trader" ? "#22c55e" : "#f59e0b";
+      ctx.fillRect(ox + b.x * scale - 2, oy + b.y * scale - 2, 4, 4);
+    }
+    if (W.waypoint) {
+      ctx.strokeStyle = "#fde047"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(ox + W.waypoint.x * scale, oy + W.waypoint.y * scale, 4, 0, Math.PI * 2); ctx.stroke();
+    }
+    for (const z of W.zombies) {
+      if (Math.hypot(z.x - W.px, z.y - W.py) > range) continue;
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath(); ctx.arc(ox + z.x * scale, oy + z.y * scale, 2.1, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = "#67e8f9";
+    ctx.beginPath(); ctx.arc(w / 2, h / 2, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#f6d56a"; ctx.beginPath(); ctx.moveTo(w / 2, h / 2); ctx.lineTo(w / 2 + W.facing * 7, h / 2); ctx.stroke();
     ctx.restore();
   }
 
@@ -8244,7 +8703,7 @@ input[type="text"], select.mc-sel {
     const ctx = c.getContext("2d");
     const w = c.width, h = c.height;
     ctx.fillStyle = "#07090d"; ctx.fillRect(0, 0, w, h);
-    const scale = 0.045;
+    const scale = 0.024;
     const ox = w / 2 - W.px * scale, oy = h / 2 - W.py * scale;
     const explored = W.explored || {};
     for (const key of Object.keys(explored)) {
@@ -8252,6 +8711,13 @@ input[type="text"], select.mc-sel {
       const bid = biomeIdForChunk(cx, cy);
       ctx.fillStyle = BIOMES[bid].ground;
       ctx.fillRect(ox + cx * CHUNK_W * scale, oy + cy * CHUNK_H * scale, CHUNK_W * scale + 1, CHUNK_H * scale + 1);
+    }
+    for (const key of Object.keys(explored)) {
+      const [cx, cy] = key.split(",").map(Number);
+      ctx.fillStyle = "rgba(70,70,74,0.8)";
+      const roadY = cy * CHUNK_H + CHUNK_H / 2, roadX = cx * CHUNK_W + CHUNK_W / 2;
+      ctx.fillRect(ox + cx * CHUNK_W * scale, oy + (roadY - ROAD_W / 2) * scale, CHUNK_W * scale, Math.max(1.5, ROAD_W * scale));
+      ctx.fillRect(ox + (roadX - ROAD_W / 2) * scale, oy + cy * CHUNK_H * scale, Math.max(1.5, ROAD_W * scale), CHUNK_H * scale);
     }
     for (const b of W.buildings) {
       ctx.fillStyle = b.kind === "trader" ? "#22c55e" : "#f59e0b";
@@ -8432,11 +8898,12 @@ input[type="text"], select.mc-sel {
 
   function initExpansion() {
     const mute = $("btnMute");
-    if (mute) mute.onclick = () => { SFX.unlock(); audioMuted = !audioMuted; mute.textContent = audioMuted ? "OFF" : "SND"; pushToast(audioMuted ? "Audio muted." : "Audio on."); };
+    if (mute) mute.onclick = () => { SFX.unlock(); audioMuted = !audioMuted; mute.textContent = audioMuted ? "🔇" : "♪"; pushToast(audioMuted ? "Audio muted." : "Audio on."); };
     const mapBtn = $("btnMap"); if (mapBtn) mapBtn.onclick = () => toggleWorldMap();
+    const mm = $("minimap"); if (mm) mm.addEventListener("pointerdown", (e) => { e.preventDefault(); toggleWorldMap(true); });
     const closeMap = $("btnCloseMap"); if (closeMap) closeMap.onclick = () => toggleWorldMap(false);
     const mapC = $("mapCanvas"); if (mapC) mapC.addEventListener("pointerdown", onMapClick);
-    const ride = $("btnRideMob"); if (ride) ride.addEventListener("pointerdown", (e) => { e.preventDefault(); toggleRide(); });
+    const ride = $("btnRideMob"); if (ride) ride.addEventListener("pointerdown", (e) => { e.preventDefault(); contextRideOrHeal(); });
     document.addEventListener("pointerdown", () => SFX.unlock(), { once: true });
     document.addEventListener("keydown", () => SFX.unlock(), { once: true });
   }
@@ -8445,7 +8912,11 @@ input[type="text"], select.mc-sel {
     get W() { return W; },
     get phase() { return phase; },
     startGame, streamChunks2D, toggleWorldMap, toggleRide, tryMineOre, SFX,
-    biomeIdAtWorld, chunkKey
+    biomeIdAtWorld, chunkKey, spendStamina, nearbyZombieCount,
+    get sprintToggle() { return sprintToggle; },
+    setSprintToggle(v) { sprintToggle = !!v; },
+    setHour(h) { if (W) W.hour = h; },
+    CHUNK_W, CHUNK_H, WALK_SPD, SPRINT_MULT
   };
 
   // ---------- Main Game Loop & Event Bindings ----------
@@ -8497,12 +8968,19 @@ input[type="text"], select.mc-sel {
       if (len > 1) { mx /= len; my /= len; }
       const rideNow = currentRide();
       const vehMult = rideNow && ITEMS[rideNow.kind] ? ITEMS[rideNow.kind].speed : (W.ridingVehicle && ITEMS[W.ridingVehicle] ? ITEMS[W.ridingVehicle].speed : 1);
-      const spd = (W.sneaking ? 95 : 172) * vehMult * (1 + (W.skills.agility || 0) * 0.06);
+      const wantSprint = !W.sneaking && !rideNow && W.stamina > 0 && (keys.shift || sprintHeld || sprintToggle);
+      W.sprinting = !!(wantSprint && len > 0.05);
+      if (W.sprinting) {
+        W.stamina = Math.max(0, W.stamina - dt * 17.5);
+        if (W.stamina <= 0) { W.sprinting = false; sprintToggle = false; addFloat(W.px, W.py - 56, "Low Stamina", "#fbbf24"); }
+      }
+      const baseSpd = W.sneaking ? SNEAK_SPD : (W.sprinting ? WALK_SPD * SPRINT_MULT : WALK_SPD);
+      const spd = baseSpd * vehMult * (1 + (W.skills.agility || 0) * 0.06);
       if (len > 0.05) {
         if (mx !== 0) W.facing = mx > 0 ? 1 : -1;
         const next = resolveEntityMove(W.px + mx * spd * dt, W.py + my * spd * dt, 11, false);
         W.px = next.x; W.py = next.y;
-        walkPhase += dt * (W.sneaking ? 6 : 11);
+        walkPhase += dt * (W.sneaking ? 5 : W.sprinting ? 14 : 8);
       } else walkPhase = 0;
 
       // Chunk streaming & Trade Route quest check
@@ -8537,10 +9015,10 @@ input[type="text"], select.mc-sel {
       if (heldNameTimer > 0) { heldNameTimer -= dt; if (heldNameTimer <= 0) $("heldName").style.opacity = "0"; }
 
       const fort = W.skills.fortitude || 0;
-      W.stamina = clamp(W.stamina + dt * (18 + fort * 3.5), 0, 100);
-      W.hunger = Math.max(0, W.hunger - dt * 0.24);
+      if (!W.sprinting) W.stamina = clamp(W.stamina + dt * staminaRegenRate(), 0, 100);
+      W.hunger = Math.max(0, W.hunger - dt * 0.15);
       const b = currentBiome(), aSt = armorStats();
-      const thirstDrain = (b.hazard === "heat" && aSt.heatRes < 70) ? 0.95 : 0.32;
+      const thirstDrain = (b.hazard === "heat" && aSt.heatRes < 70) ? 0.62 : 0.21;
       W.thirst = Math.max(0, W.thirst - dt * thirstDrain);
       if (W.hunger <= 0 || W.thirst <= 0) W.hp -= dt * 1.4;
       if (W.bleeding) W.hp -= dt * 2.2;
@@ -8705,7 +9183,7 @@ input[type="text"], select.mc-sel {
         const detRange = (isBM ? 900 : (W.sneaking ? (130 - (W.skills.agility || 0) * 14) : 340)) * (weaponHasMod("silencer_mod") ? 0.72 : 1);
         if (dist < closestDet) closestDet = dist;
         if (dist < detRange || z.enraged) {
-          const zSpd = (z.kind === "crawler" ? 42 : z.kind === "feral" ? 118 : isNight || isBM ? 105 : 64) * (z.enraged ? 1.38 : 1);
+          const zSpd = (z.kind === "crawler" ? 34 : z.kind === "feral" ? 112 : isNight || isBM ? 96 : 40) * (z.enraged ? 1.38 : 1);
           const ang = Math.atan2(W.py - z.y, W.px - z.x);
           z.facing = Math.cos(ang) >= 0 ? 1 : -1;
           z.anim += dt * (zSpd / 50);
@@ -8869,6 +9347,13 @@ input[type="text"], select.mc-sel {
         ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(sx, sy - 12, 130, 0, Math.PI * 2); ctx.fill();
       }
     }
+    drawOverheadBars(ctx, camX, camY);
+    if (W.dust) for (const p of W.dust) {
+      ctx.globalAlpha = clamp(p.life * 2, 0, 0.45);
+      ctx.fillStyle = "#d6c7a1";
+      ctx.beginPath(); ctx.arc(p.x - camX, p.y - camY, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
     drawExpansionOverlay(ctx, VL, VT, VW, VH, camX, camY, now);
 
     hudAccum += rawDt;
@@ -8882,7 +9367,6 @@ input[type="text"], select.mc-sel {
     if (document.activeElement && document.activeElement.tagName === "INPUT") return;
     const k = e.key.toLowerCase();
     keys[k] = true;
-    if (k === "shift") { W.sneaking = true; syncHud(); }
     if (k === "escape") {
       if (mapOpen) { toggleWorldMap(false); return; }
       if (buildMode) exitBuildMode();
@@ -8893,7 +9377,8 @@ input[type="text"], select.mc-sel {
     if (paused) return;
     if (k === "i" || k === "tab") { e.preventDefault(); togglePanel("bag"); return; }
     if (k === "p") { togglePanel("char"); return; }
-    if (k === "c") { togglePanel("craft"); return; }
+    if (k === "v") { togglePanel("craft"); return; }
+    if (k === "c") { if (W) { W.sneaking = !W.sneaking; if (W.sneaking) { W.sprinting = false; sprintToggle = false; } syncHud(); } return; }
     if (k === "b") { togglePanel("build"); return; }
     if (k === "k") { togglePanel("skills"); return; }
     if (k === "t") { togglePanel("trader"); return; }
@@ -8909,7 +9394,7 @@ input[type="text"], select.mc-sel {
   window.addEventListener("keyup", (e) => {
     const k = e.key.toLowerCase();
     keys[k] = false;
-    if (k === "shift" && W) { W.sneaking = false; syncHud(); }
+    if (k === "shift" && W) { W.sprinting = false; syncHud(); }
   });
   window.addEventListener("wheel", (e) => {
     if (phase !== "play" || paused || openPanel !== "none") return;
@@ -8923,7 +9408,7 @@ input[type="text"], select.mc-sel {
   canvasEl.addEventListener("contextmenu", (e) => { e.preventDefault(); if (buildMode) exitBuildMode(); });
 
   // HUD & Modal Buttons
-  document.querySelectorAll(".topbtns [data-panel], .mc-tabs [data-panel]").forEach((b) => {
+  document.querySelectorAll("[data-panel]").forEach((b) => {
     b.addEventListener("click", () => togglePanel(b.dataset.panel));
   });
   $("btnClosePanel").onclick = closePanel;
@@ -8946,6 +9431,7 @@ input[type="text"], select.mc-sel {
   function joyReset() {
     joy.id = null; touchDir.dx = 0; touchDir.dy = 0;
     const nub = $("joyNub"); if (nub) nub.style.transform = "translate(0px, 0px)";
+    const base = $("joyBase"); if (base) base.classList.remove("tilted");
   }
   function joyMove(e) {
     const R = Math.max(22, joyBaseRadius() * 0.64);
@@ -8953,8 +9439,14 @@ input[type="text"], select.mc-sel {
     const d = Math.hypot(dx, dy);
     if (d > R) { dx = dx / d * R; dy = dy / d * R; }
     $("joyNub").style.transform = "translate(" + dx + "px," + dy + "px)";
-    if (Math.hypot(dx, dy) / R < 0.18) { touchDir.dx = 0; touchDir.dy = 0; return; }
+    const base = $("joyBase");
+    if (Math.hypot(dx, dy) / R < 0.18) { touchDir.dx = 0; touchDir.dy = 0; if (base) base.classList.remove("tilted"); return; }
     touchDir.dx = dx / R; touchDir.dy = dy / R;
+    if (base) {
+      base.classList.add("tilted");
+      const ang = (Math.atan2(dy, dx) * 180 / Math.PI + 90);
+      base.style.setProperty("--joy-ang", ang + "deg");
+    }
   }
   function isTouchUI() {
     return !!(window.matchMedia && (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(max-width: 900px)").matches));
@@ -8989,8 +9481,26 @@ input[type="text"], select.mc-sel {
 
     $("btnAttack").addEventListener("pointerdown", (e) => { e.preventDefault(); performAttack(); });
     $("btnInteract").addEventListener("pointerdown", (e) => { e.preventDefault(); performInteract(); });
-    $("btnSneakMob").addEventListener("pointerdown", (e) => { e.preventDefault(); if (!W) return; W.sneaking = !W.sneaking; $("btnSneakMob").classList.toggle("on", !!W.sneaking); syncHud(); });
+    $("btnSneakMob").addEventListener("pointerdown", (e) => { e.preventDefault(); if (!W) return; W.sneaking = !W.sneaking; if (W.sneaking) { W.sprinting = false; sprintToggle = false; sprintHeld = false; } $("btnSneakMob").classList.toggle("on", !!W.sneaking); syncHud(); });
     $("btnQuickBuild").addEventListener("pointerdown", (e) => { e.preventDefault(); if (buildMode) exitBuildMode(); else togglePanel("build"); });
+    const sprintBtn = $("btnSprintMob");
+    let sprintDownAt = 0;
+    if (sprintBtn) {
+      sprintBtn.addEventListener("pointerdown", (e) => {
+        e.preventDefault(); if (!W) return;
+        sprintHeld = true; sprintDownAt = performance.now();
+        if (W.sneaking) { W.sneaking = false; }
+        try { sprintBtn.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      const endSprint = (e) => {
+        if (!sprintHeld) return;
+        sprintHeld = false;
+        if (performance.now() - sprintDownAt < 280) sprintToggle = !sprintToggle;
+        if (W) syncHud();
+      };
+      sprintBtn.addEventListener("pointerup", endSprint);
+      sprintBtn.addEventListener("pointercancel", endSprint);
+    }
 
     $("btPlace").addEventListener("pointerdown", (e) => { e.preventDefault(); touchBuildPlace(); });
     $("btUpgrade").addEventListener("pointerdown", (e) => { e.preventDefault(); if (buildMode) buildMode.upgradeMode = !buildMode.upgradeMode; updateBuildTouch(); });
@@ -9021,12 +9531,15 @@ input[type="text"], select.mc-sel {
     const bt = $("buildTouch"); if (!bt) return;
     const show = !!buildMode && isTouchUI();
     bt.classList.toggle("hidden", !show);
+    const touch = $("touch"); if (touch) touch.classList.toggle("building", show);
     if (show) {
-      $("btPlace").textContent = buildMode.upgradeMode ? "UPGRADE / REPAIR" : "PLACE";
-      $("btUpgrade").textContent = buildMode.upgradeMode ? "TO PLACE MODE" : "UPGRADE";
+      $("btPlace").textContent = buildMode.upgradeMode ? "FIX" : "PLACE";
+      $("btUpgrade").textContent = buildMode.upgradeMode ? "PLACE" : "UPG";
     }
     if (!buildMode) touchBuildTarget = null;
     const sn = $("btnSneakMob"); if (sn && W) sn.classList.toggle("on", !!W.sneaking);
+    const rideBtn = $("btnRideMob");
+    if (rideBtn && W) rideBtn.textContent = (W.ridingVehicleId || nearestVehicle(74)) ? "🏍" : "💊";
   }
 
 })();
