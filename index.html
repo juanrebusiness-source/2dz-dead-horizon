@@ -1602,7 +1602,7 @@ input[type="text"], select.mc-sel {
 #touch .actpad.radial {
   position: fixed; pointer-events: none;
   right: calc(6px + var(--safe-r)); bottom: calc(8px + var(--safe-b));
-  width: 168px; height: 168px; display: block;
+  width: 214px; height: 204px; display: block;
 }
 #touch .actpad.radial .rad-btn { position: absolute; pointer-events: auto; }
 #hud #touch .actpad.radial .rad-btn, .rad-btn {
@@ -1613,20 +1613,22 @@ input[type="text"], select.mc-sel {
   font-size: 16px; color: #f8f1d8;
 }
 #hud #touch .actpad.radial .rad-atk, .rad-atk {
-  width: 74px; height: 74px; right: 4px; bottom: 4px; font-size: 26px;
+  width: 70px; height: 70px; right: 8px; bottom: 8px; font-size: 26px;
   background: radial-gradient(circle at 35% 28%, #3a4658, #12161d) !important;
-  box-shadow: 0 0 0 3px #d4af5a, 0 0 0 6px rgba(56,189,248,0.35), 0 0 18px rgba(56,189,248,0.28), 0 6px 14px rgba(0,0,0,0.5) !important;
+  box-shadow: 0 0 0 3px #d4af5a, 0 0 0 5px rgba(56,189,248,0.28), 0 6px 14px rgba(0,0,0,0.5) !important;
 }
-.rad-use { width: 46px; height: 46px; right: 86px; bottom: 18px; }
-.rad-sprint { width: 46px; height: 46px; right: 78px; bottom: 72px; }
-.rad-build { width: 42px; height: 42px; right: 28px; bottom: 86px; font-size: 15px; }
-.rad-sneak { width: 42px; height: 42px; right: 8px; bottom: 86px; font-size: 15px; }
-.rad-ride { width: 42px; height: 42px; right: 108px; bottom: 86px; font-size: 15px; }
+#hud #touch .actpad.radial .rad-use, .rad-use { width: 42px; height: 42px; right: 94px; bottom: 18px; }
+#hud #touch .actpad.radial .rad-sprint, .rad-sprint { width: 42px; height: 42px; right: 96px; bottom: 82px; }
+#hud #touch .actpad.radial .rad-build, .rad-build { width: 40px; height: 40px; right: 54px; bottom: 120px; font-size: 15px; }
+#hud #touch .actpad.radial .rad-sneak, .rad-sneak { width: 40px; height: 40px; right: 8px; bottom: 96px; font-size: 15px; }
+#hud #touch .actpad.radial #btnRideMob, #hud #touch .actpad.radial .rad-ride, .rad-ride {
+  width: 40px; height: 40px; right: 146px; bottom: 66px; font-size: 15px;
+}
 .rad-btn.on, .rad-sprint.on {
   box-shadow: 0 0 0 2px #67e8f9, 0 0 14px rgba(103,232,249,0.7), 0 0 0 5px rgba(246,213,106,0.35);
 }
 .rad-sprint .stam-ring {
-  position: absolute; inset: -4px; border-radius: 50%; pointer-events: none;
+  position: absolute; inset: 1px; border-radius: 50%; pointer-events: none;
   background: conic-gradient(#67e8f9 calc(var(--stam, 100) * 1%), rgba(255,255,255,0.12) 0);
   -webkit-mask: radial-gradient(circle, transparent 68%, #000 70%);
   mask: radial-gradient(circle, transparent 68%, #000 70%);
@@ -1634,7 +1636,7 @@ input[type="text"], select.mc-sel {
 #buildTouch.radial-build {
   position: fixed; pointer-events: none;
   right: calc(6px + var(--safe-r)); bottom: calc(8px + var(--safe-b));
-  width: 168px; height: 168px; display: none;
+  width: 214px; height: 204px; display: none;
 }
 #buildTouch.radial-build:not(.hidden) { display: block; }
 #buildTouch.radial-build button {
@@ -1642,8 +1644,8 @@ input[type="text"], select.mc-sel {
   font-size: 10px; padding: 0;
 }
 #btPlace { right: 8px; bottom: 10px; width: 70px !important; height: 70px !important; font-size: 12px !important; }
-#btUpgrade { right: 86px; bottom: 28px; }
-#btCancel { right: 78px; bottom: 88px; }
+#btUpgrade { right: 92px; bottom: 28px; }
+#btCancel { right: 78px; bottom: 96px; }
 #touch.building .actpad { display: none !important; }
 
 @media (pointer: coarse), (max-width: 900px) {
@@ -1666,8 +1668,8 @@ input[type="text"], select.mc-sel {
   #rightMenu { top: calc(52px + var(--safe-t)); gap: 4px; }
   .rm-btn { width: 26px; height: 26px; font-size: 12px; }
   #hud .hud-bottom {
-    width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 310px);
-    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 310px);
+    width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 390px);
+    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 390px);
     bottom: calc(3px + var(--safe-b));
   }
   #rightMenu {
@@ -1684,17 +1686,19 @@ input[type="text"], select.mc-sel {
   #joyZone { width: 92px; height: 92px; }
   #joyBase { width: 78px; height: 78px; left: 6px; bottom: 6px; }
   #joyNub { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
-  #touch .actpad.radial, #buildTouch.radial-build { width: 128px; height: 128px; }
-  .rad-atk { width: 56px; height: 56px; font-size: 20px; }
-  .rad-use, .rad-sprint { width: 36px; height: 36px; font-size: 13px; }
-  .rad-build, .rad-sneak, .rad-ride { width: 32px; height: 32px; font-size: 12px; }
-  .rad-use { right: 64px; bottom: 12px; }
-  .rad-sprint { right: 58px; bottom: 52px; }
-  .rad-build { right: 22px; bottom: 64px; }
-  .rad-sneak { right: 4px; bottom: 64px; }
-  .rad-ride { right: 82px; bottom: 64px; }
-  #btPlace { width: 54px !important; height: 54px !important; }
+  #touch .actpad.radial, #buildTouch.radial-build { width: 172px; height: 154px; }
+  #hud #touch .actpad.radial .rad-atk, .rad-atk { width: 52px; height: 52px; right: 4px; bottom: 4px; font-size: 20px; }
+  #hud #touch .actpad.radial .rad-use, .rad-use { width: 32px; height: 32px; right: 66px; bottom: 10px; font-size: 13px; }
+  #hud #touch .actpad.radial .rad-sprint, .rad-sprint { width: 32px; height: 32px; right: 68px; bottom: 52px; font-size: 13px; }
+  #hud #touch .actpad.radial .rad-build, .rad-build { width: 30px; height: 30px; right: 40px; bottom: 88px; font-size: 12px; }
+  #hud #touch .actpad.radial .rad-sneak, .rad-sneak { width: 30px; height: 30px; right: 4px; bottom: 66px; font-size: 12px; }
+  #hud #touch .actpad.radial #btnRideMob, #hud #touch .actpad.radial .rad-ride, .rad-ride {
+    width: 30px; height: 30px; right: 108px; bottom: 48px; font-size: 12px;
+  }
+  #btPlace { width: 54px !important; height: 54px !important; right: 6px; bottom: 8px; }
   #btUpgrade, #btCancel { width: 40px; height: 40px; }
+  #btUpgrade { right: 70px; bottom: 22px; }
+  #btCancel { right: 58px; bottom: 74px; }
   #stealthBadge { top: calc(90px + var(--safe-t)); font-size: 9px; }
   #effects { top: calc(52px + var(--safe-t)); }
   #chatLog { display: none; }
@@ -1703,8 +1707,8 @@ input[type="text"], select.mc-sel {
 }
 @media (orientation: landscape) and (max-height: 480px) and (max-width: 720px) {
   #hud .hud-bottom {
-    width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 300px);
-    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 300px);
+    width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 390px);
+    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 390px);
   }
   #statusStrip { max-width: calc(var(--vvw) - 160px); }
 }
@@ -1721,13 +1725,13 @@ input[type="text"], select.mc-sel {
   #hud .hud-bottom {
     width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 16px);
     max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 16px);
-    bottom: calc(186px + var(--safe-b));
+    bottom: calc(224px + var(--safe-b));
   }
   #joyZone { bottom: calc(8px + var(--safe-b)); }
   #touch .actpad.radial, #buildTouch.radial-build { bottom: calc(8px + var(--safe-b)); }
-  #promptEl { bottom: calc(224px + var(--safe-b)); }
-  #fuelHud { bottom: calc(224px + var(--safe-b)); }
-  #chatLog { bottom: calc(224px + var(--safe-b)); left: calc(8px + var(--safe-l)); width: calc(100vw - 16px); }
+  #promptEl { bottom: calc(262px + var(--safe-b)); }
+  #fuelHud { bottom: calc(262px + var(--safe-b)); }
+  #chatLog { bottom: calc(262px + var(--safe-b)); left: calc(8px + var(--safe-l)); width: calc(100vw - 16px); }
   #stealthBadge { top: calc(118px + var(--safe-t)); }
 }
 
