@@ -17,13 +17,30 @@
     --mc-face: #c6c6c6; --mc-hi: #ffffff; --mc-sh: #555555; --mc-out: #1f1f1f;
     --mc-slot: #8b8b8b; --mc-slot-sh: #373737; --mc-dark: #2a2a2a;
     --text: #ffffff; --muted: #cfcfcf;
+    --vvw: 100dvw; --vvh: 100dvh; --vvox: 0px; --vvoy: 0px;
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-r: env(safe-area-inset-right, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-l: env(safe-area-inset-left, 0px);
   }
-  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+  html, body {
+    margin: 0; padding: 0; overflow: hidden; background: #000;
+    width: var(--vvw); height: var(--vvh);
+    max-width: 100%; max-height: 100%;
+    position: fixed; left: var(--vvox); top: var(--vvoy);
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
   body {
     color: #fff; font-family: "Courier New", Courier, ui-monospace, monospace; font-weight: 700;
     text-shadow: 2px 2px 0 #1e1e1e; user-select: none; -webkit-user-select: none;
   }
-  canvas#game { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; background: #0d0f12; touch-action: none; cursor: crosshair; image-rendering: pixelated; }
+  canvas#game {
+    position: fixed; left: var(--vvox); top: var(--vvoy);
+    width: var(--vvw); height: var(--vvh);
+    display: block; background: #0d0f12; touch-action: none; cursor: crosshair; image-rendering: pixelated;
+  }
   .hidden { display: none !important; }
   .muted { color: #d8d8d8; font-size: 12px; }
 
@@ -62,8 +79,9 @@
   }
   .mc-slot.sel-slot { outline: 3px solid #fff; outline-offset: -1px; z-index: 2; }
   input[type="text"], select.mc-sel {
-    width: 100%; padding: 6px 8px; margin-top: 3px; font-family: inherit; font-weight: 700; font-size: 13px;
+    width: 100%; padding: 6px 8px; margin-top: 3px; font-family: inherit; font-weight: 700; font-size: 16px;
     color: #fff; background: #141418; border: 2px solid #7a7a7a; text-shadow: 1px 1px 0 #000;
+    touch-action: manipulation;
   }
 
   /* Quality tier badges */
@@ -347,7 +365,7 @@
 
   /* ---------- Animated Title Screen ---------- */
   #creatorScreen { background: #090b10 !important; }
-  canvas#titleBg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+  canvas#titleBg { position: fixed; left: var(--vvox); top: var(--vvoy); width: var(--vvw); height: var(--vvh); z-index: 0; pointer-events: none; }
   .title-box { position: relative; z-index: 2; }
   .title-banner {
     text-align: center; padding: 10px 16px 8px;
@@ -1033,6 +1051,212 @@ html, body { overscroll-behavior: none; }
 .mob-act-row .mc-btn { min-height: 42px; padding: 8px 12px; font-size: 13px; flex: 1 1 28%; touch-action: manipulation; }
 .mob-act-row .mc-btn:disabled { opacity: 0.45; }
 @media (pointer: coarse) { #buildBar button { display: none !important; } #buildBar .kb-hint { display: none; } }
+
+/* ===== iPhone Safari viewport lock + compact mobile HUD ===== */
+html, body, #gameScreen, #hud, #touch, #creatorScreen, #invOverlay, #pauseScreen, #deathScreen {
+  max-width: var(--vvw);
+  max-height: var(--vvh);
+}
+#gameScreen, #hud, #touch {
+  position: fixed;
+  left: var(--vvox); top: var(--vvoy);
+  width: var(--vvw); height: var(--vvh);
+  right: auto; bottom: auto;
+}
+#creatorScreen, #invOverlay, #pauseScreen, #deathScreen {
+  left: var(--vvox); top: var(--vvoy); right: auto; bottom: auto;
+  width: var(--vvw); height: var(--vvh);
+}
+button, .mc-btn, .mc-tab, .mc-slot, .hb-slot, .icon-btn, .swatch, .cat-pill, .list-row {
+  touch-action: manipulation;
+}
+#hotbar, #hotbar .hb-slot { touch-action: manipulation; }
+#creatorScreen, #panelArea, .item-list, #invOverlay, #pauseScreen, #deathScreen {
+  touch-action: pan-y;
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  #hud .hud-bottom {
+    width: min(528px, calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 12px));
+    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 12px);
+    bottom: calc(4px + var(--safe-b));
+    padding-bottom: 0;
+  }
+  #hud .topline {
+    top: calc(4px + var(--safe-t));
+    left: calc(4px + var(--safe-l));
+    right: calc(4px + var(--safe-r));
+    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 8px);
+    padding-top: 0;
+  }
+  #hud .topbtns {
+    right: calc(4px + var(--safe-r));
+    left: calc(4px + var(--safe-l));
+    max-width: none;
+  }
+  #joyZone {
+    left: calc(4px + var(--safe-l));
+    bottom: calc(118px + var(--safe-b));
+    width: 148px; height: 156px;
+  }
+  #joyBase { width: 112px; height: 112px; left: 16px; bottom: 18px; }
+  #joyNub { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
+  #touch .actpad {
+    right: calc(6px + var(--safe-r));
+    bottom: calc(124px + var(--safe-b));
+    gap: 6px;
+  }
+  #touch .tbtn-atk { width: 68px; height: 68px; font-size: 16px; }
+  #touch .tbtn { width: 52px; height: 52px; font-size: 13px; }
+  #touch .tbtn-sm { width: 46px; height: 46px; font-size: 9px; }
+  #hud #hotbar { max-width: 100%; width: 100%; }
+  #hud .stat-rows, #hud .bars { max-width: 100%; }
+}
+
+/* Tight iPhone Safari landscape: keep every control on-screen with no overlap */
+@media (orientation: landscape) and (max-height: 480px) {
+  #hud .topline {
+    top: calc(3px + var(--safe-t));
+    left: calc(4px + var(--safe-l));
+    right: auto;
+    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 250px);
+    gap: 3px;
+  }
+  #hud .topline .pill {
+    padding: 2px 6px 4px 9px;
+    gap: 4px;
+    font-size: 10px;
+  }
+  #hud #hudEnv { display: none; }
+  #hud #btnSpeed { padding: 3px 6px !important; font-size: 10px !important; }
+  #hud .topbtns {
+    top: calc(3px + var(--safe-t));
+    right: calc(4px + var(--safe-r));
+    left: auto;
+    max-width: 246px;
+    gap: 3px;
+    flex-wrap: nowrap;
+  }
+  #hud .topbtns .icon-btn {
+    min-width: 30px;
+    height: 28px;
+    padding: 0 4px 1px;
+    font-size: 9px;
+  }
+  #hud .topbtns .icon-btn small { display: none; }
+  #hud #stealthBadge { top: calc(36px + var(--safe-t)); left: calc(4px + var(--safe-l)); font-size: 9px; }
+  #hud #effects { top: calc(36px + var(--safe-t)); right: calc(4px + var(--safe-r)); }
+  #hud #chatLog { display: none; }
+  #hud #promptEl { bottom: auto; top: calc(38px + var(--safe-t)); font-size: 10px; padding: 2px 7px; }
+  #hud #buildBar, #hud #searchBar { top: calc(38px + var(--safe-t)); }
+
+  #hud .hud-bottom {
+    left: 50%;
+    width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 214px);
+    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 214px);
+    bottom: calc(3px + var(--safe-b));
+    gap: 2px;
+  }
+  #hud #heldName { display: none; }
+  #hud .stat-rows { padding: 2px 5px; gap: 4px; max-width: 100%; }
+  #hud .icon-row { height: 11px; gap: 1px; }
+  #hud .icon-row svg { width: 10px; height: 10px; }
+  #hud .bars { max-width: 100%; gap: 2px; }
+  #hud .bar { height: 6px; }
+  #hud .bar.stam { height: 4px; }
+  #hud #levelNum { top: -11px; font-size: 9px; line-height: 12px; padding: 0 5px; }
+  #hud #hotbar { gap: 2px; padding: 2px; max-width: 100%; width: 100%; }
+  #hud .hb-slot { aspect-ratio: auto; height: 36px; }
+  #hud .slot-key { font-size: 7px; top: 0; left: 2px; }
+  #hud .slot-qty { font-size: 8px; }
+
+  #joyZone {
+    left: calc(3px + var(--safe-l));
+    bottom: calc(3px + var(--safe-b));
+    width: 96px; height: 96px;
+  }
+  #joyBase { width: 84px; height: 84px; left: 6px; bottom: 6px; border-width: 2px; }
+  #joyNub { width: 38px; height: 38px; margin: -19px 0 0 -19px; border-width: 2px; }
+  #touch .actpad {
+    right: calc(4px + var(--safe-r));
+    bottom: calc(4px + var(--safe-b));
+    gap: 4px;
+  }
+  #touch .tbtn-atk { width: 54px; height: 54px; font-size: 13px; }
+  #touch .tbtn { width: 42px; height: 42px; font-size: 11px; }
+  #touch .tbtn-row { gap: 4px; }
+  #touch .tbtn-sm { width: 38px; height: 38px; font-size: 8px; }
+  #buildTouch {
+    left: calc(104px + var(--safe-l));
+    right: auto;
+    transform: none;
+    top: auto;
+    bottom: calc(108px + var(--safe-b));
+  }
+
+  #creatorScreen { padding: calc(4px + var(--safe-t)) calc(6px + var(--safe-r)) calc(4px + var(--safe-b)) calc(6px + var(--safe-l)); }
+  #creatorScreen .title-box { width: min(920px, 100%); gap: 6px; }
+  .mc-logo { font-size: 26px; }
+  .mc-sub { font-size: 10px; }
+  #creatorScreen .creator-grid { grid-template-columns: 200px 1fr !important; gap: 6px; }
+  #creatorScreen .doll-window { max-height: 96px; }
+  #creatorScreen .mc-panel { padding: 6px; }
+  #creatorScreen .mc-btn { min-height: 34px; }
+  #creatorScreen select, #creatorScreen input { min-height: 32px; }
+
+  #invOverlay { padding: 4px; }
+  .mc-win { width: 100%; max-height: calc(var(--vvh) - 8px); padding: 6px; gap: 4px; }
+  .mc-tabs { gap: 3px; padding-bottom: 3px; }
+  .mc-tab { padding: 5px 7px; font-size: 11px; }
+  #panelArea { max-height: calc(var(--vvh) - 52px); }
+  .inv-top { grid-template-columns: 44px 88px 1fr; gap: 5px; margin-bottom: 4px; }
+  #invDoll { min-height: 96px; }
+  .mc-2col { min-height: 0; }
+  .item-list { max-height: none; }
+  .sk-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 5px; }
+}
+
+@media (orientation: landscape) and (max-height: 480px) and (max-width: 720px) {
+  #hud .hud-bottom {
+    width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 196px);
+    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 196px);
+  }
+  #hud .topline { max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 8px); }
+  #hud .topbtns {
+    top: calc(32px + var(--safe-t));
+    left: calc(4px + var(--safe-l));
+    right: calc(4px + var(--safe-r));
+    max-width: none;
+    justify-content: flex-end;
+  }
+  #hud #stealthBadge, #hud #effects { top: calc(62px + var(--safe-t)); }
+  #hud #promptEl, #hud #buildBar, #hud #searchBar { top: calc(62px + var(--safe-t)); }
+  #joyZone { width: 90px; height: 90px; }
+  #joyBase { width: 78px; height: 78px; }
+  #touch .tbtn-atk { width: 50px; height: 50px; font-size: 12px; }
+  #touch .tbtn { width: 40px; height: 40px; }
+  #touch .tbtn-sm { width: 36px; height: 36px; }
+  #creatorScreen .creator-grid { grid-template-columns: 180px 1fr !important; }
+}
+
+@media (orientation: portrait) and (max-width: 430px) {
+  #hud .topbtns { top: calc(52px + var(--safe-t)); }
+  #hud #stealthBadge { top: calc(88px + var(--safe-t)); }
+  #hud #effects { top: calc(88px + var(--safe-t)); }
+  #hud .hud-bottom {
+    width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 8px);
+    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 8px);
+  }
+  #hud #hotbar { gap: 1px; padding: 2px; }
+  #joyZone { bottom: calc(148px + var(--safe-b)); width: 140px; height: 148px; }
+  #joyBase { width: 108px; height: 108px; }
+  #touch .actpad { bottom: calc(154px + var(--safe-b)); }
+  #hud #promptEl { bottom: calc(188px + var(--safe-b)); }
+  #creatorScreen { padding: calc(8px + var(--safe-t)) calc(8px + var(--safe-r)) calc(8px + var(--safe-b)) calc(8px + var(--safe-l)); }
+  #invOverlay { padding: 6px; }
+  .mc-win { max-height: calc(var(--vvh) - 12px); }
+  #panelArea { max-height: calc(var(--vvh) - 86px); }
+}
 
 </style>
 </head>
@@ -6501,18 +6725,49 @@ html, body { overscroll-behavior: none; }
     if (bagBtn) bagBtn.innerHTML = 'BAG<small>' + usedSlots() + '/30</small>';
   }
 
-  function resizeView() {
+  function viewportMetrics() {
+    const vv = window.visualViewport;
+    const w = Math.max(1, Math.round((vv && vv.width) || window.innerWidth || 1));
+    const h = Math.max(1, Math.round((vv && vv.height) || window.innerHeight || 1));
+    const ox = Math.round((vv && vv.offsetLeft) || 0);
+    const oy = Math.round((vv && vv.offsetTop) || 0);
+    return { w, h, ox, oy, scale: (vv && vv.scale) || 1 };
+  }
+  function resizeView(vw, vh) {
     const c = $("game"); if (!c) return;
-    const vw = window.innerWidth, vh = window.innerHeight;
+    if (vw == null || vh == null) {
+      const m = viewportMetrics();
+      vw = m.w; vh = m.h;
+    }
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     c.width = Math.round(vw * dpr); c.height = Math.round(vh * dpr);
+    c.style.width = vw + "px";
+    c.style.height = vh + "px";
     const portrait = vh > vw;
     viewScale = portrait ? Math.max(vw / 620, vh / 1220) : Math.max(vw / CANVAS_W, vh / CANVAS_H);
     const visW = vw / viewScale, visH = vh / viewScale;
     viewOX = (CANVAS_W - visW) / 2;
-    viewOY = (CANVAS_H - visH) / 2 + (portrait ? -36 : (window.innerHeight < 480 ? 70 : 18));
+    viewOY = (CANVAS_H - visH) / 2 + (portrait ? -36 : (vh < 480 ? 70 : 18));
   }
-  window.addEventListener("resize", resizeView);
+  function syncViewport() {
+    const m = viewportMetrics();
+    const root = document.documentElement;
+    root.style.setProperty("--vvw", m.w + "px");
+    root.style.setProperty("--vvh", m.h + "px");
+    root.style.setProperty("--vvox", m.ox + "px");
+    root.style.setProperty("--vvoy", m.oy + "px");
+    resizeView(m.w, m.h);
+  }
+  window.addEventListener("resize", syncViewport);
+  window.addEventListener("orientationchange", () => { syncViewport(); setTimeout(syncViewport, 80); setTimeout(syncViewport, 280); });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncViewport);
+    window.visualViewport.addEventListener("scroll", syncViewport);
+  }
+  ["gesturestart", "gesturechange", "gestureend"].forEach((type) => {
+    document.addEventListener(type, (e) => e.preventDefault(), { passive: false });
+  });
+  syncViewport();
 
   // ---------- Animated Title Screen & Character Creator ----------
   function renderTitleBg(now) {
@@ -7733,9 +7988,11 @@ html, body { overscroll-behavior: none; }
 
     // ---------- Render Pipeline ----------
     const c = $("game"), ctx = c.getContext("2d");
-    const dpr = c.width / window.innerWidth;
+    const cssW = c.clientWidth || viewportMetrics().w;
+    const cssH = c.clientHeight || viewportMetrics().h;
+    const dpr = c.width / cssW;
     ctx.setTransform(dpr * viewScale, 0, 0, dpr * viewScale, -viewOX * dpr * viewScale, -viewOY * dpr * viewScale);
-    const VL = viewOX - 4, VT = viewOY - 4, VW = window.innerWidth / viewScale + 8, VH = window.innerHeight / viewScale + 8;
+    const VL = viewOX - 4, VT = viewOY - 4, VW = cssW / viewScale + 8, VH = cssH / viewScale + 8;
     const camX = W.px - CANVAS_W / 2;
     const isNight = W.hour >= 21 || W.hour < 5.5;
 
@@ -7895,7 +8152,7 @@ html, body { overscroll-behavior: none; }
     const nub = $("joyNub"); if (nub) nub.style.transform = "translate(0px, 0px)";
   }
   function joyMove(e) {
-    const R = 40;
+    const R = Math.max(22, joyBaseRadius() * 0.64);
     let dx = e.clientX - joy.cx, dy = e.clientY - joy.cy;
     const d = Math.hypot(dx, dy);
     if (d > R) { dx = dx / d * R; dy = dy / d * R; }
@@ -7903,17 +8160,25 @@ html, body { overscroll-behavior: none; }
     if (Math.hypot(dx, dy) / R < 0.18) { touchDir.dx = 0; touchDir.dy = 0; return; }
     touchDir.dx = dx / R; touchDir.dy = dy / R;
   }
-  function isTouchUI() { return !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); }
+  function isTouchUI() {
+    return !!(window.matchMedia && (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(max-width: 900px)").matches));
+  }
+  function joyBaseRadius() {
+    const base = $("joyBase");
+    const w = base ? base.getBoundingClientRect().width : 124;
+    return Math.max(28, w / 2);
+  }
   function initTouchControls() {
     const zone = $("joyZone");
     if (!zone) return;
     zone.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       const base = $("joyBase");
+      const rad = joyBaseRadius();
       const zr = zone.getBoundingClientRect();
-      const bx = Math.max(62, Math.min(zr.width - 62, e.clientX - zr.left));
-      const by = Math.max(62, Math.min(zr.height - 62, e.clientY - zr.top));
-      base.style.left = (bx - 62) + "px"; base.style.bottom = "auto"; base.style.top = (by - 62) + "px";
+      const bx = Math.max(rad, Math.min(zr.width - rad, e.clientX - zr.left));
+      const by = Math.max(rad, Math.min(zr.height - rad, e.clientY - zr.top));
+      base.style.left = (bx - rad) + "px"; base.style.bottom = "auto"; base.style.top = (by - rad) + "px";
       const br = base.getBoundingClientRect();
       joy.cx = br.left + br.width / 2; joy.cy = br.top + br.height / 2;
       joy.id = e.pointerId;
