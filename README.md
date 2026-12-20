@@ -1,2 +1,3 @@
-# 2dz-dead-horizon
-2D Zombie game 
+# 2DZ: Dead Horizon
+
+Play: https://juanrebusiness-source.github.io/2dz-dead-horizon/
