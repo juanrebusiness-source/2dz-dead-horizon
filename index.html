@@ -1702,7 +1702,7 @@ input[type="text"], select.mc-sel {
   #stealthBadge { top: calc(90px + var(--safe-t)); font-size: 9px; }
   #effects { top: calc(52px + var(--safe-t)); }
   #chatLog { display: none; }
-  #promptEl, #searchBar, #buildBar { top: calc(36px + var(--safe-t)); bottom: auto; }
+  #promptEl, #searchBar, #buildBar { top: auto; bottom: calc(42px + var(--safe-b)); }
   #fuelHud { bottom: calc(40px + var(--safe-b)); left: calc(98px + var(--safe-l)); }
 }
 @media (orientation: landscape) and (max-height: 480px) and (max-width: 720px) {
@@ -1735,10 +1735,234 @@ input[type="text"], select.mc-sel {
   #stealthBadge { top: calc(118px + var(--safe-t)); }
 }
 
+/* ===== Calm landscape HUD + compact floating modal ===== */
+#rotateOverlay {
+  position: fixed; inset: 0; z-index: 90;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(ellipse at center, rgba(40,16,22,0.55), rgba(4,6,10,0.94)),
+    repeating-linear-gradient(0deg, #161018 0 28px, #100c12 28px 56px);
+  padding: 18px;
+}
+#rotateOverlay.hidden { display: none !important; }
+.rotate-card { text-align: center; max-width: 320px; }
+.rotate-phone { width: 92px; height: 92px; animation: rotatePhone 1.6s ease-in-out infinite; }
+@keyframes rotatePhone {
+  0%, 18% { transform: rotate(0deg); }
+  55%, 100% { transform: rotate(90deg); }
+}
+.rotate-title {
+  margin-top: 10px; font-size: 26px; font-weight: 900; letter-spacing: 0.5px; color: #f8fafc;
+}
+.rotate-title span { color: #ef4444; }
+.rotate-copy { margin-top: 8px; font-size: 15px; color: #f6d56a; }
+
+.mm-pill {
+  pointer-events: auto; border: 0; cursor: pointer; color: #f8f1d8;
+  font-family: inherit; font-weight: 800; font-size: 11px;
+  height: 24px; padding: 0 9px; border-radius: 999px;
+  background: rgba(12,16,22,0.78);
+  box-shadow: 0 0 0 1px rgba(120, 210, 220, 0.35), 0 3px 8px rgba(0,0,0,0.35);
+}
+#mmUnder { flex-wrap: wrap; }
+#hudCycle, #hudKills, #hudEnv, #hudGS, #statusStrip .st-sub, #btnSpeed { display: none !important; }
+#statusStrip { right: calc(46px + var(--safe-r)); align-items: flex-end; }
+#statusStrip .st-line { flex-wrap: nowrap; }
+#survPills { flex-wrap: nowrap; }
+#rightMenu {
+  top: calc(8px + var(--safe-t));
+  right: calc(8px + var(--safe-r));
+  flex-direction: column;
+}
+.rm-btn { width: 32px; height: 32px; font-size: 15px; }
+#survPills { gap: 4px; }
+.surv-pill { min-width: 64px; }
+.surv-pill span { font-size: 9px; }
+
+#invOverlay {
+  background: rgba(4,6,10,0.34) !important;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  padding: 0 !important;
+  align-items: center;
+  justify-content: center;
+}
+  .mc-win {
+  width: 76% !important;
+  height: 82% !important;
+  max-width: 78% !important;
+  max-height: 84% !important;
+  padding: 8px !important;
+  gap: 6px !important;
+  border-radius: 16px !important;
+  background: rgba(10, 13, 20, 0.82) !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.mc-tabs { gap: 5px; padding-bottom: 4px; flex-wrap: nowrap; }
+.mc-tab { padding: 5px 12px; font-size: 12px; }
+#panelArea {
+  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none !important;
+  padding: 2px;
+}
+.panel-header { padding: 5px 8px; margin-bottom: 6px; font-size: 11px; }
+.cat-pills { margin-bottom: 6px; gap: 4px; }
+.cat-pill { padding: 3px 8px; font-size: 11px; }
+
+.bag-layout {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  gap: 8px;
+  min-height: 0;
+  height: 100%;
+}
+.bag-left {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0;
+}
+.bag-left #invDoll {
+  width: 72px; height: 88px; min-height: 0; max-height: 92px;
+  align-self: center; border-radius: 10px; object-fit: contain;
+}
+.bag-equip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+}
+.bag-equip .equip-slot { aspect-ratio: 1 / 1; min-height: 28px; }
+.bag-actions { display: flex; flex-direction: column; gap: 4px; }
+.bag-actions .mc-btn { padding: 5px 7px; font-size: 11px; min-height: 28px; }
+.bag-right { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.bag-right .inv-label { margin: 0; font-size: 10px; color: #cbd5e1 !important; }
+.bag-right .slot-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
+.bag-right .slot-grid .mc-slot { aspect-ratio: 1 / 1; min-height: 0; }
+.bag-right .slot-grid.hot-row { margin-top: 2px; padding-top: 4px; }
+
+.recipe-grid, .build-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.recipe-card, .build-card {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 6px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 10px;
+  min-height: 36px;
+}
+.recipe-card > span, .build-card > span {
+  display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: nowrap;
+}
+.recipe-card b, .build-card b { white-space: nowrap; }
+.recipe-card.ready-craft, .build-card.ready-craft {
+  border-color: rgba(34,197,94,0.55);
+  background: rgba(34,197,94,0.10);
+}
+.recipe-card .lr-ico, .build-card .lr-ico {
+  width: 28px; height: 28px; image-rendering: pixelated;
+  background: rgba(0,0,0,0.35); border-radius: 6px; padding: 2px;
+}
+.recipe-card b, .build-card b { font-size: 12px; color: #f3f4f6; }
+.recipe-card .ing-pills, .build-card .ing-pills { margin-top: 2px; flex-wrap: nowrap; overflow: hidden; }
+.recipe-card .mc-btn, .build-card .mc-btn {
+  padding: 5px 8px; font-size: 11px; min-height: 28px; white-space: nowrap;
+}
+.more-pills { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 6px; }
+.more-body { min-height: 0; }
+
+#mapOverlay { padding: 0; background: rgba(4,6,10,0.34); }
+#mapCard {
+  width: 76% !important;
+  max-height: 84% !important;
+  height: 82%;
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+  #mmCluster { width: auto; max-width: 168px; }
+  #minimap { width: 70px; height: 70px; border-radius: 12px; }
+  #mmSideBtns { left: 74px; top: 1px; gap: 4px; }
+  .mm-round { width: 22px; height: 22px; font-size: 11px; line-height: 22px; }
+  .mm-pill { height: 20px; font-size: 10px; padding: 0 7px; }
+  #dukeChip { height: 20px; min-width: 40px; font-size: 10px; }
+  #statusStrip { right: calc(42px + var(--safe-r)); max-width: calc(var(--vvw) - 190px); }
+  #statusStrip .st-line { font-size: 11px; gap: 6px; }
+  .surv-pill { min-width: 52px; height: 12px; }
+  .surv-pill span { display: none; }
+  #rightMenu {
+    top: calc(6px + var(--safe-t));
+    right: calc(6px + var(--safe-r));
+    width: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .rm-btn { width: 28px; height: 28px; font-size: 14px; }
+  #hud .hud-bottom {
+    width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 230px);
+    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 230px);
+  }
+  #hud #promptEl, #hud #searchBar, #hud #buildBar {
+    top: auto !important;
+    bottom: calc(44px + var(--safe-b)) !important;
+  }
+  #touch .actpad.radial, #buildTouch.radial-build { width: 168px; height: 148px; }
+  #hud #touch .actpad.radial .rad-atk, .rad-atk { width: 50px; height: 50px; right: 4px; bottom: 4px; font-size: 20px; }
+  #hud #touch .actpad.radial .rad-use, .rad-use { width: 32px; height: 32px; right: 62px; bottom: 10px; font-size: 13px; }
+  #hud #touch .actpad.radial .rad-sprint, .rad-sprint { width: 32px; height: 32px; right: 62px; bottom: 50px; font-size: 13px; }
+  #hud #touch .actpad.radial .rad-build, .rad-build { width: 30px; height: 30px; right: 10px; bottom: 62px; font-size: 12px; }
+  #hud #touch .actpad.radial #btnRideMob, #hud #touch .actpad.radial .rad-ride, .rad-ride {
+    width: 30px; height: 30px; right: 102px; bottom: 50px; font-size: 12px;
+  }
+  .mc-win { width: 76% !important; height: 84% !important; padding: 6px !important; gap: 4px !important; }
+  .mc-tab { padding: 4px 9px; font-size: 11px; }
+  .bag-left #invDoll { width: 58px; height: 68px; max-height: 68px; }
+  .recipe-card, .build-card { min-height: 30px; padding: 2px 5px; grid-template-columns: 22px 1fr auto; gap: 4px; }
+  .recipe-card b, .build-card b { font-size: 11px; }
+  .ing-pill { font-size: 9px; padding: 0 4px; }
+  .recipe-card .lr-ico, .build-card .lr-ico { width: 22px; height: 22px; }
+  .recipe-card .mc-btn, .build-card .mc-btn { min-height: 22px; padding: 2px 7px; font-size: 10px; }
+  .recipe-grid, .build-grid { gap: 4px; }
+  .panel-header { padding: 3px 6px; margin-bottom: 4px; }
+  .mc-tabs { padding-bottom: 3px; }
+  .mc-tab { padding: 3px 8px; }
+  #mapCard { height: 84%; }
+  #mapCanvas { height: calc(84% - 42px); }
+}
+
+@media (orientation: landscape) and (max-height: 280px) {
+  #minimap { width: 62px; height: 62px; }
+  #mmSideBtns { left: 66px; }
+  .bag-left #invDoll { width: 50px; height: 56px; max-height: 56px; }
+  .bag-equip .equip-slot { min-height: 24px; }
+  .recipe-grid, .build-grid { gap: 4px; }
+  .recipe-card, .build-card { min-height: 36px; }
+}
+
+@media (min-width: 1000px) and (min-height: 600px) {
+  .mc-win { width: min(920px, 76%) !important; height: min(680px, 82%) !important; }
+  .bag-left #invDoll { max-height: 140px; }
+}
+
 </style>
 </head>
 <body>
 <canvas id="game" width="900" height="520"></canvas>
+<div id="rotateOverlay" class="hidden" aria-live="polite">
+  <div class="rotate-card">
+    <svg class="rotate-phone" viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="38" y="18" width="44" height="84" rx="8" fill="none" stroke="#f6d56a" stroke-width="4"/>
+      <rect x="52" y="90" width="16" height="4" rx="2" fill="#f6d56a"/>
+      <path d="M22 60c0-18 10-32 26-38" fill="none" stroke="#67e8f9" stroke-width="4" stroke-linecap="round"/>
+      <path d="M42 16l8 8-10 4" fill="none" stroke="#67e8f9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="rotate-title">2DZ: <span>Dead Horizon</span></div>
+    <div class="rotate-copy">Rotate your phone sideways to play</div>
+  </div>
+</div>
 
 <!-- TITLE / CHARACTER CREATOR + SANDBOX SETTINGS -->
 <div id="creatorScreen">
@@ -1819,40 +2043,36 @@ input[type="text"], select.mc-sel {
         <button id="btnMute" class="mm-round" title="Mute / Audio">♪</button>
       </div>
       <div id="mmUnder">
+        <button class="mm-pill" data-panel="bag" title="Bag (I)">Bag</button>
+        <button class="mm-pill" data-panel="craft" title="Craft (V)">Craft</button>
         <div id="dukeChip" title="Duke's Tokens">◆ <span id="hudDukes">0</span></div>
-        <button class="mm-tile" data-panel="craft" title="Craft (V)">⚒</button>
-        <button class="mm-tile" data-panel="bag" title="Bag (I)">🎒</button>
       </div>
     </div>
     <div id="statusStrip">
       <div class="st-line">
         <span id="hudDay">Day 1</span>
         <span id="hudClock">☀ 08:00</span>
-        <span id="hudCycle" class="cyc-day">WALKERS</span>
-        <span id="hudKills">Kills 0</span>
-        <button id="btnSpeed" class="mc-btn pe">1x</button>
+        <span id="hudCycle" class="cyc-day hidden">WALKERS</span>
+        <span id="hudKills" class="hidden">Kills 0</span>
+        <button id="btnSpeed" class="mc-btn pe hidden">1x</button>
         <span id="saveInd"></span>
       </div>
-      <div class="st-line st-sub">
+      <div class="st-line st-sub hidden">
         <span id="hudEnv">PINE FOREST · clear · 70°F</span>
         <span id="hudGS" class="gs-tag">GS 2</span>
       </div>
       <div id="survPills">
-        <div class="surv-pill hp" id="pillHp"><i id="hpFill"></i><span id="hpNum">100/100</span></div>
-        <div class="surv-pill hunger" id="pillHunger"><i id="hungerFill"></i><span id="hungerNum">100</span></div>
-        <div class="surv-pill water" id="pillWater"><i id="waterFill"></i><span id="waterNum">100</span></div>
-        <div class="surv-pill armor" id="pillArmor"><i id="armorFill"></i><span id="armorNum">0</span></div>
-        <div class="surv-pill stam" id="pillStam"><i id="stamFill"></i><span id="stamNum">100</span></div>
+        <div class="surv-pill hp" id="pillHp" title="Health"><i id="hpFill"></i><span id="hpNum">100</span></div>
+        <div class="surv-pill hunger" id="pillHunger" title="Food"><i id="hungerFill"></i><span id="hungerNum">100</span></div>
+        <div class="surv-pill water" id="pillWater" title="Water"><i id="waterFill"></i><span id="waterNum">100</span></div>
+        <div class="surv-pill armor hidden" id="pillArmor"><i id="armorFill"></i><span id="armorNum">0</span></div>
+        <div class="surv-pill stam" id="pillStam" title="Stamina"><i id="stamFill"></i><span id="stamNum">100</span></div>
       </div>
     </div>
     <div id="rightMenu">
-      <button class="rm-btn" data-panel="bag" id="btnBag" title="Bag (I)">BAG</button>
-      <button class="rm-btn" data-panel="craft" title="Craft (V)">CR</button>
-      <button class="rm-btn" data-panel="build" title="Build (B)">BLD</button>
-      <button class="rm-btn" data-panel="skills" id="btnSkills" title="Skills (K)">SK</button>
-      <button class="rm-btn" data-panel="trader" id="btnTrader" title="Trader (T)">TR</button>
-      <button class="rm-btn" data-panel="char" id="btnChar" title="Character (P)">CHR</button>
-      <button class="rm-btn" id="btnMap" title="World Map (M)">MAP</button>
+      <button class="rm-btn" data-panel="bag" id="btnBag" title="Bag / Menu (I)">☰</button>
+      <button class="rm-btn hidden" data-panel="skills" id="btnSkills" title="Skills (K)">SK</button>
+      <button class="rm-btn hidden" id="btnMap" title="World Map (M)">MAP</button>
     </div>
     <div id="stealthBadge" class="hidden-st hidden">👁 HIDDEN</div>
     <div id="waypointHud"></div>
@@ -1877,7 +2097,6 @@ input[type="text"], select.mc-sel {
         <button id="btnInteract" class="rad-btn rad-use" title="Use / Loot">✋</button>
         <button id="btnSprintMob" class="rad-btn rad-sprint" title="Sprint"><span class="stam-ring" id="sprintRing"></span>👢</button>
         <button id="btnQuickBuild" class="rad-btn rad-build" title="Build">🔨</button>
-        <button id="btnSneakMob" class="rad-btn rad-sneak" title="Sneak">👁</button>
         <button id="btnRideMob" class="rad-btn rad-ride" title="Ride / Heal">💊</button>
       </div>
       <div id="buildTouch" class="hidden radial-build">
@@ -1892,13 +2111,10 @@ input[type="text"], select.mc-sel {
   <div id="invOverlay" class="hidden">
     <div class="mc-panel mc-win">
       <div class="mc-tabs">
-        <button class="mc-tab" data-panel="char">Character</button>
-        <button class="mc-tab" data-panel="bag">Inventory</button>
-        <button class="mc-tab" data-panel="craft">Crafting</button>
+        <button class="mc-tab" data-panel="bag">Bag</button>
+        <button class="mc-tab" data-panel="craft">Craft</button>
         <button class="mc-tab" data-panel="build">Build</button>
-        <button class="mc-tab" data-panel="skills">Skills</button>
-        <button class="mc-tab" data-panel="trader">Trader</button>
-        <button class="mc-tab" data-panel="mods">Mods</button>
+        <button class="mc-tab" data-panel="more">More</button>
         <button class="mc-btn mc-close" id="btnClosePanel" style="padding:3px 9px;">✕</button>
       </div>
       <div id="panelArea"></div>
@@ -7332,7 +7548,7 @@ input[type="text"], select.mc-sel {
       hb.appendChild(slot);
     }
     const bagBtn = $("btnBag");
-    if (bagBtn) bagBtn.innerHTML = 'BAG<small>' + usedSlots() + '/30</small>';
+    if (bagBtn) bagBtn.innerHTML = "☰";
   }
 
   function viewportMetrics() {
@@ -7359,6 +7575,20 @@ input[type="text"], select.mc-sel {
     viewOX = (CANVAS_W - visW) / 2;
     viewOY = (CANVAS_H - visH) / 2 + (portrait ? -36 : (vh < 480 ? 70 : 18));
   }
+  let rotateLock = false;
+  function isMobilePlayDevice() {
+    const coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    const narrow = Math.min(window.innerWidth || 0, window.innerHeight || 0) <= 500;
+    const mobileScreen = !!(window.matchMedia && window.matchMedia("(max-width: 900px) and (hover: none)").matches);
+    return coarse || narrow || mobileScreen;
+  }
+  function updateRotateLock() {
+    const portrait = (window.innerHeight || 0) > (window.innerWidth || 0);
+    rotateLock = isMobilePlayDevice() && portrait;
+    const ov = document.getElementById("rotateOverlay");
+    if (ov) ov.classList.toggle("hidden", !rotateLock);
+    document.body.classList.toggle("rotate-lock", rotateLock);
+  }
   function syncViewport() {
     const m = viewportMetrics();
     const root = document.documentElement;
@@ -7367,6 +7597,7 @@ input[type="text"], select.mc-sel {
     root.style.setProperty("--vvox", m.ox + "px");
     root.style.setProperty("--vvoy", m.oy + "px");
     resizeView(m.w, m.h);
+    updateRotateLock();
   }
   window.addEventListener("resize", syncViewport);
   window.addEventListener("orientationchange", () => { syncViewport(); setTimeout(syncViewport, 80); setTimeout(syncViewport, 280); });
@@ -7469,9 +7700,17 @@ input[type="text"], select.mc-sel {
   }
 
   // ---------- Modal Panel Switching & Tooltip ----------
+  const MORE_PANELS = ["skills", "trader", "mods", "char"];
+  let moreSub = "skills";
+  function panelTabName(name) {
+    if (name === "more") return moreSub || "skills";
+    return name;
+  }
   function togglePanel(name) {
     if (!W) return;
     if (buildMode) exitBuildMode();
+    name = panelTabName(name);
+    if (MORE_PANELS.includes(name)) moreSub = name;
     if (openPanel === name) {
       returnHeld(); openPanel = "none"; openChestId = null;
       $("invOverlay").classList.add("hidden"); hideTooltip();
@@ -7480,8 +7719,12 @@ input[type="text"], select.mc-sel {
       $("invOverlay").classList.remove("hidden");
       renderPanel();
     }
-    document.querySelectorAll(".mc-tab").forEach((t) => t.classList.toggle("active", t.dataset.panel === openPanel));
-    document.querySelectorAll(".topbtns .icon-btn").forEach((b) => b.classList.toggle("active", b.dataset.panel === openPanel));
+    document.querySelectorAll(".mc-tab").forEach((t) => {
+      const tab = t.dataset.panel;
+      const active = tab === openPanel || (tab === "more" && MORE_PANELS.includes(openPanel));
+      t.classList.toggle("active", active);
+    });
+    document.querySelectorAll(".topbtns .icon-btn, #rightMenu .rm-btn, .mm-pill").forEach((b) => b.classList.toggle("active", b.dataset.panel === openPanel || (b.dataset.panel === "bag" && openPanel !== "none")));
     syncHud();
   }
   function closePanel() { if (openPanel !== "none") togglePanel(openPanel); }
@@ -7680,9 +7923,15 @@ input[type="text"], select.mc-sel {
   }
 
   // ---------- 2. INVENTORY SCREEN (NO separate Weapon slot — Hotbar equips held weapon!) ----------
+  function selectedBagStack() {
+    if (mobSelSlot >= 0 && W.slots[mobSelSlot]) return W.slots[mobSelSlot];
+    return heldStack || heldHotbarStack();
+  }
   function renderBag(area) {
-    const top = document.createElement("div"); top.className = "inv-top";
-    const eqCol = document.createElement("div"); eqCol.className = "equip-col";
+    const layout = document.createElement("div"); layout.className = "bag-layout";
+    const left = document.createElement("div"); left.className = "bag-left";
+    const doll = document.createElement("canvas"); doll.id = "invDoll"; doll.className = "doll-window"; doll.width = 124; doll.height = 175;
+    const eq = document.createElement("div"); eq.className = "bag-equip";
     const hMap = { cap:"cap", bike:"bike_helmet", riot:"riot_helmet" };
     const vMap = { leather:"leather_vest", coat:"winter_coat", riot:"riot_vest", hazmat:"hazmat_suit" };
     const eqSpecs = [
@@ -7696,23 +7945,20 @@ input[type="text"], select.mc-sel {
       fillSlotEl(sl, sp.id ? { id: sp.id, qty: 1 } : null, { label: sp.label });
       sl.onclick = () => { if (sp.id) { sp.clear(); renderPanel(); syncHud(); } };
       if (sp.id) bindTooltip(sl, () => ({ id: sp.id, qty: 1 }));
-      eqCol.appendChild(sl);
+      eq.appendChild(sl);
     }
-    const doll = document.createElement("canvas"); doll.id = "invDoll"; doll.className = "doll-window"; doll.width = 124; doll.height = 175;
-    const info = document.createElement("div"); info.className = "inv-info";
-    const selS = heldStack || heldHotbarStack();
-    info.innerHTML = '<div><b>Backpack (' + usedSlots() + '/30)</b> · Holding: <b>' + (heldHotbarStack() ? itemName(heldHotbarStack().id) : "Bare Fists") + '</b><br/>' +
-      '<span style="font-size:11px;color:#333;">Left-click: pick up / swap · Right-click: Use / Equip / Read Mag · Bottom row = Hotbar (1–9, 0 directly equips held item!).</span></div>';
-    if (selS && ITEMS[selS.id]) {
-      const act = document.createElement("div"); act.className = "row";
-      const u = document.createElement("button"); u.className = "mc-btn primary"; u.textContent = "Use / Equip " + itemName(selS.id);
-      u.onclick = () => { useItemById(selS.id); renderHotbar(); renderPanel(); syncHud(); };
-      const dr = document.createElement("button"); dr.className = "mc-btn danger"; dr.textContent = "Drop 1";
-      dr.onclick = () => { removeItem(selS.id, 1); dropToGround(selS.id, 1, selS.q || 1); renderHotbar(); renderPanel(); syncHud(); };
-      act.appendChild(u); act.appendChild(dr); info.appendChild(act);
-    }
-    top.appendChild(eqCol); top.appendChild(doll); top.appendChild(info);
-    area.appendChild(top);
+    const actions = document.createElement("div"); actions.className = "bag-actions";
+    const selS = selectedBagStack();
+    const useBtn = document.createElement("button"); useBtn.className = "mc-btn primary";
+    useBtn.textContent = selS && ITEMS[selS.id] ? ("Use / Equip") : "Use / Equip";
+    useBtn.disabled = !(selS && ITEMS[selS.id]);
+    useBtn.onclick = () => { if (!selS) return; useItemById(selS.id); renderHotbar(); renderPanel(); syncHud(); };
+    const dropBtn = document.createElement("button"); dropBtn.className = "mc-btn danger";
+    dropBtn.textContent = "Drop";
+    dropBtn.disabled = !(selS && ITEMS[selS.id]);
+    dropBtn.onclick = () => { if (!selS) return; removeItem(selS.id, 1); dropToGround(selS.id, 1, selS.q || 1); if (mobSelSlot >= 0 && !W.slots[mobSelSlot]) mobSelSlot = -1; renderHotbar(); renderPanel(); syncHud(); };
+    actions.appendChild(useBtn); actions.appendChild(dropBtn);
+    left.appendChild(doll); left.appendChild(eq); left.appendChild(actions);
 
     const makeSlot = (i, key) => {
       const sl = document.createElement("div");
@@ -7725,19 +7971,16 @@ input[type="text"], select.mc-sel {
       sl.addEventListener("contextmenu", (e) => e.preventDefault());
       return sl;
     };
-
-    const lbl1 = document.createElement("div"); lbl1.className = "inv-label"; lbl1.textContent = "Bag Slots (1–20)";
-    area.appendChild(lbl1);
+    const right = document.createElement("div"); right.className = "bag-right";
+    const lbl1 = document.createElement("div"); lbl1.className = "inv-label"; lbl1.textContent = "Bag  " + usedSlots() + "/30";
     const bagGrid = document.createElement("div"); bagGrid.className = "slot-grid";
     for (let i = 0; i < HOTBAR_START; i++) bagGrid.appendChild(makeSlot(i, null));
-    area.appendChild(bagGrid);
-
-    const lbl2 = document.createElement("div"); lbl2.className = "inv-label"; lbl2.textContent = "Hotbar (Keys 1–9, 0 — Selected slot equips what you hold!)";
-    area.appendChild(lbl2);
+    const lbl2 = document.createElement("div"); lbl2.className = "inv-label"; lbl2.textContent = "Hotbar";
     const hotGrid = document.createElement("div"); hotGrid.className = "slot-grid hot-row";
     for (let i = 0; i < 10; i++) hotGrid.appendChild(makeSlot(HOTBAR_START + i, i === 9 ? "0" : String(i + 1)));
-    area.appendChild(hotGrid);
-    if (isTouchUI()) area.appendChild(makeMobileActions());
+    right.appendChild(lbl1); right.appendChild(bagGrid); right.appendChild(lbl2); right.appendChild(hotGrid);
+    layout.appendChild(left); layout.appendChild(right);
+    area.appendChild(layout);
     drawDollCanvas(doll);
   }
   let mobSelSlot = -1;
@@ -7933,17 +8176,32 @@ input[type="text"], select.mc-sel {
     area.appendChild(sRow);
   }
 
+  function renderMore(area) {
+    const pills = document.createElement("div"); pills.className = "more-pills cat-pills";
+    for (const [id, lbl] of [["skills","Skills"],["trader","Trader"],["mods","Mods"],["char","Character"]]) {
+      const b = document.createElement("button");
+      b.className = "cat-pill" + (openPanel === id ? " active" : "");
+      b.textContent = lbl;
+      b.onclick = () => { moreSub = id; openPanel = id; renderPanel(); };
+      pills.appendChild(b);
+    }
+    area.appendChild(pills);
+    const body = document.createElement("div"); body.className = "more-body";
+    area.appendChild(body);
+    if (openPanel === "char") renderChar(body);
+    else if (openPanel === "trader") renderTrader(body);
+    else if (openPanel === "mods") renderMods(body);
+    else renderSkills(body);
+  }
+
   function renderPanel() {
     const area = $("panelArea"); if (!area || !W) return;
     area.innerHTML = "";
-    if (openPanel === "char") renderChar(area);
-    else if (openPanel === "bag") renderBag(area);
+    if (openPanel === "bag") renderBag(area);
     else if (openPanel === "craft") renderCraft(area);
     else if (openPanel === "build") renderBuild(area);
     else if (openPanel === "chest") renderChest(area);
-    else if (openPanel === "skills") renderSkills(area);
-    else if (openPanel === "trader") renderTrader(area);
-    else if (openPanel === "mods") renderMods(area);
+    else if (MORE_PANELS.includes(openPanel)) renderMore(area);
   }
 
   // ---------- HUD Sync ----------
@@ -7955,8 +8213,10 @@ input[type="text"], select.mc-sel {
     $("hudDay").textContent = "Day " + W.day;
     $("hudClock").textContent = (isNight ? "☾ " : "☀ ") + formatClock(W.hour);
     const cyc = $("hudCycle");
-    cyc.textContent = isBM ? "BLOOD MOON" : isNight ? "RUNNERS" : "WALKERS";
-    cyc.className = isBM ? "cyc-blood" : isNight ? "cyc-night" : "cyc-day";
+    if (cyc) {
+      cyc.textContent = isBM ? "BLOOD MOON" : isNight ? "RUNNERS" : "WALKERS";
+      cyc.className = (isBM ? "cyc-blood" : isNight ? "cyc-night" : "cyc-day") + " hidden";
+    }
     $("hudEnv").textContent = b.name.toUpperCase() + " · " + W.weather + " · " + Math.round(W.temp) + "°F";
     $("hudGS").textContent = "GS " + gameStage();
     $("hudKills").textContent = "Kills " + W.kills;
@@ -8418,11 +8678,11 @@ input[type="text"], select.mc-sel {
     for (const s of W.structures) {
       if (Math.hypot(W.px - s.x, W.py - s.y) >= 70) continue;
       if (s.kind === "crafting_table" || s.kind === "workbench") {
-        craftStationFilter = "workbench"; craftCat = "can"; togglePanel("craft");
+        craftStationFilter = "workbench"; craftCat = "all"; togglePanel("craft");
         pushToast("Crafting Table ready."); return true;
       }
       if (s.kind === "furnace" || s.kind === "forge" || s.kind === "campfire") {
-        craftStationFilter = s.kind === "campfire" ? "campfire" : "forge"; craftCat = "smelt"; togglePanel("craft");
+        craftStationFilter = s.kind === "campfire" ? "campfire" : "forge"; craftCat = "all"; togglePanel("craft");
         pushToast((s.kind === "campfire" ? "Campfire" : "Furnace") + " ready."); return true;
       }
     }
@@ -8795,58 +9055,44 @@ input[type="text"], select.mc-sel {
   }
 
   function renderCraftEasy(area) {
+    if (craftCat === "can") craftCat = "ready";
+    if (craftCat !== "ready" && craftCat !== "tools" && craftCat !== "stations" && craftCat !== "all") craftCat = "all";
     const hdr = document.createElement("div"); hdr.className = "panel-header";
-    hdr.innerHTML = "<span><b>Crafting</b>" + (craftStationFilter ? " · " + stationLabel(craftStationFilter) : "") + "</span><div class='res-pills'>" +
-      "<span>Wood <b>" + countItem("wood") + "</b></span><span>Stone <b>" + countItem("stone") + "</b></span>" +
-      "<span>Coal <b>" + countItem("coal") + "</b></span><span>Iron Ore <b>" + countItem("iron_ore") + "</b></span>" +
-      "<span>Copper <b>" + countItem("copper_ore") + "</b></span><span>Iron <b>" + countItem("forged_iron") + "</b></span></div>";
-    area.appendChild(hdr);
-    const cats = [["can","Can Craft"],["all","All"],["tools","Tools"],["weapons","Weapons"],["stations","Stations"],["smelt","Smelt"],["vehicles","Vehicles & Mods"],["survival","Survival"]];
     const pills = document.createElement("div"); pills.className = "cat-pills";
+    const cats = [["ready","Ready"],["tools","Tools"],["stations","Stations"],["all","All"]];
     for (const [cid, lbl] of cats) {
       const b = document.createElement("button"); b.className = "cat-pill" + (craftCat === cid ? " active" : ""); b.textContent = lbl;
       b.onclick = () => { craftCat = cid; renderPanel(); };
       pills.appendChild(b);
     }
-    area.appendChild(pills);
+    hdr.appendChild(pills);
+    area.appendChild(hdr);
     let listR = RECIPES.slice();
     if (craftStationFilter) listR = listR.filter((r) => r.station === "hand" || r.station === craftStationFilter || (craftStationFilter === "forge" && r.station === "campfire") || (craftStationFilter === "workbench" && r.station === "workbench"));
-    if (craftCat === "can") listR = listR.filter((r) => canCraftRecipe(r).ok);
-    else if (craftCat !== "all") listR = listR.filter((r) => recipeGroup(r) === craftCat);
+    if (craftCat === "ready") listR = listR.filter((r) => canCraftRecipe(r).ok);
+    else if (craftCat === "tools") listR = listR.filter((r) => recipeGroup(r) === "tools");
+    else if (craftCat === "stations") listR = listR.filter((r) => recipeGroup(r) === "stations");
     listR.sort((a, b) => Number(canCraftRecipe(b).ok) - Number(canCraftRecipe(a).ok));
-    if (!listR.some((r) => r.id === selectedCraftId) && listR.length) selectedCraftId = listR[0].id;
-    const wrap = document.createElement("div"); wrap.className = "mc-2col";
-    const list = document.createElement("div"); list.className = "item-list";
+    const grid = document.createElement("div"); grid.className = "recipe-grid";
     for (const r of listR) {
       const chk = canCraftRecipe(r);
-      const row = document.createElement("button");
-      row.className = "list-row" + (r.id === selectedCraftId ? " sel" : "") + (chk.ok ? " ready-craft" : "");
+      const card = document.createElement("div");
+      card.className = "recipe-card" + (chk.ok ? " ready-craft" : "");
       const pillsHtml = r.cost.map(([id, need]) => {
         const have = countItem(id);
         return '<span class="ing-pill ' + (have >= need ? "ok" : "no") + '">' + itemName(id) + " " + have + "/" + need + "</span>";
       }).join("");
-      row.innerHTML = '<img class="lr-ico" src="' + itemIconURL(r.out) + '" alt=""/><span><b>' + itemName(r.out) + (r.qty > 1 ? " ×" + r.qty : "") +
-        '</b><div class="ing-pills">' + pillsHtml + '</div></span><span class="lr-meta"><span class="req-pill ' + (hasStationNearby(r.station) ? "ok" : "no") + '">' +
-        stationLabel(r.station) + "</span></span>";
-      row.onclick = () => { selectedCraftId = r.id; renderPanel(); };
-      list.appendChild(row);
+      card.innerHTML = '<img class="lr-ico" src="' + itemIconURL(r.out) + '" alt=""/><span><b>' + itemName(r.out) + (r.qty > 1 ? " ×" + r.qty : "") +
+        '</b><div class="ing-pills">' + pillsHtml + "</div></span>";
+      const cBtn = document.createElement("button");
+      cBtn.className = "mc-btn" + (chk.ok ? " primary" : "");
+      cBtn.textContent = "Craft";
+      cBtn.disabled = !chk.ok;
+      cBtn.onclick = (e) => { e.stopPropagation(); if (!chk.ok) return; craftRecipe(r); SFX.play("craft"); };
+      card.appendChild(cBtn);
+      grid.appendChild(card);
     }
-    wrap.appendChild(list);
-    const r = RECIPES.find((x) => x.id === selectedCraftId) || listR[0] || RECIPES[0];
-    const chk = canCraftRecipe(r);
-    const insp = document.createElement("div"); insp.className = "inspector";
-    const hint = chk.ok ? "Ready to craft now." : (chk.reason + ". " + (r.desc || ""));
-    insp.innerHTML = '<div class="insp-head"><img class="insp-ico" src="' + itemIconURL(r.out) + '" alt=""/><div><div class="insp-name">' +
-      itemName(r.out) + '</div><div class="insp-desc">' + r.desc + '</div></div></div>' +
-      '<div class="req-row"><span class="req-pill ' + (hasStationNearby(r.station) ? "ok" : "no") + '">' + stationLabel(r.station) + "</span></div>" +
-      '<div class="ing-list">' + r.cost.map(([id, need]) => '<div class="ing-item ' + (countItem(id) >= need ? "ok" : "no") + '"><span>' + itemName(id) + "</span><b>" + countItem(id) + " / " + need + "</b></div>").join("") +
-      '</div><div class="insp-desc">' + hint + "</div>";
-    const acts = document.createElement("div"); acts.className = "insp-actions";
-    const cBtn = document.createElement("button"); cBtn.className = "mc-btn primary"; cBtn.style.flex = "1";
-    cBtn.textContent = chk.ok ? ("Craft " + itemName(r.out)) : ("Cannot Craft: " + chk.reason);
-    cBtn.disabled = !chk.ok; cBtn.onclick = () => { craftRecipe(r); SFX.play("craft"); };
-    acts.appendChild(cBtn); insp.appendChild(acts);
-    wrap.appendChild(insp); area.appendChild(wrap);
+    area.appendChild(grid);
   }
 
   function buildGroup(s) {
@@ -8856,48 +9102,31 @@ input[type="text"], select.mc-sel {
     return "walls";
   }
   function renderBuildEasy(area) {
-    const hdr = document.createElement("div"); hdr.className = "panel-header";
-    hdr.innerHTML = "<span><b>Build</b> · 32×32 grid</span><div class='res-pills'><span>Wood <b>" + countItem("wood") +
-      "</b></span><span>Stone <b>" + countItem("stone") + "</b></span><span>Iron <b>" + countItem("forged_iron") + "</b></span></div>";
-    area.appendChild(hdr);
-    const cats = [["all","All"],["walls","Base Walls & Doors"],["stations","Stations"],["defense","Defenses & Traps"],["storage","Storage & Floors"]];
-    const pills = document.createElement("div"); pills.className = "cat-pills";
-    for (const [cid, lbl] of cats) {
-      const b = document.createElement("button"); b.className = "cat-pill" + (buildCat === cid ? " active" : ""); b.textContent = lbl;
-      b.onclick = () => { buildCat = cid; renderPanel(); };
-      pills.appendChild(b);
-    }
-    area.appendChild(pills);
     const disc = 1 - Math.min(0.25, (W.skills.intellect || 0) * 0.05);
-    let filtered = STRUCTURE_ORDER.map((k) => STRUCTURES[k]);
-    if (buildCat !== "all") filtered = filtered.filter((s) => buildGroup(s) === buildCat);
-    if (!filtered.some((s) => s.id === selectedBuildId) && filtered.length) selectedBuildId = filtered[0].id;
-    const wrap = document.createElement("div"); wrap.className = "mc-2col";
-    const list = document.createElement("div"); list.className = "item-list";
+    const filtered = STRUCTURE_ORDER.map((k) => STRUCTURES[k]).slice().sort((a, b) => {
+      const aa = a.cost.every(([id, q]) => countItem(id) >= Math.max(1, Math.round(q * disc)));
+      const bb = b.cost.every(([id, q]) => countItem(id) >= Math.max(1, Math.round(q * disc)));
+      return Number(bb) - Number(aa);
+    });
+    const grid = document.createElement("div"); grid.className = "build-grid";
     for (const s of filtered) {
       const afford = s.cost.every(([id, q]) => countItem(id) >= Math.max(1, Math.round(q * disc)));
-      const row = document.createElement("button"); row.className = "list-row" + (s.id === selectedBuildId ? " sel" : "") + (afford ? " ready-craft" : "");
+      const card = document.createElement("div");
+      card.className = "build-card" + (afford ? " ready-craft" : "");
       const pillsHtml = s.cost.map(([id, q]) => {
         const need = Math.max(1, Math.round(q * disc)), have = countItem(id);
         return '<span class="ing-pill ' + (have >= need ? "ok" : "no") + '">' + itemName(id) + " " + have + "/" + need + "</span>";
       }).join("");
-      row.innerHTML = '<span class="lr-ico" style="background:' + s.color + ';border-radius:6px;"></span><span><b>' + s.name +
+      card.innerHTML = '<span class="lr-ico" style="background:' + s.color + ';border-radius:6px;"></span><span><b>' + s.name +
         '</b><div class="ing-pills">' + pillsHtml + "</div></span>";
-      row.onclick = () => { selectedBuildId = s.id; renderPanel(); };
-      list.appendChild(row);
+      const pBtn = document.createElement("button");
+      pBtn.className = "mc-btn" + (afford ? " primary" : "");
+      pBtn.textContent = "Place";
+      pBtn.onclick = (e) => { e.stopPropagation(); selectedBuildId = s.id; enterBuildMode(s.id, false); };
+      card.appendChild(pBtn);
+      grid.appendChild(card);
     }
-    wrap.appendChild(list);
-    const s = STRUCTURES[selectedBuildId] || STRUCTURES.wood_frame;
-    const insp = document.createElement("div"); insp.className = "inspector";
-    insp.innerHTML = '<div class="insp-head"><canvas id="bldPrev" class="insp-ico" width="52" height="52"></canvas><div><div class="insp-name">' +
-      s.name + '</div><div class="insp-desc">' + s.desc + "</div></div></div>";
-    const acts = document.createElement("div"); acts.className = "insp-actions";
-    const pBtn = document.createElement("button"); pBtn.className = "mc-btn primary"; pBtn.style.flex = "1";
-    pBtn.textContent = "Place in World";
-    pBtn.onclick = () => enterBuildMode(s.id, false);
-    acts.appendChild(pBtn); insp.appendChild(acts); wrap.appendChild(insp); area.appendChild(wrap);
-    const prev = insp.querySelector("#bldPrev");
-    if (prev) { const g = prev.getContext("2d"); g.clearRect(0, 0, 52, 52); g.save(); g.translate(26, 34); drawStructureSprite(g, s.id, { kind: s.id }, 0); g.restore(); }
+    area.appendChild(grid);
   }
 
   function initExpansion() {
@@ -8945,7 +9174,7 @@ input[type="text"], select.mc-sel {
     const rawDt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
     if (phase !== "play" || !W) { requestAnimationFrame(gameLoop); return; }
-    const dt = (paused || openPanel !== "none") ? 0 : rawDt * speedMult;
+    const dt = (paused || rotateLock || openPanel !== "none") ? 0 : rawDt * speedMult;
 
     if (dt > 0) {
       // Time & Day Progression
@@ -9368,6 +9597,7 @@ input[type="text"], select.mc-sel {
   // ---------- Input & UI Event Bindings ----------
   window.addEventListener("keydown", (e) => {
     if (phase !== "play") return;
+    if (rotateLock) return;
     if (document.activeElement && document.activeElement.tagName === "INPUT") return;
     const k = e.key.toLowerCase();
     keys[k] = true;
@@ -9416,6 +9646,8 @@ input[type="text"], select.mc-sel {
     b.addEventListener("click", () => togglePanel(b.dataset.panel));
   });
   $("btnClosePanel").onclick = closePanel;
+  $("invOverlay").addEventListener("pointerdown", (e) => { if (e.target === $("invOverlay")) closePanel(); });
+  $("mapOverlay").addEventListener("pointerdown", (e) => { if (e.target === $("mapOverlay")) toggleWorldMap(false); });
   $("btnMenu").onclick = () => setPaused(!paused);
   $("btnSpeed").onclick = () => { speedMult = speedMult === 1 ? 2 : speedMult === 2 ? 3 : 1; syncHud(); };
   $("btnResume").onclick = () => setPaused(false);
@@ -9485,7 +9717,8 @@ input[type="text"], select.mc-sel {
 
     $("btnAttack").addEventListener("pointerdown", (e) => { e.preventDefault(); performAttack(); });
     $("btnInteract").addEventListener("pointerdown", (e) => { e.preventDefault(); performInteract(); });
-    $("btnSneakMob").addEventListener("pointerdown", (e) => { e.preventDefault(); if (!W) return; W.sneaking = !W.sneaking; if (W.sneaking) { W.sprinting = false; sprintToggle = false; sprintHeld = false; } $("btnSneakMob").classList.toggle("on", !!W.sneaking); syncHud(); });
+    const sneakBtn = $("btnSneakMob");
+    if (sneakBtn) sneakBtn.addEventListener("pointerdown", (e) => { e.preventDefault(); if (!W) return; W.sneaking = !W.sneaking; if (W.sneaking) { W.sprinting = false; sprintToggle = false; sprintHeld = false; } sneakBtn.classList.toggle("on", !!W.sneaking); syncHud(); });
     $("btnQuickBuild").addEventListener("pointerdown", (e) => { e.preventDefault(); if (buildMode) exitBuildMode(); else togglePanel("build"); });
     const sprintBtn = $("btnSprintMob");
     let sprintDownAt = 0;
