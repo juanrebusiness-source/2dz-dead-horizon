@@ -1440,7 +1440,11 @@ input[type="text"], select.mc-sel {
   position: fixed; z-index: 14; pointer-events: none; display: none;
   padding: 4px 10px; font-size: 11px; color: #fde68a;
 }
-#waypointHud { left: 50%; transform: translateX(-50%); top: calc(42px + var(--safe-t)); }
+#waypointHud {
+  left: 50%; transform: translateX(-50%); top: calc(42px + var(--safe-t));
+  bottom: auto; height: auto; max-height: 26px; line-height: 16px;
+  white-space: nowrap; align-self: flex-start;
+}
 #fuelHud { left: calc(8px + var(--safe-l)); bottom: calc(118px + var(--safe-b)); }
 #mapOverlay {
   position: fixed; inset: 0; z-index: 35; display: none; align-items: center; justify-content: center;
@@ -1463,14 +1467,14 @@ input[type="text"], select.mc-sel {
 @media (orientation: landscape) and (max-height: 480px) {
   #hud .topbtns { max-width: min(420px, calc(var(--vvw) - 16px)); flex-wrap: wrap; }
   #hud .topbtns .icon-btn { min-width: 28px; height: 26px; font-size: 8px; padding: 0 5px; }
-  #waypointHud { top: auto; bottom: calc(58px + var(--safe-b)); font-size: 9px; }
+  #waypointHud { top: calc(8px + var(--safe-t)); bottom: auto; height: auto; max-height: 22px; font-size: 9px; line-height: 14px; padding: 2px 8px; }
   #fuelHud { bottom: calc(78px + var(--safe-b)); font-size: 9px; }
   #btnRideMob { width: 36px; height: 36px; font-size: 8px; }
   #mapCanvas { height: min(220px, calc(var(--vvh) - 90px)); }
 }
 @media (orientation: portrait) and (max-width: 430px) {
   #hud .topbtns { max-width: 100%; }
-  #waypointHud { top: calc(118px + var(--safe-t)); }
+  #waypointHud { top: calc(118px + var(--safe-t)); bottom: auto; height: auto; max-height: 26px; }
   #fuelHud { bottom: calc(168px + var(--safe-b)); }
 }
 
@@ -1576,7 +1580,7 @@ input[type="text"], select.mc-sel {
 }
 #stealthBadge { top: calc(132px + var(--safe-t)); left: calc(8px + var(--safe-l)); }
 #effects { top: calc(78px + var(--safe-t)); right: calc(50px + var(--safe-r)); }
-#waypointHud { top: calc(8px + var(--safe-t)); }
+#waypointHud { top: calc(8px + var(--safe-t)); bottom: auto; height: auto; max-height: 26px; }
 #fuelHud { left: calc(8px + var(--safe-l)); bottom: calc(58px + var(--safe-b)); }
 #chatLog { bottom: calc(52px + var(--safe-b)); left: calc(148px + var(--safe-l)); width: min(280px, 34vw); }
 #promptEl { bottom: auto; }
@@ -1884,6 +1888,7 @@ input[type="text"], select.mc-sel {
 }
 
 @media (orientation: landscape) and (max-height: 480px) {
+  #questTrack { top: calc(98px + var(--safe-t)); left: calc(4px + var(--safe-l)); }
   #mmCluster { width: auto; max-width: 168px; }
   #minimap { width: 70px; height: 70px; border-radius: 12px; }
   #mmSideBtns { left: 74px; top: 1px; gap: 4px; }
@@ -1948,6 +1953,48 @@ input[type="text"], select.mc-sel {
   .bag-left #invDoll { max-height: 140px; }
 }
 
+/* ---------- v8 progression / quests / day length ---------- */
+.daylen-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.daylen-pill {
+  font-family: inherit; font-weight: 800; font-size: 12px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid rgba(212,175,90,0.55); background: rgba(16,18,22,0.72); color: #f6d56a; cursor: pointer;
+}
+.daylen-pill.active { background: #5d8a3a; color: #fff; border-color: #8fc265; }
+#questTrack {
+  display: none; pointer-events: none; position: fixed; z-index: 16;
+  left: calc(8px + var(--safe-l)); top: calc(154px + var(--safe-t));
+  max-width: min(168px, 28vw);
+  height: 16px; line-height: 16px; padding: 0 8px; border-radius: 999px;
+  font-size: 9px; font-weight: 800; color: #fde68a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: rgba(10,12,16,0.78); box-shadow: 0 0 0 1px rgba(246,213,106,0.4);
+}
+#questTrack.on { display: block; }
+#lvlToast {
+  position: fixed; left: 50%; top: 18%; transform: translateX(-50%);
+  z-index: 45; pointer-events: none; display: none;
+  padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 900;
+  color: #fff7d6; background: rgba(20,16,8,0.82); box-shadow: 0 0 0 1px #f6d56a, 0 8px 20px rgba(0,0,0,0.45);
+}
+#lvlToast.on { display: block; animation: lvlPop 1.6s ease-out forwards; }
+@keyframes lvlPop { 0% { opacity: 0; transform: translateX(-50%) translateY(8px) scale(0.92); } 18% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); } 78% { opacity: 1; } 100% { opacity: 0; } }
+.xp-strip { height: 6px; background: #141414; border: 1px solid #000; border-radius: 99px; overflow: hidden; }
+.xp-strip > i { display: block; height: 100%; background: linear-gradient(90deg, #a6ff4d, #56b818); }
+.recipe-card.locked-craft { opacity: 0.72; }
+.lv-badge { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 99px; font-size: 9px; background: #1f2937; color: #fde68a; }
+.sk-card .mc-btn { min-height: 28px; }
+@media (orientation: landscape) and (max-height: 320px) {
+  #questTrack { left: calc(4px + var(--safe-l)); top: calc(96px + var(--safe-t)); max-width: 148px; height: 13px; line-height: 13px; font-size: 8px; }
+  .daylen-pill { font-size: 11px; padding: 3px 8px; }
+  #creatorScreen .title-banner { padding: 4px 8px; }
+  #creatorScreen .mc-logo { font-size: 20px; }
+  #creatorScreen .mc-sub { display: none; }
+  #creatorScreen .doll-window { max-height: 64px !important; }
+  .sk-grid { grid-template-columns: 1fr 1fr !important; gap: 4px !important; }
+  .sk-card { padding: 5px !important; gap: 3px !important; }
+  .sk-card .mc-btn { min-height: 22px; padding: 2px 6px; font-size: 10px; }
+  .more-body { max-height: calc(var(--vvh) - 78px); overflow: auto; }
+}
+
 </style>
 </head>
 <body>
@@ -1979,6 +2026,13 @@ input[type="text"], select.mc-sel {
         <div id="previewLabel">Tikashi · BRAWLER</div>
         <button id="btnStartNew" class="mc-btn primary" style="width:100%;padding:10px;">Start New World</button>
         <button id="btnContinue" class="mc-btn hidden" style="width:100%;padding:10px;">Continue Save</button>
+        <div class="opt-label" style="margin-top:2px;">Day Length</div>
+        <div class="daylen-row" id="dayLenPills">
+          <button type="button" class="daylen-pill active" data-min="5">5m</button>
+          <button type="button" class="daylen-pill" data-min="10">10m</button>
+          <button type="button" class="daylen-pill" data-min="20">20m</button>
+        </div>
+        <input type="hidden" id="sbDayLen" value="5" />
       </div>
       <div class="mc-panel creator-right">
         <label class="opt-label">Survivor Name
@@ -1996,13 +2050,6 @@ input[type="text"], select.mc-sel {
               <option value="5">Every 5 Days</option>
               <option value="14">Every 14 Days</option>
               <option value="0">Off</option>
-            </select>
-          </label>
-          <label class="sb-field">Day Length
-            <select id="sbDayLen" class="mc-sel">
-              <option value="1" selected>Standard</option>
-              <option value="0.6">Long Days</option>
-              <option value="1.6">Fast Days</option>
             </select>
           </label>
           <label class="sb-field">Zombie Difficulty
@@ -2075,6 +2122,7 @@ input[type="text"], select.mc-sel {
       <button class="rm-btn hidden" data-panel="skills" id="btnSkills" title="Skills (K)">SK</button>
       <button class="rm-btn hidden" id="btnMap" title="World Map (M)">MAP</button>
     </div>
+    <div id="questTrack"></div>
     <div id="stealthBadge" class="hidden-st hidden">👁 HIDDEN</div>
     <div id="waypointHud"></div>
     <div id="fuelHud"></div>
@@ -2145,7 +2193,8 @@ input[type="text"], select.mc-sel {
     <div class="big-title" style="color:#ff5555;">You Died!</div>
     <div id="deathStats" style="font-size:14px;color:#ffd0d0;"></div>
     <div class="menu-stack">
-      <button id="btnRespawn" class="mc-btn">Respawn</button>
+      <button id="btnRespawnBed" class="mc-btn primary">Respawn at Bedroll</button>
+      <button id="btnRespawn" class="mc-btn">Respawn at Spawn</button>
       <button id="btnDeathTitle" class="mc-btn">Title Screen</button>
     </div>
   </div>
@@ -2153,11 +2202,13 @@ input[type="text"], select.mc-sel {
 
 <div id="heldCursor"><img alt="" /><span></span></div>
 <div id="tooltip"></div>
+<div id="lvlToast">LEVEL UP!</div>
 
 <script>
 (() => {
   const CANVAS_W = 900, CANVAS_H = 520, CHUNK_W = 2400, CHUNK_H = 520, TILE = 32, ROAD_W = 92;
-  const SAVE_KEY = "2dz_dead_horizon_html_v7";
+  const SAVE_KEY = "2dz_dead_horizon_html_v8";
+  const SAVE_KEY_V7 = "2dz_dead_horizon_html_v7";
   const SAVE_KEY_V6 = "2dz_dead_horizon_html_v6";
   const SAVE_KEY_V5 = "2dz_dead_horizon_html_v5";
   const SAVE_KEY_V4 = "2dz_dead_horizon_html_v4";
@@ -2215,9 +2266,11 @@ input[type="text"], select.mc-sel {
     shotgun:     { id:"shotgun",     name:"Pump Shotgun",   kind:"ranged", dmg:24, range:260, stamina:10, cooldown:1.12, ammo:"ammo_shell", pellets:5, spread:0.20, color:"#5e4737", mag:"mag_firearm" },
     rifle:       { id:"rifle",       name:"Hunting Rifle",  kind:"ranged", dmg:92, range:520, stamina:8,  cooldown:1.22, ammo:"ammo_rifle", pellets:1, spread:0.01, color:"#475946", mag:"mag_firearm" },
     stone_pickaxe:{ id:"stone_pickaxe",name:"Stone Pickaxe", kind:"melee", dmg:18, range:54, stamina:16, cooldown:0.88, color:"#9ea6b2", chop:0.7, mine:2.2, comic:"CLINK!", mag:null },
-    iron_pickaxe:{ id:"iron_pickaxe", name:"Iron Pickaxe",  kind:"melee",  dmg:26, range:56,  stamina:23, cooldown:0.82, color:"#cbd5e1", chop:0.9, mine:3.2, comic:"CLANG!", mag:"mag_forge" }
+    iron_pickaxe:{ id:"iron_pickaxe", name:"Iron Pickaxe",  kind:"melee",  dmg:26, range:56,  stamina:23, cooldown:0.82, color:"#cbd5e1", chop:0.9, mine:3.2, comic:"CLANG!", mag:"mag_forge" },
+    fire_axe:    { id:"fire_axe",    name:"Fire Axe",      kind:"melee",  dmg:38, range:62,  stamina:16, cooldown:0.90, color:"#b91c1c", chop:2.6, mine:1.1, comic:"CHOP!", mag:"mag_forge" },
+    steel_pickaxe:{ id:"steel_pickaxe",name:"Steel Pickaxe",kind:"melee", dmg:32, range:58,  stamina:20, cooldown:0.78, color:"#94a3b8", chop:1.1, mine:4.0, comic:"CLANG!", mag:"mag_forge" }
   };
-  const WEAPON_ORDER = ["stone_axe","stone_pickaxe","iron_pickaxe","club","bone_knife","stone_spear","bow","pipe","bat","sledgehammer","katana","chainsaw","pistol","shotgun","rifle"];
+  const WEAPON_ORDER = ["stone_axe","stone_pickaxe","iron_pickaxe","fire_axe","steel_pickaxe","club","bone_knife","stone_spear","bow","pipe","bat","sledgehammer","katana","chainsaw","pistol","shotgun","rifle"];
 
   const ITEMS = {
     wood:         { name:"Wood",         short:"Wood",      cat:"resource", stack:100, color:"#8b5e34", desc:"Lumber from chopping trees. Core building & crafting material." },
@@ -2263,8 +2316,14 @@ input[type="text"], select.mc-sel {
     stone_axe:    { name:"Stone Axe",     short:"Axe",       cat:"weapon", stack:1, color:"#9ea6b2", desc:"Essential starter tool & weapon. Crafted from 3 Rocks + 2 Sticks." },
     stone_pickaxe:{ name:"Stone Pickaxe", short:"Pick",      cat:"weapon", stack:1, color:"#9ea6b2", desc:"Early mining tool. Craft from 2 Wood + 3 Stone. Best for ore veins." },
     iron_pickaxe: { name:"Iron Pickaxe",  short:"Iron Pick", cat:"weapon", stack:1, color:"#cbd5e1", desc:"Faster mining pickaxe. Smelt Iron Ore, then forge it." },
+    fire_axe:     { name:"Fire Axe",      short:"Fire Axe",  cat:"weapon", stack:1, color:"#b91c1c", desc:"Tier 2 chopping axe. Fast trees and solid melee." },
+    steel_pickaxe:{ name:"Steel Pickaxe", short:"Steel Pick",cat:"weapon", stack:1, color:"#94a3b8", desc:"Tier 3 mining tool. Tears through ore veins." },
     crafting_table:{ name:"Crafting Table", short:"Table",  cat:"station", stack:5, color:"#b45309", desc:"Use to place. Press E to open advanced crafting." },
     furnace:      { name:"Furnace",       short:"Furnace",   cat:"station", stack:5, color:"#c2410c", desc:"Use to place. Press E to smelt ore, cook food, and boil water." },
+    bedroll:      { name:"Bedroll",       short:"Bedroll",   cat:"station", stack:5, color:"#3b6e5c", desc:"Use to place. Sets respawn and can claim a nearby POI home." },
+    campfire:     { name:"Campfire",      short:"Campfire",  cat:"station", stack:5, color:"#ea580c", desc:"Use to place. Cook, boil water, and stay warm." },
+    land_claim:   { name:"Land Claim Block", short:"Claim", cat:"station", stack:5, color:"#22c55e", desc:"Use to place. Claims a nearby POI as your Safe Home." },
+    wood_barricade:{ name:"Wood Barricade", short:"Barricade", cat:"station", stack:10, color:"#8d633a", desc:"Use to place a cheap early barricade." },
     club:         { name:"Wooden Club",   short:"Club",      cat:"weapon", stack:1, color:"#a06d3b", desc:"Solid starter basher. Good stun & knockback." },
     bone_knife:   { name:"Bone Knife",    short:"Knife",     cat:"weapon", stack:1, color:"#e5e0d0", desc:"Fast, low-stamina blade that inflicts Bleeding." },
     stone_spear:  { name:"Stone Spear",   short:"Spear",     cat:"weapon", stack:1, color:"#8d7355", desc:"Long-reach melee spear to poke zombies safely." },
@@ -2281,6 +2340,8 @@ input[type="text"], select.mc-sel {
     bike_helmet:  { name:"Bike Helmet",   short:"Helmet",    cat:"armor", slot:"helmet", val:"bike",   stack:1, color:"#64748b", armor:2, desc:"+2 Armor head protection." },
     riot_helmet:  { name:"Riot Helmet",   short:"Riot Hlm",  cat:"armor", slot:"helmet", val:"riot",   stack:1, color:"#334155", armor:4, radRes:35, desc:"+4 Armor & +35% Radiation protection." },
     leather_vest: { name:"Leather Vest",  short:"Leather",   cat:"armor", slot:"vest",   val:"leather",stack:1, color:"#8b5a2b", armor:3, coldRes:25, desc:"+3 Armor & +25% Cold resistance." },
+    iron_armor:   { name:"Iron Armor",    short:"Iron Arm",  cat:"armor", slot:"vest",   val:"iron",   stack:1, color:"#94a3b8", armor:5, desc:"+5 Armor. Forged iron plates for mid-game survival." },
+    military_armor:{ name:"Military Armor",short:"Mil Arm", cat:"armor", slot:"vest",   val:"military",stack:1, color:"#365314", armor:8, radRes:25, desc:"+8 Armor. Endgame military plating." },
     winter_coat:  { name:"Puffer Coat",   short:"Coat",      cat:"armor", slot:"vest",   val:"coat",   stack:1, color:"#0ea5e9", armor:2, coldRes:80, desc:"+2 Armor & +80% Cold resistance for Snow biome." },
     riot_vest:    { name:"Riot Vest",     short:"Riot Vest", cat:"armor", slot:"vest",   val:"riot",   stack:1, color:"#334155", armor:6, radRes:40, desc:"+6 Armor & +40% Radiation protection." },
     hazmat_suit:  { name:"Hazmat Suit",   short:"Hazmat",    cat:"armor", slot:"vest",   val:"hazmat", stack:1, color:"#eab308", armor:4, radRes:95, heatRes:30, coldRes:30, desc:"+4 Armor & +95% Radiation immunity for Wasteland." },
@@ -2304,6 +2365,14 @@ input[type="text"], select.mc-sel {
   const itemName = (id) => (ITEMS[id] ? ITEMS[id].name : id);
 
   const RECIPES = [
+    { id:"r_bedroll", out:"bedroll", qty:1, cat:"stations", station:"hand", cost:[["plant_fiber",6],["wood",2]], mag:null, minLevel:1, desc:"Early respawn bedroll. Plant Fiber + Wood. Place it to set your Bedroll." },
+    { id:"r_campfire", out:"campfire", qty:1, cat:"stations", station:"hand", cost:[["stone",6],["wood",4]], mag:null, minLevel:1, desc:"Primitive campfire for cooking and boiling water." },
+    { id:"r_barricade", out:"wood_barricade", qty:1, cat:"stations", station:"hand", cost:[["wood",4]], mag:null, minLevel:1, desc:"Cheap Wood Barricade for early doorways and choke points." },
+    { id:"r_claim", out:"land_claim", qty:1, cat:"stations", station:"hand", cost:[["stone",5],["wood",4]], mag:null, minLevel:1, desc:"Land Claim Block. Place inside or beside a POI to claim it as your Safe Home." },
+    { id:"r_fire_axe", out:"fire_axe", qty:1, cat:"tools", station:"forge", cost:[["forged_iron",3],["wood",2]], mag:null, minLevel:4, desc:"Iron Fire Axe. Faster chopping and stronger melee." },
+    { id:"r_iron_armor", out:"iron_armor", qty:1, cat:"armor", station:"forge", cost:[["forged_iron",6],["leather",3]], mag:null, minLevel:4, desc:"Iron Armor vest (+5 Armor)." },
+    { id:"r_steel_pick", out:"steel_pickaxe", qty:1, cat:"tools", station:"forge", cost:[["forged_iron",5],["scrap",4]], mag:null, minLevel:8, desc:"Steel Pickaxe for late-game mining." },
+    { id:"r_mil_armor", out:"military_armor", qty:1, cat:"armor", station:"workbench", cost:[["forged_iron",8],["scrap",8],["cloth",4]], mag:null, minLevel:12, desc:"Military Armor vest (+8 Armor)." },
     { id:"r_stone_axe", out:"stone_axe", qty:1, cat:"tools", station:"hand", cost:[["stone",3],["stick",2]], mag:null, desc:"Your essential first survival tool. Chops trees fast and fights walkers." },
     { id:"r_stone_pick", out:"stone_pickaxe", qty:1, cat:"tools", station:"hand", cost:[["wood",2],["stone",3]], mag:null, desc:"Accessible early pickaxe. Mine rock, coal, iron, and copper." },
     { id:"r_iron_pick", out:"iron_pickaxe", qty:1, cat:"tools", station:"forge", cost:[["forged_iron",3],["wood",2]], mag:{id:"mag_forge",lvl:1}, desc:"Iron Pickaxe mines ore much faster." },
@@ -2373,6 +2442,7 @@ input[type="text"], select.mc-sel {
     wood_door:    { id:"wood_door",    name:"Wood Door",            cat:"doors",    hp:180, cost:[["wood",5],["nails",2]], solid:true, isDoor:true, open:false, shootThrough:false, upgradeTo:"iron_door", upgradeCost:[["forged_iron",4],["scrap",3]], tier:"Wood", color:"#6f4a2a", desc:"Press E or click to open/close. You walk through; closed doors block zombies." },
     iron_door:    { id:"iron_door",    name:"Iron Door",            cat:"doors",    hp:650, cost:[["forged_iron",5],["scrap",4]], solid:true, isDoor:true, open:false, shootThrough:false, upgradeTo:null, tier:"Iron", color:"#4b5563", desc:"Heavy reinforced steel doorway for Blood Moon bases." },
     iron_hatch:   { id:"iron_hatch",   name:"Iron Hatch",           cat:"doors",    hp:400, cost:[["forged_iron",3],["scrap",2]], solid:true, isDoor:true, open:false, shootThrough:true, upgradeTo:null, tier:"Choke", color:"#64748b", desc:"Classic 7DTD doorway choke-point blocker! Shoot & melee over it while closed." },
+    wood_barricade:{ id:"wood_barricade", name:"Wood Barricade",    cat:"walls",    hp:140, cost:[["wood",4]], solid:true, shootThrough:false, upgradeTo:"wood_wall", upgradeCost:[["wood",3],["nails",2]], tier:"Starter", color:"#8d633a", desc:"Cheap early barricade. Blocks walkers until you can raise real walls." },
     wood_spikes:  { id:"wood_spikes",  name:"Wood Spikes",          cat:"traps",    hp:110, cost:[["wood",4]], solid:false, shootThrough:true, upgradeTo:"iron_spikes", upgradeCost:[["scrap",4],["forged_iron",2]], tier:"Trap", color:"#a3835a", desc:"Sharpened timber stakes that impale zombies walking across." },
     iron_spikes:  { id:"iron_spikes",  name:"Iron Spikes",          cat:"traps",    hp:260, cost:[["scrap",4],["forged_iron",2]], solid:false, shootThrough:true, upgradeTo:null, tier:"Trap", color:"#64748b", desc:"Razor iron spikes dealing heavy damage & bleeding to hordes." },
     electric_fence:{id:"electric_fence",name:"Electric Fence Post", cat:"traps",    hp:220, cost:[["scrap",4],["battery",1]], solid:false, shootThrough:true, powered:true, upgradeTo:null, tier:"Powered", color:"#38bdf8", mag:{id:"mag_tech",lvl:1}, desc:"Shocks & stuns nearby zombies! Boosted by nearby Generator Bank." },
@@ -2380,7 +2450,7 @@ input[type="text"], select.mc-sel {
     turret:       { id:"turret",       name:"Auto-Turret",          cat:"traps",    hp:300, cost:[["scrap",8],["forged_iron",4],["battery",1]], solid:false, shootThrough:true, powered:true, upgradeTo:null, tier:"Powered", color:"#38bdf8", mag:{id:"mag_tech",lvl:3}, desc:"Automated sentry that tracks & fires on zombies and bandits." },
     torch:        { id:"torch",        name:"Torch / Worklight",    cat:"traps",    hp:80,  cost:[["wood",2],["plant_fiber",2]], solid:false, shootThrough:true, upgradeTo:null, tier:"Light", color:"#fbbf24", desc:"Bright warm light source that cuts through night darkness and interiors." },
     land_claim:   { id:"land_claim",   name:"Land Claim Block",     cat:"traps",    hp:600, cost:[["stone",5],["forged_iron",2]], solid:false, shootThrough:true, upgradeTo:null, tier:"Claim", color:"#22c55e", desc:"Claims your base! Reinforces all nearby player walls & doors (+50% Max HP)." },
-    bedroll:      { id:"bedroll",      name:"Bedroll",              cat:"stations", hp:100, cost:[["plant_fiber",6],["cloth",2]], solid:false, shootThrough:true, upgradeTo:null, tier:"Station", color:"#3b6e5c", desc:"Sets your respawn point and lets you sleep through non-Blood Moon nights." },
+    bedroll:      { id:"bedroll",      name:"Bedroll",              cat:"stations", hp:100, cost:[["plant_fiber",6],["wood",2]], solid:false, shootThrough:true, upgradeTo:null, tier:"Station", color:"#3b6e5c", desc:"Sets your respawn point, claims a nearby POI home, and lets you sleep through non-Blood Moon nights." },
     storage_chest:{ id:"storage_chest",name:"Wood Storage Chest",   cat:"stations", hp:200, cost:[["wood",6],["nails",2]], solid:false, shootThrough:true, isChest:true, upgradeTo:null, tier:"Storage", color:"#9a6838", desc:"18-slot base storage chest! Press E or click to stash & retrieve loot inside your mini base." },
     campfire:     { id:"campfire",     name:"Campfire",             cat:"stations", hp:120, cost:[["stone",6],["wood",4]], solid:false, shootThrough:true, stationKey:"campfire", upgradeTo:null, tier:"Station", color:"#ea580c", desc:"Warmth + unlocks boiling water, cooking Grilled Meat & biome smoothies." },
     forge:        { id:"forge",        name:"Forge",                cat:"stations", hp:350, cost:[["stone",10],["scrap",6],["wood",4]], solid:false, shootThrough:true, stationKey:"forge", upgradeTo:null, tier:"Station", color:"#c2410c", desc:"Unlocks smelting Forged Iron, Sledgehammers & Katanas." },
@@ -2480,7 +2550,9 @@ input[type="text"], select.mc-sel {
     "Locker":              [["cloth",2,5,0.55],["leather",2,4,0.45],["cap",1,1,0.2],["bike_helmet",1,1,0.22],["leather_vest",1,1,0.2],["winter_coat",1,1,0.16],["bat",1,1,0.18]],
     "Dresser":             [["cloth",2,5,0.65],["leather",1,3,0.45],["cap",1,1,0.22],["bandage",1,2,0.4],["winter_coat",1,1,0.18]],
     "Seed Crate":          [["tree_seed",2,4,0.75],["plant_fiber",4,8,0.7],["wood",3,6,0.55],["feather",2,5,0.5],["egg",1,3,0.45]],
-    "Military Footlocker": [["riot_helmet",1,1,0.28],["riot_vest",1,1,0.26],["hazmat_suit",1,1,0.22],["medkit",1,1,0.45],["ammo_rifle",6,12,0.65],["forged_iron",2,5,0.55],["mag_firearm",1,1,0.42]],
+    "Military Footlocker": [["riot_helmet",1,1,0.28],["riot_vest",1,1,0.26],["hazmat_suit",1,1,0.22],["military_armor",1,1,0.16],["pistol",1,1,0.22],["shotgun",1,1,0.16],["rifle",1,1,0.12],["katana",1,1,0.08],["medkit",1,1,0.45],["ammo_rifle",6,12,0.65],["forged_iron",2,5,0.55],["mag_firearm",1,1,0.42],["silencer_mod",1,1,0.14]],
+    "Quest Satchel":       [["canned_beans",1,2,0.8],["bandage",1,2,0.7],["scrap",2,5,0.6],["cloth",2,4,0.55]],
+    "Reward Crate":        [["forged_iron",2,4,0.8],["ammo_9mm",8,14,0.55],["medkit",1,1,0.4],["mag_forge",1,1,0.35]],
     "Destroyed Car":       [["scrap",4,8,0.85],["nails",3,8,0.65],["cloth",2,5,0.55],["battery",1,1,0.28],["forged_iron",1,2,0.3]],
     "Abandoned Car":       [["battery",1,1,0.5],["scrap",4,9,0.75],["canned_beans",1,2,0.55],["boiled_water",1,2,0.5],["bandage",1,2,0.45],["ammo_9mm",5,12,0.4],["mag_tech",1,1,0.32],["mag_forge",1,1,0.28]],
     "Destroyed Car":       [["scrap",4,8,0.85],["nails",3,8,0.65],["cloth",2,5,0.55],["battery",1,1,0.28],["forged_iron",1,2,0.3]],
@@ -2582,6 +2654,7 @@ input[type="text"], select.mc-sel {
     W.px = clamp(doorWorldX(b), b.x + 22, b.x + b.w - 22);
     W.py = GROUND_Y;
     W.ridingVehicleId = null; W.ridingVehicle = null;
+    populateInterior(b);
     addFloat(W.px, GROUND_Y - 48, "ENTER " + b.label, "#86efac");
     pushToast("Entered " + b.label + ". Press E at the door to leave.");
     syncHud();
@@ -2608,7 +2681,190 @@ input[type="text"], select.mc-sel {
   function gameStage() {
     if (!W) return 1;
     const b = currentBiome();
-    return Math.max(1, Math.floor((W.skills.level + W.day * 1.5) * b.mult * (W.settings.diff || 1)));
+    const dist = Math.min(2.4, Math.abs(W.px) / (CHUNK_W * 8));
+    return Math.max(1, Math.floor((W.skills.level + W.day * 1.5 + dist * 2) * b.mult * (W.settings.diff || 1)));
+  }
+
+  const SKILL_DEFS = [
+    ["fortitude", "Fortitude", "Max HP and bleed / infection resistance."],
+    ["cardio", "Cardio", "Max Stamina, faster regen, cheaper sprint."],
+    ["brawler", "Brawler / Weaponry", "Melee & ranged damage, lower swing stamina cost."],
+    ["miner", "Miner 69er", "Faster chopping / mining and bonus ore / wood yield."],
+    ["packmule", "Pack Mule", "Bonus carry / loot luck and faster looting."]
+  ];
+  const BIOME_BOSSES = {
+    pine_forest:  { id:"pine_brute",     name:"Pine Forest Alpha Brute",     kind:"boss",       chunk:4,  hp:920 },
+    burnt_forest: { id:"burnt_screamer", name:"Burnt Forest Cinder Screamer", kind:"screamer",   chunk:9,  hp:780 },
+    desert:       { id:"desert_jug",     name:"Desert Scorched Juggernaut",  kind:"juggernaut", chunk:16, hp:1100 },
+    snow:         { id:"snow_demo",      name:"Snow Frost Demolisher",       kind:"demolisher", chunk:23, hp:980 },
+    wasteland:    { id:"waste_titan",    name:"Wasteland Dread Titan",       kind:"boss",       chunk:30, hp:1400 }
+  };
+  const RECIPE_LEVEL = {
+    stone_axe:1, stone_pickaxe:1, club:1, bone_knife:1, stone_spear:1, bow:1, arrow:1, bandage:1, stick:1, nails:1,
+    campfire:1, bedroll:1, wood_barricade:1, land_claim:1, leather_vest:1, boiled_water:1, cooked_meat:1,
+    crafting_table:4, furnace:4, forged_iron:4, iron_pickaxe:4, fire_axe:4, iron_armor:4, bicycle:4, pipe:4, bat:4, copper_ingot:4,
+    steel_pickaxe:8, pistol:8, shotgun:8, rifle:8, ammo_9mm:8, ammo_shell:8, ammo_rifle:8, gunpowder:8,
+    spiked_mod:8, silencer_mod:8, ext_mag_mod:8, red_dot_mod:8, flaming_mod:8, minibike:8, sledgehammer:8, riot_helmet:8, riot_vest:8, gas_can:8,
+    katana:12, chainsaw:12, motorcycle:12, military_armor:12, hazmat_suit:12
+  };
+  function skillRank(k) { return (W && W.skills && W.skills[k]) || 0; }
+  function xpNeed(lv) { return Math.max(80, (lv || 1) * 100); }
+  function recipeMinLevel(r) { return (r && (r.minLevel || RECIPE_LEVEL[r.out])) || 1; }
+  function recipeTier(lv) { return lv >= 12 ? 4 : lv >= 8 ? 3 : lv >= 4 ? 2 : 1; }
+  function dayMinutes() { return (W && W.settings && W.settings.dayMinutes) || 5; }
+  function dayHourSpeed() { return 24 / (Math.max(5, dayMinutes()) * 60); }
+  function maxStamina() { return (W && W.maxStamina) || 100; }
+  function traderTier() { return clamp((W && W.traderTier) || 1, 1, 5); }
+
+  function awardXp(n) {
+    if (!W || !n) return;
+    W.skills.xp = (W.skills.xp || 0) + n;
+    while (W.skills.xp >= xpNeed(W.skills.level)) {
+      W.skills.xp -= xpNeed(W.skills.level);
+      W.skills.level++;
+      W.skills.points = (W.skills.points || 0) + 1;
+      W.maxHp += 5; W.hp = Math.min(W.maxHp, W.hp + 5);
+      W.maxStamina = (W.maxStamina || 100) + 3;
+      W.stamina = Math.min(W.maxStamina, W.stamina + 3);
+      showLevelUp(W.skills.level);
+    }
+  }
+  function showLevelUp(lv) {
+    addFloat(W.px, W.py - 66, "LEVEL UP!", "#ffd166");
+    pushToast("LEVEL UP! Lv " + lv + " · +1 Skill Point · +5 Max HP · +3 Max Stamina");
+    SFX.play("levelup");
+    W.sparks = W.sparks || [];
+    for (let i = 0; i < 16; i++) W.sparks.push({ x: W.px + randInt(-18, 18), y: W.py - 40, vx: randInt(-50, 50), vy: randInt(-70, -16), life: 0.55 });
+    const el = $("lvlToast");
+    if (el) { el.textContent = "LEVEL UP!  Lv " + lv; el.classList.remove("on"); void el.offsetWidth; el.classList.add("on"); }
+  }
+
+  function poiNear(x, range) {
+    let best = null, bd = range || 90;
+    for (const b of W.buildings || []) {
+      if (b.kind === "trader") continue;
+      const cx = b.x + b.w / 2;
+      const d = Math.min(Math.abs(x - b.x), Math.abs(x - (b.x + b.w)), Math.abs(x - cx));
+      if (x >= b.x - 36 && x <= b.x + b.w + 36 && d < bd + 40) { best = b; break; }
+    }
+    return best;
+  }
+  function isPoiClaimed(b) {
+    if (!b || !W) return false;
+    return !!(W.claimedPois && W.claimedPois[b.id]);
+  }
+  function claimPoi(b, why) {
+    if (!b || b.kind === "trader") return;
+    W.claimedPois = W.claimedPois || {};
+    W.claimedPois[b.id] = true;
+    W.zombies = (W.zombies || []).filter((z) => z.interior !== b.id);
+    pushToast((why || "Claimed") + " " + b.label + " as your Safe Home.");
+  }
+  function tryClaimAt(x) {
+    const b = poiNear(x, 80);
+    if (b) claimPoi(b, "Claimed");
+  }
+
+  function interiorZombieCount(bid) {
+    let n = 0;
+    for (const z of W.zombies) if (z.interior === bid && z.hp > 0) n++;
+    return n;
+  }
+  function populateInterior(b, forceN) {
+    if (!b || b.kind === "trader" || isPoiClaimed(b)) return;
+    if (b.cleared && !forceN) return;
+    if (interiorZombieCount(b.id) > 0) return;
+    const gs = gameStage();
+    const n = forceN || clamp(2 + Math.floor(gs / 8), 2, 6);
+    for (let i = 0; i < n; i++) {
+      const kind = pickZombieKind(biomeIdAtWorld(b.x, GROUND_Y), seeded((b.x + i * 17) * 0.13));
+      const z = makeZombie("iz_" + b.id + "_" + i + "_" + Date.now(), kind, b.x + 36 + i * 36, GROUND_Y);
+      z.interior = b.id;
+      W.zombies.push(z);
+    }
+  }
+
+  function nearestQuestPoi() {
+    let best = null, bd = 1e9;
+    for (const b of W.buildings) {
+      if (b.kind === "trader") continue;
+      const d = Math.abs((b.x + b.w / 2) - W.px);
+      if (d > 80 && d < bd && d < 2200) { bd = d; best = b; }
+    }
+    return best;
+  }
+  function makeTraderQuest(kind) {
+    const tier = traderTier();
+    const poi = nearestQuestPoi();
+    if (kind === "clear") {
+      if (!poi) return null;
+      populateInterior(poi, 2 + tier);
+      return { kind:"clear", tier, title:"Clear " + poi.label, goal: interiorZombieCount(poi.id) || (2 + tier), prog:0, poiId: poi.id, x: poi.x + poi.w / 2, reward: 70 + tier * 35, xp: 50 + tier * 25 };
+    }
+    if (poi) {
+      const sx = poi.x + poi.w * 0.62;
+      W.lootNodes.push({ id:"qs_" + Date.now(), buildingId: poi.id, interior:true, x: sx, y: GROUND_Y, label:"Quest Satchel", ico:"crate", looted:false, questFetch:true });
+      return { kind:"fetch", tier, title:"Fetch satchel from " + poi.label, goal:1, prog:0, poiId: poi.id, x: sx, reward: 60 + tier * 30, xp: 45 + tier * 22, needReturn:true };
+    }
+    const ore = (W.oreNodes || []).find((o) => !o.mined);
+    const ox = ore ? ore.x : W.px + 420;
+    return { kind:"fetch", tier, title:"Gather ore cache", goal:1, prog:0, x: ox, ore:true, reward: 55 + tier * 28, xp: 40 + tier * 20, needReturn:true };
+  }
+  function grantQuestReward(q) {
+    W.dukes += q.reward || 80;
+    awardXp(q.xp || 60);
+    const crate = [["bandage", 2], ["canned_beans", 2]];
+    if ((q.tier || 1) >= 2) crate.push(["forged_iron", 2]);
+    if ((q.tier || 1) >= 3) crate.push(["ammo_9mm", 12]);
+    if ((q.tier || 1) >= 4) crate.push(["ammo_rifle", 8], ["medkit", 1]);
+    if ((q.tier || 1) >= 5) crate.push(["rifle", 1], ["military_armor", 1]);
+    giveItems(crate, W.px, W.py);
+    W.quests.completed = (W.quests.completed || 0) + 1;
+    W.traderTier = Math.min(5, traderTier() + 1);
+    W.quests.active = null;
+    pushToast("Quest Complete! +" + (q.reward || 80) + " Dukes, XP, and a Tier " + (q.tier || 1) + " Reward Crate. Trader Tier " + W.traderTier + ".");
+  }
+  function tickQuestProgress() {
+    const q = W.quests && W.quests.active;
+    if (!q) return;
+    if (q.kind === "clear" && q.poiId) {
+      const left = interiorZombieCount(q.poiId);
+      q.prog = Math.max(0, q.goal - left);
+      if (left <= 0) {
+        const b = W.buildings.find((x) => x.id === q.poiId);
+        if (b) b.cleared = true;
+        q.ready = true;
+      }
+    }
+  }
+
+  function ensureBiomeBosses() {
+    W.bossHunt = W.bossHunt || {};
+    for (const biomeId of Object.keys(BIOME_BOSSES)) {
+      const def = BIOME_BOSSES[biomeId];
+      if (W.bossHunt[def.id] === "dead") continue;
+      if (W.zombies.some((z) => z.bossId === def.id)) continue;
+      const cx = def.chunk;
+      if (!W.generatedChunks[chunkKey(cx)] && !W.generatedChunks[chunkKey(-cx)]) continue;
+      const side = W.generatedChunks[chunkKey(cx)] ? 1 : -1;
+      const x = side * (cx * CHUNK_W + 900);
+      const z = makeZombie("boss_" + def.id, def.kind, x, GROUND_Y);
+      z.bossId = def.id; z.bossName = def.name; z.maxHp = def.hp; z.hp = def.hp;
+      W.zombies.push(z);
+      W.bossHunt[def.id] = W.bossHunt[def.id] || "alive";
+    }
+  }
+  function onNamedBossKill(z) {
+    if (!z || !z.bossId) return;
+    W.bossHunt = W.bossHunt || {};
+    W.bossHunt[z.bossId] = "dead";
+    awardXp(260);
+    W.dukes += 180;
+    const loot = [["rifle", 1], ["military_armor", 1], ["ammo_rifle", 16], ["medkit", 1]];
+    if (Math.random() < 0.5) loot.push(["katana", 1]);
+    else loot.push(["chainsaw", 1]);
+    giveItems(loot, z.x, z.y);
+    pushToast(z.bossName + " defeated! Massive XP, Dukes, and Tier 3–4 loot.");
   }
 
   // ---------- Inventory & Hotbar Helpers ----------
@@ -2697,8 +2953,8 @@ input[type="text"], select.mc-sel {
     return true;
   }
   function staminaRegenRate() {
-    const fort = (W.skills && W.skills.fortitude) || 0;
-    let rate = 13 + fort * 2.4;
+    const fort = skillRank("cardio");
+    let rate = 13 + fort * 2.6;
     if (W.hunger < 25 || W.thirst < 25) rate *= 0.45;
     else if (W.hunger < 45 || W.thirst < 45) rate *= 0.72;
     return rate;
@@ -2869,8 +3125,9 @@ input[type="text"], select.mc-sel {
   const ZHP = { walker:110, crawler:78, feral:165, tank:250, radiated:240, charged:220, boss:540, screamer:90, demolisher:280, juggernaut:720 };
   function makeZombie(id, kind, x, y) {
     const diff = W ? (W.settings.diff || 1) : 1;
-    const gsScale = 1 + Math.min(1.5, ((gameStage() - 1) * 0.04));
-    const maxHp = Math.round((ZHP[kind] || 110) * diff * gsScale);
+    const gsScale = 1 + Math.min(1.8, ((gameStage() - 1) * 0.045));
+    const lvScale = 1 + Math.min(0.7, (((W && W.skills && W.skills.level) || 1) - 1) * 0.035);
+    const maxHp = Math.round((ZHP[kind] || 110) * diff * gsScale * lvScale);
     return { id, kind, x, y, hp: maxHp, maxHp, facing: -1, atkCd: 0, hitFlash: 0, bleedT: 0, stunT: 0, anim: Math.random() * 6, enraged: false };
   }
 
@@ -2898,6 +3155,9 @@ input[type="text"], select.mc-sel {
     else if (rz < 0.18) kind = "crawler";
     if ((biomeId === "burnt_forest" || biomeId === "wasteland") && rz > 0.3 && rz < 0.46) kind = "soldier";
     else if ((biomeId === "burnt_forest" || biomeId === "wasteland") && rz >= 0.46 && rz < 0.55) kind = "hazmat";
+    const lv = (W && W.skills && W.skills.level) || 1;
+    if (lv >= 8 && rz > 0.9) kind = "feral";
+    if (lv >= 12 && rz > 0.94) kind = "demolisher";
     return kind;
   }
   function spawnChunkZombies(cx, cy, key, seed, biomeId, baseX, baseY) {
@@ -3052,7 +3312,8 @@ input[type="text"], select.mc-sel {
     const g = (id, def) => { const el = $(id); return el ? Number(el.value) : def; };
     return {
       bloodMoonFreq: g("sbBloodMoon", 7),
-      dayLen: g("sbDayLen", 1),
+      dayMinutes: g("sbDayLen", 5) || 5,
+      dayLen: 1,
       diff: g("sbDiff", 1),
       lootMult: g("sbLoot", 1),
       bandits: g("sbBandits", 0) === 1
@@ -3064,9 +3325,9 @@ input[type="text"], select.mc-sel {
     const maxHp = charCfg.perk === "medic" ? 120 : 100;
     return {
       day: 1, hour: 8, weather: "clear", weatherTimer: 90, temp: 70, lightningFlash: 0,
-      px: 360, py: GROUND_Y, bedX: 360, bedY: GROUND_Y, facing: 1, sneaking: false, sprinting: false, stealthState: "hidden",
-      saveVer: 7, insidePoi: null, outX: 360,
-      hp: maxHp, maxHp, hunger: 100, thirst: 100, stamina: 100,
+      px: 360, py: GROUND_Y, spawnX: 360, spawnY: GROUND_Y, bedX: 360, bedY: GROUND_Y, hasBedroll: false, facing: 1, sneaking: false, sprinting: false, stealthState: "hidden",
+      saveVer: 8, insidePoi: null, outX: 360,
+      hp: maxHp, maxHp, hunger: 100, thirst: 100, stamina: 100, maxStamina: 100,
       bleeding: false, infection: 0,
       buffs: { heat: 0, cold: 0, rad: 0 },
       kills: 0, bloodMoons: 0, dukes: 0,
@@ -3077,8 +3338,9 @@ input[type="text"], select.mc-sel {
       slots: new Array(BAG_SIZE).fill(null), // 100% EMPTY START!
       inv: { helmet: "none", vest: "none", vehicle: "none", mods: { spiked: false } },
       mags: { mag_forge: 0, mag_melee: 0, mag_firearm: 0, mag_med: 0, mag_tech: 0 },
-      skills: { xp: 0, level: 1, points: 1, perception: 0, strength: 0, fortitude: 0, agility: 0, intellect: 0 },
+      skills: { xp: 0, level: 1, points: 0, fortitude: 0, cardio: 0, brawler: 0, miner: 0, packmule: 0 },
       quests: { active: null, completed: 0 },
+      traderTier: 1, claimedPois: {}, bossHunt: {},
       dogX: 390, dogY: GROUND_Y, dogAtkCd: 0, dogBarkTimer: 0, dogTamed: false, dogHp: 80, dogMaxHp: 80,
       droppedPack: null, searching: null,
       generatedChunks: {}, buildings: [], lootNodes: [], trees: [], grass: [], rocks: [], sticks: [],
@@ -3100,7 +3362,8 @@ input[type="text"], select.mc-sel {
       while (W.slots.length < BAG_SIZE) W.slots.push(null);
       W.mags = Object.assign({ mag_forge:0, mag_melee:0, mag_firearm:0, mag_med:0, mag_tech:0 }, W.mags || {});
       W.buffs = Object.assign({ heat:0, cold:0, rad:0 }, W.buffs || {});
-      W.settings = Object.assign({ bloodMoonFreq:7, dayLen:1, diff:1, lootMult:1, bandits:false }, W.settings || {});
+      W.settings = Object.assign({ bloodMoonFreq:7, dayMinutes:5, dayLen:1, diff:1, lootMult:1, bandits:false }, W.settings || {});
+      if (!W.settings.dayMinutes) W.settings.dayMinutes = 5;
       W.rocks = W.rocks || []; W.sticks = W.sticks || []; W.chickens = W.chickens || []; W.bandits = W.bandits || [];
       W.weatherParticles = []; W.searching = null;
       ensureWorldArrays();
@@ -3128,7 +3391,7 @@ input[type="text"], select.mc-sel {
     const got = giveItems([["plant_fiber", qty]], g.x, g.y);
     addFloat(g.x, g.y - 22, "+" + qty + " Plant Fiber", "#86efac");
     if (!got.length) pushToast("Inventory full (30/30)!");
-    W.skills.xp += 3;
+    awardXp(3);
     renderHotbar(); syncHud();
     return true;
   }
@@ -3140,7 +3403,7 @@ input[type="text"], select.mc-sel {
     const got = giveItems([[id, qty]], o.x, o.y);
     addFloat(o.x, o.y - 20, "+" + qty + " " + label, id === "stone" ? "#d6dbe2" : "#e0b982");
     if (!got.length) pushToast("Inventory full (30/30)!");
-    W.skills.xp += 2;
+    awardXp(2);
     renderHotbar(); syncHud();
     return true;
   }
@@ -3179,7 +3442,7 @@ input[type="text"], select.mc-sel {
       return true;
     }
     const qMult = Q_MULT[currentWeaponQuality()] || 1;
-    const strMult = 1 + (W.skills.strength || 0) * 0.12;
+    const strMult = 1 + skillRank("miner") * 0.14;
     const dmg = (wep.chop || 1) * qMult * strMult;
     t.hp -= dmg;
     addFloat(t.x, t.y - 54, wep.id === "fists" ? "PUNCH!" : "CHOP!", "#d8b27a");
@@ -3190,11 +3453,11 @@ input[type="text"], select.mc-sel {
     if (t.hp <= 0) {
       // Remove tree completely — NO stump left behind!
       W.trees = W.trees.filter((x) => x.id !== t.id);
-      const wood = randInt(5, 9), seeds = randInt(1, 2), sticks = 1 + (wep.id === "fists" ? 1 : 0);
+      const wood = randInt(5, 9) + skillRank("miner"), seeds = randInt(1, 2), sticks = 1 + (wep.id === "fists" ? 1 : 0);
       const got = giveItems([["wood", wood], ["tree_seed", seeds], ["stick", sticks]], t.x, t.y);
       addFloat(t.x, t.y - 72, "TIMBER! +" + wood + " Wood, +" + seeds + " Seed, +" + sticks + " Stick", "#fbbf24");
       if (!got.length) pushToast("Inventory full (30/30)! Loot dropped on ground.");
-      W.skills.xp += 14;
+      awardXp(14);
       renderHotbar(); syncHud();
     }
     return true;
@@ -3226,7 +3489,7 @@ input[type="text"], select.mc-sel {
     else if (label === "Abandoned Car") base = 2.0;
     else if (label === "Destroyed Car" || label === "Wrecked Sedan") base = 1.6;
     else if (label === "Kitchen Fridge" || label === "Drink Cooler" || label === "Medicine Cabinet") base = 1.35;
-    const speed = 1 - Math.min(0.4, (W.skills.perception || 0) * 0.08 + (W.appearance.perk === "scavenger" ? 0.12 : 0));
+    const speed = 1 - Math.min(0.45, skillRank("packmule") * 0.08 + (W.appearance.perk === "scavenger" ? 0.12 : 0));
     return Math.max(0.55, +(base * speed).toFixed(2));
   }
 
@@ -3257,7 +3520,9 @@ input[type="text"], select.mc-sel {
 
   function rollLoot(label) {
     const tbl = LOOT_TABLES[label] || LOOT_TABLES["Supply Crate"];
-    const mult = (W.settings.lootMult || 1) * (1 + (W.skills.perception || 0) * 0.08 + (W.appearance.perk === "scavenger" ? 0.2 : 0));
+    const distBoost = 1 + Math.min(0.55, Math.abs(W.px) / (CHUNK_W * 18));
+    const lvBoost = 1 + Math.min(0.45, ((W.skills.level || 1) - 1) * 0.04);
+    const mult = (W.settings.lootMult || 1) * distBoost * lvBoost * (1 + skillRank("packmule") * 0.08 + (W.appearance.perk === "scavenger" ? 0.2 : 0));
     const gs = gameStage();
     const out = [];
     for (const [id, a, b, ch] of tbl) {
@@ -3286,13 +3551,17 @@ input[type="text"], select.mc-sel {
       W.dukes += tk;
       got.push("+" + tk + " Dukes");
     }
-    if (W.quests.active && W.quests.active.kind === "scavenge") {
-      W.quests.active.prog = Math.min(W.quests.active.goal, W.quests.active.prog + 1);
-      if (W.quests.active.prog >= W.quests.active.goal) pushToast("Quest ready! Return to Trader for your reward.");
+    if (W.quests.active && W.quests.active.kind === "fetch" && (n.questFetch || n.label === "Quest Satchel" || (W.quests.active.ore && (n.label === "Supply Crate" || false)))) {
+      W.quests.active.prog = 1;
+      W.quests.active.ready = true;
+      pushToast("Quest item secured! Return to the Trader.");
+    }
+    if (W.quests.active && W.quests.active.kind === "fetch" && W.quests.active.ore && !n.interior) {
+      W.quests.active.prog = 1; W.quests.active.ready = true;
     }
     pushToast(got.length ? ("Looted " + n.label + ": " + got.join(", ")) : "Inventory full (30/30) — loot dropped!");
     SFX.play(got.length ? "chime" : "loot");
-    W.skills.xp += 18;
+    awardXp(18);
     addFloat(n.x, n.y - 26, "+LOOT", "#7ee081");
     renderHotbar(); syncHud();
   }
@@ -3319,7 +3588,8 @@ input[type="text"], select.mc-sel {
   function canCraftRecipe(r) {
     if (!W) return { ok: false, reason: "No world" };
     if (!hasStationNearby(r.station)) return { ok: false, reason: "Needs " + r.station };
-    if (r.mag && (W.mags[r.mag.id] || 0) < r.mag.lvl) return { ok: false, reason: MAGS[r.mag.id].name + " " + (W.mags[r.mag.id] || 0) + "/" + r.mag.lvl };
+    const needLv = recipeMinLevel(r);
+    if ((W.skills.level || 1) < needLv) return { ok: false, reason: "Requires Lv " + needLv };
     const cost = (r.altCost && r.cost.some(([id, q]) => countItem(id) < q) && r.altCost.every(([id, q]) => countItem(id) >= q)) ? r.altCost : r.cost;
     for (const [id, q] of cost) if (countItem(id) < q) return { ok: false, reason: "Missing " + itemName(id) };
     if (!canFit(r.out, r.qty)) return { ok: false, reason: "Bag full" };
@@ -3336,12 +3606,12 @@ input[type="text"], select.mc-sel {
     const it = ITEMS[r.out];
     if (it && it.stack === 1 && (it.cat === "weapon" || it.cat === "armor")) {
       const magId = (WEAPONS[r.out] && WEAPONS[r.out].mag) || (r.mag ? r.mag.id : "mag_forge");
-      const lvl = (W.mags[magId] || 0) + Math.floor((W.skills.intellect || 0) / 2);
+      const lvl = (W.mags[magId] || 0) + Math.floor(skillRank("miner") / 2);
       q = qualityForMag(lvl);
     }
     addItem(r.out, r.qty, false, q);
     stashCrafted(r.out);
-    W.skills.xp += 12;
+    awardXp(12);
     pushToast("Crafted " + itemName(r.out) + (q > 1 ? " (Q" + q + ")" : "") + "!");
     renderHotbar(); renderPanel(); syncHud();
   }
@@ -3360,13 +3630,17 @@ input[type="text"], select.mc-sel {
   function canPlaceAt(kind, gx, gy) {
     const def = STRUCTURES[kind];
     if (!def) return { ok: false, reason: "Unknown" };
-    if (def.mag && (W.mags[def.mag.id] || 0) < def.mag.lvl) return { ok: false, reason: "Needs " + MAGS[def.mag.id].name + " Lv" + def.mag.lvl };
-    const disc = 1 - Math.min(0.25, (W.skills.intellect || 0) * 0.05);
+    const stLv = RECIPE_LEVEL[kind] || (kind === "turret" ? 12 : kind === "wood_spikes" || kind === "iron_spikes" ? 8 : 1);
+    if ((W.skills.level || 1) < stLv) return { ok: false, reason: "Requires Lv " + stLv };
+    const disc = 1;
     for (const [id, q] of def.cost) if (countItem(id) < Math.max(1, Math.round(q * disc))) return { ok: false, reason: "Missing " + itemName(id) };
     // distance checked below
-    if (W.insidePoi) return { ok: false, reason: "Leave the building first" };
-    // Block placing inside world POI footprints
-    for (const b of W.buildings) if (gx > b.x - 10 && gx < b.x + b.w + 10) return { ok: false, reason: "Blocked by POI" };
+    const claimish = kind === "bedroll" || kind === "land_claim";
+    if (W.insidePoi && !claimish) return { ok: false, reason: "Leave the building first" };
+    // Block placing inside world POI footprints, except Bedroll / Land Claim used to take a home
+    if (!claimish) {
+      for (const b of W.buildings) if (gx > b.x - 10 && gx < b.x + b.w + 10) return { ok: false, reason: "Blocked by POI" };
+    }
     // Block placing on cars
     for (const n of W.lootNodes) if (n.carKind && Math.abs(gx - n.x) < 42 && Math.abs(gy - n.y) < 22) return { ok: false, reason: "Blocked by car" };
     const fpNew = mbFootprint({ kind, x: gx, y: gy });
@@ -3412,17 +3686,18 @@ input[type="text"], select.mc-sel {
     const chk = canPlaceAt(kind, g.x, g.y);
     if (!chk.ok) { pushToast("Can't place: " + chk.reason); return false; }
     const def = STRUCTURES[kind];
-    const disc = 1 - Math.min(0.25, (W.skills.intellect || 0) * 0.05);
+    const disc = 1;
     for (const [id, q] of def.cost) removeItem(id, Math.max(1, Math.round(q * disc)));
     const hpMult = (W.appearance.perk === "builder" ? 1.25 : 1) * landClaimBoostAt(g.x, g.y);
     const maxHp = Math.round(def.hp * hpMult);
     const obj = { id: "st_" + Date.now() + "_" + Math.floor(Math.random() * 999), kind, x: g.x, y: g.y, hp: maxHp, maxHp, fireCd: 0, open: false };
     if (def.isChest) obj.chest = new Array(CHEST_SIZE).fill(null);
     W.structures.push(obj);
-    if (kind === "bedroll") { W.bedX = g.x; W.bedY = g.y; }
+    if (kind === "bedroll") { W.bedX = g.x; W.bedY = g.y; W.hasBedroll = true; tryClaimAt(g.x); }
+    if (kind === "land_claim") tryClaimAt(g.x);
     if (kind === "perimeter_wall") obj.tier = 1;
     if (kind === "command_bunker") { obj.open = false; obj.cutaway = 0; }
-    W.skills.xp += 14;
+    awardXp(14);
     addFloat(g.x, g.y - 26, "BUILT " + def.name, "#86efac");
     renderHotbar(); syncHud();
     return true;
@@ -3463,7 +3738,7 @@ input[type="text"], select.mc-sel {
     const hpMult = (W.appearance.perk === "builder" ? 1.25 : 1) * landClaimBoostAt(s.x, s.y);
     s.maxHp = Math.round(next.hp * hpMult); s.hp = s.maxHp;
     addFloat(s.x, s.y - 30, "UPGRADED -> " + next.name, "#fbbf24");
-    W.skills.xp += 18;
+    awardXp(18);
     renderHotbar(); syncHud();
     return true;
   }
@@ -3474,7 +3749,7 @@ input[type="text"], select.mc-sel {
     if (W.searching) cancelSearch("Search canceled");
     const wep = currentWeapon();
     const qMult = Q_MULT[currentWeaponQuality()] || 1;
-    const stamCost = wep.stamina || 5;
+    const stamCost = Math.max(2, Math.round((wep.stamina || 5) * (1 - skillRank("brawler") * 0.08)));
     const heavy = stamCost >= 20;
     let tiredSwing = false;
     if (W.stamina < stamCost) {
@@ -3493,8 +3768,8 @@ input[type="text"], select.mc-sel {
       W.atkCd = wep.cooldown * (tiredSwing ? 1.55 : 1); W.swingAnim = 1; W.swingDur = 0.28;
       if (tiredSwing) addFloat(W.px, W.py - 56, "Low Stamina", "#fbbf24");
       const scope = weaponHasMod("red_dot_mod") ? 1.22 : 1;
-      const critR = Math.random() < (0.08 + (W.skills.perception || 0) * 0.06 + (weaponHasMod("red_dot_mod") ? 0.12 : 0)) ? 1.6 : 1;
-      const baseDmg = wep.dmg * qMult * sneakMult * (onTower ? 1.2 : 1) * critR * (1 + (W.skills.perception || 0) * 0.08 + (wep.id === "bow" ? (W.skills.agility || 0) * 0.1 : 0));
+      const critR = Math.random() < (0.08 + skillRank("brawler") * 0.04 + (weaponHasMod("red_dot_mod") ? 0.12 : 0)) ? 1.6 : 1;
+      const baseDmg = wep.dmg * qMult * sneakMult * (onTower ? 1.2 : 1) * critR * (1 + skillRank("brawler") * 0.1);
       if (weaponHasMod("ext_mag_mod") && Math.random() < 0.5) addItem(wep.ammo, 1, true);
       for (let i = 0; i < wep.pellets; i++) {
         const ang = (W.facing > 0 ? 0 : Math.PI) + (Math.random() - 0.5) * wep.spread;
@@ -3513,12 +3788,14 @@ input[type="text"], select.mc-sel {
     if (tiredSwing) addFloat(W.px, W.py - 56, "Low Stamina", "#fbbf24");
     const modBonus = (weaponHasMod("spiked_mod") || (W.inv.mods && W.inv.mods.spiked)) && wep.id !== "fists" ? 1.25 : 1;
     const perkBonus = W.appearance.perk === "brawler" ? 1.15 : 1;
-    const strBonus = 1 + (W.skills.strength || 0) * 0.12;
-    const crit = Math.random() < (0.08 + (W.skills.perception || 0) * 0.06) ? 1.6 : 1;
+    const strBonus = 1 + skillRank("brawler") * 0.12;
+    const crit = Math.random() < (0.08 + skillRank("brawler") * 0.04) ? 1.6 : 1;
     const dmg = Math.round(wep.dmg * qMult * modBonus * perkBonus * strBonus * sneakMult * crit * (tiredSwing ? 0.7 : 1));
 
     let hit = false;
     for (const z of W.zombies) {
+      if (z.interior && W.insidePoi !== z.interior) continue;
+      if (!z.interior && W.insidePoi) continue;
       const dx = (z.x - W.px) * W.facing, dy = Math.abs(z.y - W.py);
       if (dx > -16 && dx <= wep.range + 16 && dy <= 44) {
         z.hp -= dmg; z.hitFlash = 0.18;
@@ -3602,13 +3879,27 @@ input[type="text"], select.mc-sel {
       if (def && def.isChest) { openChestId = s.id; togglePanel("chest"); return; }
       if (def && def.isDoor) { s.open = !s.open; addFloat(s.x, s.y - 26, s.open ? "OPEN" : "CLOSED", "#fde047"); return; }
       if (s.kind === "bedroll") {
+        W.bedX = s.x; W.bedY = s.y; W.hasBedroll = true; tryClaimAt(s.x);
         if (W.hour >= 20 || W.hour < 5) {
           const isBM = W.settings.bloodMoonFreq > 0 && W.day % W.settings.bloodMoonFreq === 0;
           if (isBM) pushToast("Cannot sleep through Blood Moon Horde!");
           else { W.hour = 6.5; W.day += 1; W.hp = Math.min(W.maxHp, W.hp + 25); pushToast("Slept until Dawn — Day " + W.day); }
-        } else { W.bedX = s.x; W.bedY = s.y; pushToast("Respawn point set at Bedroll."); }
+        } else { pushToast("Respawn point set at Bedroll."); }
         return syncHud();
       }
+      if (s.kind === "land_claim") { tryClaimAt(s.x); return syncHud(); }
+    }
+    const claimB = poiNear(W.px, 70);
+    if (claimB && isPoiClaimed(claimB) && (nearDoor(claimB, 64) || Math.abs(W.px - (claimB.x + 46)) < 36 || Math.abs(W.px - (claimB.x + claimB.w - 46)) < 36)) {
+      const iron = countItem("forged_iron") >= 2;
+      const woodOk = countItem("wood") >= 4;
+      if (!iron && !woodOk) { pushToast("Need 4 Wood or 2 Forged Iron to board up this home."); return; }
+      if (iron) { removeItem("forged_iron", 2); claimB.boarded = "iron"; claimB.doorHp = (claimB.doorMaxHp || 180) + 220; }
+      else { removeItem("wood", 4); claimB.boarded = "wood"; claimB.doorHp = (claimB.doorMaxHp || 180) + 80; }
+      claimB.doorOpen = false;
+      awardXp(10);
+      pushToast("Boarded up " + claimB.label + " with " + (iron ? "Iron" : "Wood") + " planks.");
+      renderHotbar(); return syncHud();
     }
     // 3. Trader counter inside Trader Compound
     const curB = buildingAt(W.px, W.py);
@@ -4272,8 +4563,9 @@ input[type="text"], select.mc-sel {
       ctx.strokeStyle = "#3a3530"; ctx.lineWidth = 2; ctx.strokeRect(wx, wy, 44, 30);
       if (boarded) { poly(ctx, [[wx - 3, wy + 5], [wx + 47, wy + 9], [wx + 46, wy + 15], [wx - 4, wy + 11]], "#8c6138", INK, 1.5); }
     };
-    drawWin(b.x + 24, b.y + 30, false);
-    drawWin(b.x + b.w - 68, b.y + 30, b.kind !== "trader");
+    drawWin(b.x + 24, b.y + 30, !!b.boarded);
+    drawWin(b.x + b.w - 68, b.y + 30, !!b.boarded || b.kind !== "trader");
+    if (isPoiClaimed(b)) { ctx.fillStyle = "#86efac"; ctx.font = "bold 9px monospace"; ctx.fillText("HOME", b.x + b.w - 42, b.y + 18); }
     // Front Doorway
     const dx = b.x + b.doorOff;
     ctx.fillStyle = b.doorOpen ? "#121016" : "#6b472a";
@@ -4309,6 +4601,17 @@ input[type="text"], select.mc-sel {
       ctx.fillStyle = "#fef08a"; ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
       ctx.fillText("E", 0, -22);
     }
+    ctx.restore();
+  }
+
+  function drawDroppedPack(ctx, p) {
+    if (!p) return;
+    ctx.save(); ctx.translate(p.x, p.y);
+    contactShadow(ctx, 14, 4);
+    poly(ctx, [[-12, -16], [12, -16], [12, 2], [-12, 2]], "#3f3a32", INK, 2);
+    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 11px monospace"; ctx.textAlign = "center";
+    ctx.fillText("☠", 0, -4);
+    ctx.fillStyle = "#fde68a"; ctx.font = "bold 9px monospace"; ctx.fillText("PACK", 0, -20);
     ctx.restore();
   }
 
@@ -4697,6 +5000,10 @@ input[type="text"], select.mc-sel {
       if (z.kind === "boss") { poly(ctx, [[-12, -35], [-18, -46], [-7, -37]], "#e2e8f0", INK, 1.6); }
     }
     ctx.restore();
+    if (z.bossName) {
+      ctx.fillStyle = "#fde68a"; ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
+      ctx.fillText(z.bossName, z.x, z.y - 78);
+    }
     if (z.hp < z.maxHp) {
       const bw = 34 * sc, by = z.y - (z.kind === "crawler" ? 22 : 62 * sc);
       ctx.fillStyle = "#111"; ctx.fillRect(z.x - bw / 2, by, bw, 5);
@@ -5851,7 +6158,7 @@ input[type="text"], select.mc-sel {
 
   function updateMilitary(dt) {
     if (W.booms) for (let i = W.booms.length - 1; i >= 0; i--) { W.booms[i].t += dt; if (W.booms[i].t >= W.booms[i].dur) W.booms.splice(i, 1); }
-    const intellect = 1 + (W.skills.intellect || 0) * 0.06;
+    const intellect = 1 + skillRank("miner") * 0.04;
     for (let i = W.structures.length - 1; i >= 0; i--) {
       const s = W.structures[i];
       if (!STRUCTURES[s.kind] || !STRUCTURES[s.kind].mil) continue;
@@ -6034,7 +6341,7 @@ input[type="text"], select.mc-sel {
     const hpMult = (W.appearance.perk === "builder" ? 1.25 : 1) * landClaimBoostAt(s.x, s.y);
     s.maxHp = Math.round([0, 500, 1100, 2200][s.tier] * hpMult); s.hp = s.maxHp;
     addFloat(s.x, s.y - 44, "UPGRADED -> Perimeter Wall T" + s.tier, "#fbbf24");
-    W.skills.xp += 18; renderHotbar(); syncHud();
+    awardXp(18); renderHotbar(); syncHud();
   }
 
   // ===== Dr. Neville Military character/zombie art pack (overrides earlier draw fns) =====
@@ -7863,6 +8170,12 @@ input[type="text"], select.mc-sel {
     mkBtns("hairButtons", charCfg.hairs, "hairStyle", (x) => x, (x) => x.toUpperCase());
     mkBtns("perkButtons", charCfg.perks, "perk", (x) => x.id, (x) => x.label);
     $("inpName").addEventListener("input", (e) => { charCfg.name = e.target.value.trim() || "Tikashi"; drawPrev(); });
+    document.querySelectorAll("#dayLenPills .daylen-pill").forEach((btn) => {
+      btn.onclick = () => {
+        $("sbDayLen").value = btn.dataset.min;
+        document.querySelectorAll("#dayLenPills .daylen-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      };
+    });
     $("btnStartNew").onclick = () => startGame(false);
     const saved = localStorage.getItem(SAVE_KEY);
     if (saved) { $("btnContinue").classList.remove("hidden"); $("btnContinue").onclick = () => startGame(true); }
@@ -7954,7 +8267,7 @@ input[type="text"], select.mc-sel {
       return true;
     }
     if (it.cat === "gear") { placeVehicleItem(id); return true; }
-    if (id === "crafting_table" || id === "furnace") { placeStationItem(id); return true; }
+    if (id === "crafting_table" || id === "furnace" || id === "bedroll" || id === "campfire" || id === "land_claim" || id === "wood_barricade") { placeStationItem(id); return true; }
     if (WEAPON_MODS[id]) { attachModToHeld(id); return true; }
     if (id === "gas_can") {
       const v = nearestVehicle(80);
@@ -7974,7 +8287,7 @@ input[type="text"], select.mc-sel {
     if (it.cat === "water") {
       removeItem(id, 1);
       const t = id === "cool_smoothie" ? 50 : id === "boiled_water" ? 45 : 22;
-      W.thirst = clamp(W.thirst + t, 0, 100); W.stamina = clamp(W.stamina + 15, 0, 100);
+      W.thirst = clamp(W.thirst + t, 0, 100); W.stamina = clamp(W.stamina + 15, 0, maxStamina());
       if (id === "dirty_water" && Math.random() < 0.25) { W.infection = Math.min(100, W.infection + 10); pushToast("Murky water made you feel sick (+10% Infection)!"); }
       else if (id === "cool_smoothie") { W.buffs.heat = 6; pushToast("Yucca Smoothie! Heat hazard blocked for 6h."); }
       else pushToast("Drank " + it.name + " (+" + t + " Thirst).");
@@ -8020,7 +8333,7 @@ input[type="text"], select.mc-sel {
 
   function armorStats() {
     const hMap = { cap:"cap", bike:"bike_helmet", riot:"riot_helmet" };
-    const vMap = { leather:"leather_vest", coat:"winter_coat", riot:"riot_vest", hazmat:"hazmat_suit" };
+    const vMap = { leather:"leather_vest", coat:"winter_coat", riot:"riot_vest", hazmat:"hazmat_suit", iron:"iron_armor", military:"military_armor" };
     const h = ITEMS[hMap[W.inv.helmet]] || {}, v = ITEMS[vMap[W.inv.vest]] || {};
     return {
       armor: (h.armor || 0) + (v.armor || 0),
@@ -8041,13 +8354,23 @@ input[type="text"], select.mc-sel {
   // ---------- 1. CHARACTER SCREEN ----------
   function renderChar(area) {
     const st = armorStats(), b = currentBiome(), wep = currentWeapon(), q = currentWeaponQuality();
-    const meleeDps = Math.round(((wep.kind === "melee" ? wep.dmg : 13) * Q_MULT[q] * (1 + (W.skills.strength || 0) * 0.12)) / (wep.cooldown || 0.8));
+    const meleeDps = Math.round(((wep.kind === "melee" ? wep.dmg : 13) * Q_MULT[q] * (1 + skillRank("brawler") * 0.12)) / (wep.cooldown || 0.8));
     const rangedDps = wep.kind === "ranged" ? Math.round((wep.dmg * (wep.pellets || 1) * Q_MULT[q]) / wep.cooldown) : 0;
     const grid = document.createElement("div"); grid.className = "char-grid";
 
     // Left: Paper Doll & Equipped Summary
     const left = document.createElement("div"); left.className = "char-card";
+    const xpPct = Math.round(clamp((W.skills.xp / xpNeed(W.skills.level)) * 100, 0, 100));
+    const hunt = W.bossHunt || {};
+    let huntHtml = "";
+    for (const biomeId of Object.keys(BIOME_BOSSES)) {
+      const def = BIOME_BOSSES[biomeId];
+      const st = hunt[def.id] === "dead" ? "DEFEATED" : "HUNT";
+      huntHtml += '<div class="stat-chip"><span>' + def.name + '</span><b>' + st + '</b></div>';
+    }
     left.innerHTML = '<div style="text-align:center;font-size:14px;color:#fde047;">' + W.appearance.name + ' · Lv ' + W.skills.level + '</div>' +
+      '<div class="xp-strip" title="XP"><i style="width:' + xpPct + '%"></i></div>' +
+      '<div style="font-size:10px;color:#cbd5e1;text-align:center;">XP ' + Math.floor(W.skills.xp) + ' / ' + xpNeed(W.skills.level) + '</div>' +
       '<canvas id="charDoll" class="doll-window" width="180" height="160" style="width:100%;height:150px;"></canvas>' +
       '<div class="stat-chip"><span>Holding</span><b>' + wep.name + (q > 1 ? ' Q' + q : '') + '</b></div>' +
       '<div class="stat-chip"><span>Helmet</span><b>' + W.inv.helmet.toUpperCase() + '</b></div>' +
@@ -8082,7 +8405,10 @@ input[type="text"], select.mc-sel {
         '<div class="stat-chip"><span>Stealth</span><b>' + (W.sneaking ? 'SNEAK 2x' : 'NORMAL') + '</b></div>' +
         '<div class="stat-chip"><span>Heat / Cold / Rad</span><b>' + st.heatRes + '% / ' + st.coldRes + '% / ' + st.radRes + '%</b></div>' +
         '<div class="stat-chip"><span>Kills / Days</span><b>' + W.kills + ' / Day ' + W.day + '</b></div>' +
+        '<div class="stat-chip"><span>Trader Tier</span><b>' + traderTier() + ' / 5</b></div>' +
       '</div>' +
+      '<div style="font-size:12px;color:#94a3b8;">Boss Hunt</div>' +
+      '<div class="stat-grid">' + huntHtml + '</div>' +
       '<div style="font-size:12px;color:#94a3b8;">Active Status Effects</div>' +
       '<div class="req-row">' + statusList.join("") + '</div>' +
       '<div style="font-size:13px;color:#fde047;margin-top:4px;">Magazine Mastery (Raises Crafted Quality Q1–Q6)</div>' +
@@ -8104,7 +8430,7 @@ input[type="text"], select.mc-sel {
     const doll = document.createElement("canvas"); doll.id = "invDoll"; doll.className = "doll-window"; doll.width = 124; doll.height = 175;
     const eq = document.createElement("div"); eq.className = "bag-equip";
     const hMap = { cap:"cap", bike:"bike_helmet", riot:"riot_helmet" };
-    const vMap = { leather:"leather_vest", coat:"winter_coat", riot:"riot_vest", hazmat:"hazmat_suit" };
+    const vMap = { leather:"leather_vest", coat:"winter_coat", riot:"riot_vest", hazmat:"hazmat_suit", iron:"iron_armor", military:"military_armor" };
     const eqSpecs = [
       { label:"Helmet",  id: hMap[W.inv.helmet] || null, clear: () => { W.inv.helmet = "none"; } },
       { label:"Vest",    id: vMap[W.inv.vest]   || null, clear: () => { W.inv.vest = "none"; } },
@@ -8244,27 +8570,26 @@ input[type="text"], select.mc-sel {
 
   function renderSkills(area) {
     const hdr = document.createElement("div"); hdr.className = "panel-header";
-    hdr.innerHTML = '<span><b>7DTD Attributes &amp; Perks</b> · Level ' + W.skills.level + '</span><span style="color:#4ade80;">Skill Points Available: <b>' + W.skills.points + '</b></span>';
+    const xpPct = Math.round(clamp((W.skills.xp / xpNeed(W.skills.level)) * 100, 0, 100));
+    hdr.innerHTML = '<span><b>Skills</b> · Level ' + W.skills.level + '</span><span style="color:#4ade80;">Skill Points: <b>' + W.skills.points + '</b></span>';
     area.appendChild(hdr);
-    const attrs = [
-      ["perception", "Perception", "+6% Crit chance, +8% Ranged dmg, +8% Loot & faster Searching."],
-      ["strength",   "Strength",   "+12% Melee dmg & +12% Tree Chop / Harvest speed."],
-      ["fortitude",  "Fortitude",  "+15 Max HP, faster Stamina regen & Infection resistance."],
-      ["agility",    "Agility",    "+6% Move speed, +10% Bow damage & quieter Stealth."],
-      ["intellect",  "Intellect",  "-5% Build cost, +Craft Quality bonus & better Trader rewards."]
-    ];
+    const xpBox = document.createElement("div");
+    xpBox.innerHTML = '<div class="xp-strip"><i style="width:' + xpPct + '%"></i></div><div style="font-size:10px;color:#cbd5e1;margin:3px 0 6px;">XP ' + Math.floor(W.skills.xp) + ' / ' + xpNeed(W.skills.level) + ' · Max HP ' + Math.round(W.maxHp) + ' · Max Stamina ' + Math.round(maxStamina()) + '</div>';
+    area.appendChild(xpBox);
     const grid = document.createElement("div"); grid.className = "sk-grid";
-    for (const [k, name, desc] of attrs) {
+    for (const [k, name, desc] of SKILL_DEFS) {
       const lvl = W.skills[k] || 0;
       const card = document.createElement("div"); card.className = "sk-card";
       card.innerHTML = '<div style="display:flex;justify-content:space-between;"><b>' + name + '</b><span style="color:#fbbf24;">Lv ' + lvl + ' / 5</span></div>' +
         '<div style="font-size:11px;color:#cbd5e1;">' + desc + '</div>';
-      const btn = document.createElement("button"); btn.className = "mc-btn primary"; btn.textContent = lvl >= 5 ? "MAXED" : "Upgrade (+1 Point)";
+      const btn = document.createElement("button"); btn.className = "mc-btn primary"; btn.dataset.skill = k;
+      btn.textContent = lvl >= 5 ? "MAXED" : "Invest (+1)";
       btn.disabled = W.skills.points <= 0 || lvl >= 5;
       btn.onclick = () => {
         if (W.skills.points <= 0 || (W.skills[k] || 0) >= 5) return;
         W.skills[k] = (W.skills[k] || 0) + 1; W.skills.points--;
-        if (k === "fortitude") { W.maxHp += 15; W.hp += 15; }
+        if (k === "fortitude") { W.maxHp += 8; W.hp += 8; }
+        if (k === "cardio") { W.maxStamina = maxStamina() + 6; W.stamina = Math.min(maxStamina(), W.stamina + 6); }
         pushToast("Upgraded " + name + " to Lv " + W.skills[k] + "!");
         renderPanel(); syncHud();
       };
@@ -8277,24 +8602,30 @@ input[type="text"], select.mc-sel {
     const b = currentBiome();
     const tr = TRADERS[b.trader] || TRADERS.rekt;
     const hdr = document.createElement("div"); hdr.className = "panel-header";
-    hdr.innerHTML = '<span><b>' + tr.name + '</b> (' + tr.spec + ')</span><span style="color:#4ade80;">Duke Tokens: <b>' + W.dukes + '</b></span>';
+    hdr.innerHTML = '<span><b>' + tr.name + '</b> · Tier ' + traderTier() + ' · ' + tr.spec + '</span><span style="color:#4ade80;">Duke Tokens: <b>' + W.dukes + '</b></span>';
     area.appendChild(hdr);
 
     const qBox = document.createElement("div"); qBox.className = "quest-card";
     if (!W.quests.active) {
-      qBox.innerHTML = '<div style="color:#fde047;margin-bottom:6px;">"' + tr.greeting + '" — Available Jobs:</div>';
+      qBox.innerHTML = '<div style="color:#fde047;margin-bottom:6px;">"' + tr.greeting + '" — Tier ' + traderTier() + ' Jobs:</div>';
       const qRow = document.createElement("div"); qRow.className = "row";
-      const jobs = [
-        { kind:"clear",    title:"Clear 5 Zombies",    goal:5, reward:90,  mag:"mag_melee" },
-        { kind:"scavenge", title:"Search 4 Containers",goal:4, reward:85,  mag:"mag_forge" },
-        { kind:"route",    title:"Open Trade Route (Explore 2 Chunks)", goal:2, reward:120, mag:"mag_tech" }
-      ];
-      for (const j of jobs) {
-        const jb = document.createElement("button"); jb.className = "mc-btn primary";
-        jb.textContent = j.title + " (" + j.reward + " Dukes)";
-        jb.onclick = () => { W.quests.active = Object.assign({ prog: 0, startChunk: Math.floor(W.px / CHUNK_W) }, j); pushToast("Accepted Quest: " + j.title); renderPanel(); };
-        qRow.appendChild(jb);
-      }
+      const clearBtn = document.createElement("button"); clearBtn.className = "mc-btn primary";
+      clearBtn.textContent = "Clear a POI";
+      clearBtn.onclick = () => {
+        const q = makeTraderQuest("clear");
+        if (!q) { pushToast("No nearby POI to clear. Explore the highway."); return; }
+        W.quests.active = q; W.waypoint = { x: q.x, y: GROUND_Y, label: "Quest" };
+        pushToast("Accepted Quest: " + q.title); renderPanel(); syncHud();
+      };
+      const fetchBtn = document.createElement("button"); fetchBtn.className = "mc-btn primary";
+      fetchBtn.textContent = "Fetch / Scavenge";
+      fetchBtn.onclick = () => {
+        const q = makeTraderQuest("fetch");
+        if (!q) { pushToast("No fetch target nearby."); return; }
+        W.quests.active = q; W.waypoint = { x: q.x, y: GROUND_Y, label: "Quest" };
+        pushToast("Accepted Quest: " + q.title); renderPanel(); syncHud();
+      };
+      qRow.appendChild(clearBtn); qRow.appendChild(fetchBtn);
       const adopt = document.createElement("button"); adopt.className = "mc-btn";
       adopt.textContent = "Adopt Camp Dog";
       adopt.onclick = () => { W.dogTamed = true; W.dogX = W.px - 30; W.dogY = W.py + 10; pushToast("The trader's spare dog now follows you."); renderPanel(); };
@@ -8302,16 +8633,13 @@ input[type="text"], select.mc-sel {
       qBox.appendChild(qRow);
     } else {
       const q = W.quests.active;
-      const done = q.prog >= q.goal;
+      tickQuestProgress();
+      const done = q.ready || q.prog >= q.goal;
       qBox.innerHTML = '<div style="color:#fde047;">Active Quest: <b>' + q.title + '</b> (' + q.prog + ' / ' + q.goal + ')</div>';
       if (done) {
         const claim = document.createElement("button"); claim.className = "mc-btn primary"; claim.style.marginTop = "6px";
-        claim.textContent = "Claim Reward: +" + q.reward + " Dukes & +1 " + MAGS[q.mag].name;
-        claim.onclick = () => {
-          W.dukes += q.reward; addItem(q.mag, 1); W.skills.xp += 60; W.quests.completed++; W.quests.active = null;
-          pushToast("Quest Complete! +" + q.reward + " Duke's Tokens & +1 Magazine!");
-          renderHotbar(); renderPanel(); syncHud();
-        };
+        claim.textContent = "Claim Reward Crate · +" + q.reward + " Dukes";
+        claim.onclick = () => { grantQuestReward(q); renderHotbar(); renderPanel(); syncHud(); };
         qBox.appendChild(claim);
       }
     }
@@ -8320,8 +8648,13 @@ input[type="text"], select.mc-sel {
     const bTitle = document.createElement("div"); bTitle.className = "inv-label"; bTitle.textContent = "Buy from " + tr.name;
     area.appendChild(bTitle);
     const bRow = document.createElement("div"); bRow.className = "panel-row";
-    const disc = 1 - Math.min(0.25, (W.skills.intellect || 0) * 0.05);
-    for (const [id, basePrice] of tr.stock) {
+    const disc = 1;
+    const stock = tr.stock.slice();
+    if (traderTier() >= 2) stock.push(["iron_pickaxe", 90], ["fire_axe", 110]);
+    if (traderTier() >= 3) stock.push(["pistol", 160], ["ammo_9mm", 5]);
+    if (traderTier() >= 4) stock.push(["shotgun", 250], ["iron_armor", 180]);
+    if (traderTier() >= 5) stock.push(["rifle", 340], ["military_armor", 280], ["motorcycle", 860]);
+    for (const [id, basePrice] of stock) {
       const price = Math.max(1, Math.round(basePrice * disc));
       const btn = document.createElement("button"); btn.className = "mc-btn";
       btn.textContent = itemName(id) + " (" + price + " Dukes)";
@@ -8433,7 +8766,7 @@ input[type="text"], select.mc-sel {
         $("bbCancel").onclick = exitBuildMode;
       } else {
         const def = STRUCTURES[buildMode.kind];
-        const disc = 1 - Math.min(0.25, (W.skills.intellect || 0) * 0.05);
+        const disc = 1;
         const costStr = def.cost.map(([id, q]) => Math.max(1, Math.round(q * disc)) + " " + itemName(id)).join(", ");
         const cam = worldCam();
         const g = gridSnap(mouse.on ? (mouse.x + cam.x) : (W.px + W.facing * 64), mouse.on ? (mouse.y + cam.y) : W.py);
@@ -8465,10 +8798,19 @@ input[type="text"], select.mc-sel {
     const armorFill = $("armorFill"); if (armorFill) armorFill.style.width = clamp(arm / 10, 0, 1) * 100 + "%";
     const armorNum = $("armorNum"); if (armorNum) armorNum.textContent = String(Math.round(arm));
     $("levelNum").textContent = W.skills.level;
-    $("xpFill").style.width = clamp((W.skills.xp / (W.skills.level * 100)) * 100, 0, 100) + "%";
-    const stamPct = clamp(W.stamina, 0, 100);
+    $("xpFill").style.width = clamp((W.skills.xp / xpNeed(W.skills.level)) * 100, 0, 100) + "%";
+    const stamPct = clamp((W.stamina / Math.max(1, maxStamina())) * 100, 0, 100);
     $("stamFill").style.width = stamPct + "%";
-    const stamNum = $("stamNum"); if (stamNum) stamNum.textContent = Math.round(stamPct);
+    const stamNum = $("stamNum"); if (stamNum) stamNum.textContent = Math.round(W.stamina) + "/" + Math.round(maxStamina());
+    const qt = $("questTrack");
+    if (qt) {
+      const q = W.quests && W.quests.active;
+      if (q) {
+        tickQuestProgress();
+        qt.textContent = "Q T" + (q.tier || 1) + " · " + q.title + " " + q.prog + "/" + q.goal;
+        qt.classList.add("on");
+      } else { qt.textContent = ""; qt.classList.remove("on"); }
+    }
     const pillStam = $("pillStam"); if (pillStam) pillStam.classList.toggle("low", stamPct < 18);
     const sprintRing = $("sprintRing"); if (sprintRing) sprintRing.style.setProperty("--stam", String(stamPct));
     const sprintBtn = $("btnSprintMob"); if (sprintBtn) sprintBtn.classList.toggle("on", !!(W.sprinting || sprintToggle));
@@ -8482,7 +8824,7 @@ input[type="text"], select.mc-sel {
     if (b.hazard === "rad"  && armorStats().radRes  < 70) effs.push({ t:"RADIATION (Rad Tonic / Hazmat)", bad:true });
     if (W.ridingVehicle) effs.push({ t:"Riding " + itemName(W.ridingVehicle) + " (F)", bad:false });
     if (W.sprinting) effs.push({ t:"SPRINT", bad:false });
-    if (W.stamina < 18) effs.push({ t:"Low Stamina", bad:true });
+    if (W.stamina < Math.max(12, maxStamina() * 0.18)) effs.push({ t:"Low Stamina", bad:true });
     $("effects").innerHTML = effs.map((e) => '<div class="eff' + (e.bad ? " bad" : "") + '">' + e.t + '</div>').join("");
 
     // Context Prompt
@@ -8511,6 +8853,10 @@ input[type="text"], select.mc-sel {
         }
       }
       if (!near && curB && curB.kind === "trader" && Math.abs(W.px - (curB.x + curB.w / 2)) < 70) near = "[E] Talk to " + TRADERS[curB.traderId].name;
+      if (!near) {
+        const cb = poiNear(W.px, 70);
+        if (cb && isPoiClaimed(cb) && nearDoor(cb, 70)) near = "[E] Board up " + cb.label;
+      }
       if (!near) {
         for (const n of W.lootNodes) {
           if (n.looted) continue;
@@ -8548,18 +8894,22 @@ input[type="text"], select.mc-sel {
   function showDeath() {
     phase = "dead";
     $("deathStats").textContent = "Survived " + W.day + " days · Game Stage " + gameStage() + " · " + W.kills + " Kills";
+    const bedBtn = $("btnRespawnBed");
+    if (bedBtn) bedBtn.style.display = W.hasBedroll ? "" : "none";
     $("deathScreen").classList.remove("hidden");
   }
-  function respawnPlayer() {
+  function respawnPlayer(atBed) {
     const kept = W.slots.filter(Boolean);
-    if (kept.length) W.droppedPack = { x: W.px, y: W.py, slots: kept.map((s) => ({ id: s.id, qty: s.qty, q: s.q || 1 })) };
-    W.slots = new Array(BAG_SIZE).fill(null); // Respawn empty-handed (bare fists)!
+    if (kept.length) W.droppedPack = { x: W.px, y: GROUND_Y, slots: kept.map((s) => ({ id: s.id, qty: s.qty, q: s.q || 1 })) };
+    W.slots = new Array(BAG_SIZE).fill(null);
     W.inv = { helmet:"none", vest:"none", vehicle:"none", mods:{ spiked:false } };
-    W.ridingVehicle = null; W.searching = null;
-    W.px = W.bedX; W.py = W.bedY; W.hp = W.maxHp; W.hunger = 80; W.thirst = 80; W.stamina = 100;
+    W.ridingVehicle = null; W.ridingVehicleId = null; W.searching = null; W.insidePoi = null;
+    const useBed = atBed && W.hasBedroll;
+    W.px = useBed ? W.bedX : (W.spawnX || 360); W.py = GROUND_Y;
+    W.hp = W.maxHp; W.hunger = 80; W.thirst = 80; W.stamina = maxStamina();
     W.bleeding = false; W.infection = 0;
     phase = "play"; $("deathScreen").classList.add("hidden");
-    pushToast("Respawned empty-handed (bare fists). Recover your dropped pack!");
+    pushToast((useBed ? "Respawned at Bedroll." : "Respawned at Spawn.") + " Recover your dropped backpack!");
     renderHotbar(); syncHud();
   }
 
@@ -8612,6 +8962,7 @@ input[type="text"], select.mc-sel {
       else if (name === "silenced") this.noise(0.08, 0.03, 900);
       else if (name === "loot") this.noise(0.16, 0.035, 500);
       else if (name === "chime") { this.tone(660, 0.12, "sine", 0.05); this.tone(880, 0.16, "sine", 0.04); }
+      else if (name === "levelup") { this.tone(523, 0.1, "sine", 0.05); this.tone(659, 0.12, "sine", 0.05); this.tone(784, 0.18, "sine", 0.055); }
       else if (name === "craft") this.tone(340, 0.08, "square", 0.04, 420);
       else if (name === "groan") this.tone(110, 0.28, "sawtooth", 0.03, 70);
       else if (name === "roar") this.tone(80, 0.35, "sawtooth", 0.06, 40);
@@ -8647,11 +8998,19 @@ input[type="text"], select.mc-sel {
     W.engineHum = W.engineHum || 0;
     W.stepT = W.stepT || 0;
     W.bmSirenT = W.bmSirenT || 0;
+    W.maxStamina = W.maxStamina || 100;
+    W.spawnX = W.spawnX == null ? 360 : W.spawnX;
+    W.spawnY = GROUND_Y;
+    W.traderTier = W.traderTier || 1;
+    W.claimedPois = W.claimedPois || {};
+    W.bossHunt = W.bossHunt || {};
+    W.skills = Object.assign({ xp:0, level:1, points:0, fortitude:0, cardio:0, brawler:0, miner:0, packmule:0 }, W.skills || {});
+    W.saveVer = 8;
   }
 
   function migrateLoadedWorld(raw) {
     if (!raw) return null;
-    if (raw.saveVer === 7) {
+    if (raw.saveVer === 8) {
       raw.py = GROUND_Y; raw.bedY = GROUND_Y;
       return raw;
     }
@@ -8660,8 +9019,8 @@ input[type="text"], select.mc-sel {
 
   function loadAnySave() {
     try {
-      const v7 = localStorage.getItem(SAVE_KEY);
-      if (v7) return migrateLoadedWorld(JSON.parse(v7));
+      const v8 = localStorage.getItem(SAVE_KEY);
+      if (v8) return migrateLoadedWorld(JSON.parse(v8));
     } catch (_) {}
     return null;
   }
@@ -8678,7 +9037,9 @@ input[type="text"], select.mc-sel {
   }
   function minePower(wep) {
     if (!wep) return 0.4;
+    if (wep.id === "steel_pickaxe") return 4.0;
     if (wep.id === "iron_pickaxe") return 3.2;
+    if (wep.id === "fire_axe") return 1.2;
     if (wep.id === "stone_pickaxe") return 2.2;
     if (wep.id === "stone_axe" || wep.id === "sledgehammer") return 1.0;
     if (wep.id === "fists") return 0.45;
@@ -8693,7 +9054,7 @@ input[type="text"], select.mc-sel {
     if (o.kind !== "boulder" && !pick && !force) {
       addFloat(o.x, o.y - 22, "NEED PICKAXE", "#fbbf24");
     }
-    const dmg = minePower(wep) * (o.kind === "boulder" ? 1 : (pick ? 1 : 0.28));
+    const dmg = minePower(wep) * (1 + skillRank("miner") * 0.12) * (o.kind === "boulder" ? 1 : (pick ? 1 : 0.28));
     o.hp -= dmg;
     o.hitFlash = 0.16;
     SFX.play("mine");
@@ -8707,25 +9068,31 @@ input[type="text"], select.mc-sel {
     for (let i = 0; i < 6; i++) W.sparks.push({ x: o.x, y: o.y - 8, vx: randInt(-40, 40), vy: randInt(-50, -10), life: 0.35 });
     if (o.hp <= 0) {
       o.mined = true;
-      giveItems([[dropId, randInt(2, 4)], ["stone", randInt(1, 3)]], o.x, o.y);
+      giveItems([[dropId, randInt(2, 4) + skillRank("miner")], ["stone", randInt(1, 3)]], o.x, o.y);
       addFloat(o.x, o.y - 34, "DEPLETED", "#86efac");
       SFX.play("chime");
     }
-    W.skills.xp += 3;
+    awardXp(3);
+    if (W.quests.active && W.quests.active.kind === "fetch" && W.quests.active.ore && o.hp <= 0) {
+      W.quests.active.prog = 1; W.quests.active.ready = true;
+      pushToast("Ore cache gathered! Return to the Trader.");
+    }
     renderHotbar(); syncHud();
     return true;
   }
 
   function placeStationItem(id) {
-    const kind = id === "crafting_table" ? "crafting_table" : id === "furnace" ? "furnace" : null;
+    const kind = STRUCTURES[id] ? id : (id === "crafting_table" ? "crafting_table" : id === "furnace" ? "furnace" : null);
     if (!kind) return false;
     const x = Math.round((W.px + W.facing * 40) / TILE) * TILE;
-    const y = Math.round(W.py / TILE) * TILE;
+    const y = GROUND_Y;
     const chk = canPlaceAt(kind, x, y);
     if (!chk.ok) { pushToast("Can't place: " + chk.reason); return true; }
     removeItem(id, 1);
     const def = STRUCTURES[kind];
     W.structures.push({ id: "st_" + Date.now(), kind, x, y, hp: def.hp, maxHp: def.hp, fireCd: 0, open: false });
+    if (kind === "bedroll") { W.bedX = x; W.bedY = y; W.hasBedroll = true; tryClaimAt(x); }
+    if (kind === "land_claim") tryClaimAt(x);
     SFX.play("craft");
     pushToast("Placed " + def.name + ". Press E to use.");
     renderHotbar(); syncHud();
@@ -8980,7 +9347,7 @@ input[type="text"], select.mc-sel {
     }
     const wpEl = $("waypointHud");
     if (wpEl) {
-      const tgt = W.waypoint || (W.droppedPack ? { x: W.droppedPack.x, y: W.droppedPack.y, label: "Death Pack" } : null);
+      const tgt = (W.quests && W.quests.active && W.quests.active.x != null) ? { x: W.quests.active.x, y: GROUND_Y, label: "Quest" } : (W.waypoint || (W.droppedPack ? { x: W.droppedPack.x, y: W.droppedPack.y, label: "Death Pack" } : null));
       if (tgt) {
         const dx = tgt.x - W.px, dist = Math.round(Math.abs(dx));
         const arrow = dx >= 0 ? "→" : "←";
@@ -9071,13 +9438,18 @@ input[type="text"], select.mc-sel {
     if (!W) return;
     const x = W.px - camX, y = W.py - camY - 62;
     const hpPct = clamp(W.hp / Math.max(1, W.maxHp), 0, 1);
-    const stamPct = clamp(W.stamina / 100, 0, 1);
+    const stamPct = clamp(W.stamina / Math.max(1, maxStamina()), 0, 1);
     ctx.save();
     ctx.fillStyle = "rgba(8,10,14,0.72)";
     ctx.beginPath(); ctx.arc(x - 28, y + 5, 9, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = "#d4af5a"; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.fillStyle = "#f6d56a"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(String(W.skills.level), x - 28, y + 5);
+    const xpPct = clamp((W.skills.xp || 0) / xpNeed(W.skills.level), 0, 1);
+    ctx.strokeStyle = "rgba(20,18,24,0.85)"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(x - 28, y + 5, 11, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "#a6ff4d"; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(x - 28, y + 5, 11, -Math.PI / 2, -Math.PI / 2 + xpPct * Math.PI * 2); ctx.stroke();
     const bw = 52, bh = 7;
     ctx.fillStyle = "rgba(8,10,14,0.8)"; ctx.fillRect(x - 16, y, bw, bh);
     ctx.fillStyle = hpPct < 0.3 ? "#ef4444" : "#22c55e";
@@ -9125,8 +9497,14 @@ input[type="text"], select.mc-sel {
     }
     for (const z of W.zombies) {
       if (Math.abs(z.x - W.px) > range) continue;
-      ctx.fillStyle = "#ef4444";
-      ctx.beginPath(); ctx.arc(ox + z.x * scale, h / 2 + 1, 2.1, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = z.bossId ? "#f97316" : "#ef4444";
+      ctx.beginPath(); ctx.arc(ox + z.x * scale, h / 2 + 1, z.bossId ? 3.2 : 2.1, 0, Math.PI * 2); ctx.fill();
+    }
+    if (W.hasBedroll) { ctx.fillStyle = "#86efac"; ctx.fillRect(ox + W.bedX * scale - 2, h / 2 - 12, 4, 4); }
+    if (W.droppedPack) { ctx.fillStyle = "#f8fafc"; ctx.fillRect(ox + W.droppedPack.x * scale - 2, h / 2 + 10, 5, 4); ctx.fillStyle = "#111"; ctx.fillRect(ox + W.droppedPack.x * scale - 1, h / 2 + 11, 3, 2); }
+    if (W.quests && W.quests.active && W.quests.active.x != null) {
+      ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(ox + W.quests.active.x * scale, h / 2, 5, 0, Math.PI * 2); ctx.stroke();
     }
     ctx.fillStyle = "#67e8f9";
     ctx.beginPath(); ctx.arc(w / 2, h / 2, 3.2, 0, Math.PI * 2); ctx.fill();
@@ -9174,7 +9552,13 @@ input[type="text"], select.mc-sel {
       ctx.fillStyle = o.kind === "coal" ? "#111827" : o.kind === "iron" ? "#b45309" : o.kind === "copper" ? "#ea580c" : "#9ca3af";
       ctx.beginPath(); ctx.arc(ox + o.x * scale, mid + 24, 2.2, 0, Math.PI * 2); ctx.fill();
     }
-    if (W.droppedPack) { ctx.fillStyle = "#ef4444"; ctx.fillRect(ox + W.droppedPack.x * scale - 2, mid - 4, 5, 5); }
+    if (W.droppedPack) { ctx.fillStyle = "#f8fafc"; ctx.fillRect(ox + W.droppedPack.x * scale - 3, mid - 5, 6, 6); ctx.fillStyle = "#111"; ctx.font = "9px monospace"; ctx.fillText("☠", ox + W.droppedPack.x * scale - 4, mid - 8); }
+    if (W.hasBedroll) { ctx.fillStyle = "#86efac"; ctx.fillRect(ox + W.bedX * scale - 2, mid + 8, 5, 5); }
+    if (W.quests && W.quests.active && W.quests.active.x != null) {
+      ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(ox + W.quests.active.x * scale, mid, 7, 0, Math.PI * 2); ctx.stroke();
+    }
+    for (const z of W.zombies) if (z.bossId) { ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(ox + z.x * scale, mid - 10, 4, 0, Math.PI * 2); ctx.fill(); }
     if (W.waypoint) { ctx.strokeStyle = "#fde047"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ox + W.waypoint.x * scale, mid, 6, 0, Math.PI * 2); ctx.stroke(); }
     ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ox + W.px * scale, mid, 4, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = "#f59e0b"; ctx.beginPath(); ctx.moveTo(ox + W.px * scale, mid); ctx.lineTo(ox + W.px * scale + W.facing * 10, mid); ctx.stroke();
@@ -9258,11 +9642,14 @@ input[type="text"], select.mc-sel {
         const have = countItem(id);
         return '<span class="ing-pill ' + (have >= need ? "ok" : "no") + '">' + itemName(id) + " " + have + "/" + need + "</span>";
       }).join("");
+      const needLv = recipeMinLevel(r);
+      const locked = (W.skills.level || 1) < needLv;
+      if (locked) card.classList.add("locked-craft");
       card.innerHTML = '<img class="lr-ico" src="' + itemIconURL(r.out) + '" alt=""/><span><b>' + itemName(r.out) + (r.qty > 1 ? " ×" + r.qty : "") +
-        '</b><div class="ing-pills">' + pillsHtml + "</div></span>";
+        '</b><span class="lv-badge">T' + recipeTier(needLv) + ' · Lv' + needLv + '</span><div class="ing-pills">' + pillsHtml + "</div></span>";
       const cBtn = document.createElement("button");
       cBtn.className = "mc-btn" + (chk.ok ? " primary" : "");
-      cBtn.textContent = "Craft";
+      cBtn.textContent = locked ? ("Lv " + needLv) : "Craft";
       cBtn.disabled = !chk.ok;
       cBtn.onclick = (e) => { e.stopPropagation(); if (!chk.ok) return; craftRecipe(r); SFX.play("craft"); };
       card.appendChild(cBtn);
@@ -9278,7 +9665,7 @@ input[type="text"], select.mc-sel {
     return "walls";
   }
   function renderBuildEasy(area) {
-    const disc = 1 - Math.min(0.25, (W.skills.intellect || 0) * 0.05);
+    const disc = 1;
     const filtered = STRUCTURE_ORDER.map((k) => STRUCTURES[k]).slice().sort((a, b) => {
       const aa = a.cost.every(([id, q]) => countItem(id) >= Math.max(1, Math.round(q * disc)));
       const bb = b.cost.every(([id, q]) => countItem(id) >= Math.max(1, Math.round(q * disc)));
@@ -9320,7 +9707,7 @@ input[type="text"], select.mc-sel {
   window.__2DZ = {
     get W() { return W; },
     get phase() { return phase; },
-    startGame, streamChunks2D, toggleWorldMap, toggleRide, tryMineOre, SFX,
+    startGame, streamChunks2D, toggleWorldMap, toggleRide, tryMineOre, SFX, awardXp, makeTraderQuest, grantQuestReward, respawnPlayer, showDeath, tryClaimAt, populateInterior, togglePanel, closePanel, saveWorld, addItem, tryPlaceStructure,
     biomeIdAtWorld, chunkKey, spendStamina, nearbyZombieCount, enterPoi, exitPoi, performInteract, performAttack, craftRecipe,
     GROUND_Y,
     get sprintToggle() { return sprintToggle; },
@@ -9355,13 +9742,13 @@ input[type="text"], select.mc-sel {
 
     if (dt > 0) {
       // Time & Day Progression
-      const daySpd = 0.085 * (W.settings.dayLen || 1);
+      const daySpd = dayHourSpeed();
       W.hour += dt * daySpd;
       if (W.hour >= 24) { W.hour -= 24; W.day++; W.bloodMoonNotified = false; pushToast("Dawn of Day " + W.day + "!"); }
       const isBM = W.settings.bloodMoonFreq > 0 && (W.day % W.settings.bloodMoonFreq === 0) && (W.hour >= 22 || W.hour < 4);
       const isNight = W.hour >= 21 || W.hour < 5.5;
       if (isBM && !W.bloodMoonNotified) {
-        W.bloodMoonNotified = true; W.hordeRemaining = 8 + W.day * 2; W.bloodMoons++;
+        W.bloodMoonNotified = true; W.hordeRemaining = 8 + W.day * 2 + (W.skills.level || 1) * 2 + (W.bloodMoons || 0) * 3; W.bloodMoons++;
         pushToast("BLOOD MOON HORDE! Hold your walls until 04:00!");
       }
 
@@ -9381,11 +9768,11 @@ input[type="text"], select.mc-sel {
       const wantSprint = !W.sneaking && !rideNow && W.stamina > 0 && (keys.shift || sprintHeld || sprintToggle);
       W.sprinting = !!(wantSprint && len > 0.05);
       if (W.sprinting) {
-        W.stamina = Math.max(0, W.stamina - dt * 17.5);
+        W.stamina = Math.max(0, W.stamina - dt * 17.5 * (1 - skillRank("cardio") * 0.08));
         if (W.stamina <= 0) { W.sprinting = false; sprintToggle = false; addFloat(W.px, W.py - 56, "Low Stamina", "#fbbf24"); }
       }
       const baseSpd = W.sneaking ? SNEAK_SPD : (W.sprinting ? WALK_SPD * SPRINT_MULT : WALK_SPD);
-      const spd = baseSpd * vehMult * (1 + (W.skills.agility || 0) * 0.06);
+      const spd = baseSpd * vehMult * (1 + skillRank("cardio") * 0.03);
       if (len > 0.05) {
         if (mx !== 0) W.facing = mx > 0 ? 1 : -1;
         const next = resolveEntityMove(W.px + mx * spd * dt, GROUND_Y, 11, false);
@@ -9397,9 +9784,8 @@ input[type="text"], select.mc-sel {
       streamChunks2D();
       snapWorldToGround();
       const cIdx = Math.floor(W.px / CHUNK_W);
-      if (W.quests.active && W.quests.active.kind === "route") {
-        W.quests.active.prog = Math.max(W.quests.active.prog, Math.abs(cIdx - (W.quests.active.startChunk || 0)));
-      }
+      tickQuestProgress();
+      ensureBiomeBosses();
 
       for (const b of W.buildings) {
         b.interiorFade = (W.insidePoi === b.id) ? 1 : 0;
@@ -9423,8 +9809,8 @@ input[type="text"], select.mc-sel {
       heartFlashTimer = Math.max(0, heartFlashTimer - dt);
       if (heldNameTimer > 0) { heldNameTimer -= dt; if (heldNameTimer <= 0) $("heldName").style.opacity = "0"; }
 
-      const fort = W.skills.fortitude || 0;
-      if (!W.sprinting) W.stamina = clamp(W.stamina + dt * staminaRegenRate(), 0, 100);
+      const fort = skillRank("fortitude");
+      if (!W.sprinting) W.stamina = clamp(W.stamina + dt * staminaRegenRate(), 0, maxStamina());
       W.hunger = Math.max(0, W.hunger - dt * 0.15);
       const b = currentBiome(), aSt = armorStats();
       const thirstDrain = (b.hazard === "heat" && aSt.heatRes < 70) ? 0.62 : 0.21;
@@ -9440,14 +9826,6 @@ input[type="text"], select.mc-sel {
       W.temp += (tgtT - W.temp) * dt * 0.35;
       if (b.hazard === "cold" && !nearFire && aSt.coldRes < 70) W.hp -= dt * 1.1;
       if (b.hazard === "rad"  && aSt.radRes  < 70) W.hp -= dt * 1.5;
-
-      // Level Up
-      if (W.skills.xp >= W.skills.level * 100) {
-        W.skills.xp -= W.skills.level * 100; W.skills.level++; W.skills.points++;
-        W.maxHp += 10; W.hp = Math.min(W.maxHp, W.hp + 20);
-        addFloat(W.px, W.py - 66, "LEVEL " + W.skills.level + "!", "#ffd166");
-        pushToast("Level " + W.skills.level + "! +1 Skill Point (Press K)");
-      }
 
       // Chicken Coops produce Eggs & Feathers
       W.coopTimer = (W.coopTimer || 0) + dt;
@@ -9512,7 +9890,8 @@ input[type="text"], select.mc-sel {
         if (W.hordeTimer <= 0 && W.zombies.length < 18) {
           W.hordeTimer = 2.6; W.hordeRemaining--;
           const side = Math.random() < 0.5 ? -1 : 1;
-          let k = W.hordeRemaining === 0 ? "juggernaut" : Math.random() < 0.12 ? "demolisher" : Math.random() < 0.1 ? "screamer" : Math.random() < 0.25 ? "feral" : Math.random() < 0.18 ? "tank" : Math.random() < 0.14 ? "soldier" : Math.random() < 0.1 ? "hazmat" : "walker";
+          const bm = W.bloodMoons || 1, lv = W.skills.level || 1;
+          let k = W.hordeRemaining === 0 ? "juggernaut" : Math.random() < (0.10 + bm * 0.02 + lv * 0.004) ? "demolisher" : Math.random() < (0.08 + bm * 0.015) ? "screamer" : Math.random() < 0.25 ? "feral" : Math.random() < 0.18 ? "tank" : Math.random() < 0.14 ? "soldier" : Math.random() < 0.1 ? "hazmat" : "walker";
           if (k === "juggernaut") k = "boss";
           W.zombies.push(makeZombie("bm_" + Date.now() + "_" + W.hordeRemaining, k, W.px + side * 480, GROUND_Y));
         }
@@ -9531,6 +9910,8 @@ input[type="text"], select.mc-sel {
           }
         } else {
           for (const z of W.zombies) {
+            if (z.interior && W.insidePoi !== z.interior) continue;
+            if (!z.interior && W.insidePoi) continue;
             if (Math.hypot(pr.x - z.x, pr.y - (z.y - 26)) < 22) {
               z.hp -= pr.dmg; z.hitFlash = 0.16;
               addFloat(z.x, z.y - 48, (pr.sneak ? "SNEAK " : "") + "-" + pr.dmg, pr.sneak ? "#38bdf8" : "#fde047");
@@ -9570,15 +9951,14 @@ input[type="text"], select.mc-sel {
         if (z.bleedT > 0) { z.bleedT -= dt; z.hp -= dt * 6; }
         if (z.kind === "radiated" && z.hp > 0 && z.hp < z.maxHp) z.hp = Math.min(z.maxHp, z.hp + dt * 3.5);
         if (z.hp <= 0) {
-          W.kills++; W.skills.xp += (z.kind === "boss" || z.kind === "juggernaut" ? 180 : z.kind === "tank" || z.kind === "demolisher" ? 65 : 28);
+          W.kills++; awardXp(z.bossId ? 80 : (z.kind === "boss" || z.kind === "juggernaut" ? 180 : z.kind === "tank" || z.kind === "demolisher" ? 65 : 28));
           W.dukes += randInt(6, 18) + (z.kind === "boss" || z.kind === "demolisher" || z.kind === "screamer" ? 20 : 0);
-          if (z.kind === "boss" || z.kind === "demolisher" || z.kind === "screamer") {
+          if (z.bossId) onNamedBossKill(z);
+          else if (z.kind === "boss" || z.kind === "demolisher" || z.kind === "screamer") {
             const rare = ["silencer_mod","ext_mag_mod","red_dot_mod","flaming_mod","spiked_mod"][randInt(0, 4)];
             giveItems([[rare, 1], ["ammo_rifle", 6]], z.x, z.y);
           }
-          if (W.quests.active && W.quests.active.kind === "clear") {
-            W.quests.active.prog = Math.min(W.quests.active.goal, W.quests.active.prog + 1);
-          }
+          tickQuestProgress();
           if (Math.random() < 0.35) W.lootNodes.push({ id:"zdrop_" + Date.now() + "_" + i, x:z.x, y:z.y, label:"Supply Crate", looted:false });
           addFloat(z.x, z.y - 44, "KILL!", "#4ade80");
           W.zombies.splice(i, 1); continue;
@@ -9586,8 +9966,10 @@ input[type="text"], select.mc-sel {
         if (!z.enraged && z.hp <= z.maxHp * ENRAGE_AT) { z.enraged = true; addFloat(z.x, z.y - 56, "ENRAGED!", "#ef4444"); }
         if (z.stunT > 0) continue;
 
+        if (z.interior && W.insidePoi !== z.interior) continue;
+        if (!z.interior && W.insidePoi) continue;
         const dist = Math.hypot(W.px - z.x, W.py - z.y);
-        const detRange = (isBM ? 900 : (W.sneaking ? (130 - (W.skills.agility || 0) * 14) : 340)) * (weaponHasMod("silencer_mod") ? 0.72 : 1);
+        const detRange = (isBM ? 900 : (W.sneaking ? (130 - skillRank("cardio") * 8) : 340)) * (weaponHasMod("silencer_mod") ? 0.72 : 1);
         if (dist < closestDet) closestDet = dist;
         if (dist < detRange || z.enraged) {
           const zSpd = (z.kind === "crawler" ? 34 : z.kind === "feral" ? 112 : isNight || isBM ? 96 : 40) * (z.enraged ? 1.38 : 1);
@@ -9632,8 +10014,8 @@ input[type="text"], select.mc-sel {
             const dmg = Math.max(4, Math.round(raw * (1 - aSt.armor * 0.065)));
             W.hp -= dmg; W.hitFlash = 0.22; z.atkCd = z.enraged ? 0.8 : 1.15;
             cancelSearch("Interrupted!");
-            if (Math.random() < 0.22) W.bleeding = true;
-            if (Math.random() < 0.14) W.infection = Math.min(100, W.infection + 8);
+            if (Math.random() < 0.22 * (1 - skillRank("fortitude") * 0.1)) W.bleeding = true;
+            if (Math.random() < 0.14 * (1 - skillRank("fortitude") * 0.1)) W.infection = Math.min(100, W.infection + 8);
             addFloat(W.px, W.py - 56, "-" + dmg, "#ef4444");
           }
         }
@@ -9702,10 +10084,14 @@ input[type="text"], select.mc-sel {
       for (const s of W.structures) if (STRUCTURES[s.kind] && !STRUCTURES[s.kind].isFloor && inView(s.x, s.y, 110)) drawList.push({ y: (STRUCTURES[s.kind].mil ? mbGroundY(s) : s.y), draw: () => drawStructure(ctx, s, now, isNight) });
       for (const ch of W.chickens) drawList.push({ y: ch.y, draw: () => drawChicken(ctx, ch, now) });
       for (const bn of W.bandits) drawList.push({ y: bn.y, draw: () => drawBandit(ctx, bn) });
-      for (const z of W.zombies) if (inView(z.x, z.y, 80)) drawList.push({ y: z.y, draw: () => drawZombie(ctx, z, isNight, now) });
+      for (const z of W.zombies) if (!z.interior && inView(z.x, z.y, 80)) drawList.push({ y: z.y, draw: () => drawZombie(ctx, z, isNight, now) });
       if (W.dogTamed) drawList.push({ y: W.dogY, draw: () => drawDog(ctx, now) });
       drawExpansionWorld(ctx, camX, camY, isNight, now);
     }
+    if (inside) {
+      for (const z of W.zombies) if (z.interior === inside.id) drawList.push({ y: z.y, draw: () => drawZombie(ctx, z, isNight, now) });
+    }
+    if (W.droppedPack && !inside) drawList.push({ y: W.droppedPack.y, draw: () => drawDroppedPack(ctx, W.droppedPack) });
     drawList.push({ y: W.py, draw: () => drawSurvivor(ctx, W.px, W.py, W.facing, W.appearance, W.inv, W.swingAnim, W.ridingVehicle, W.hitFlash, walkPhase, currentWeapon().id, W.sneaking) });
     drawList.sort((a, b) => a.y - b.y);
     for (const d of drawList) d.draw();
@@ -9825,7 +10211,8 @@ input[type="text"], select.mc-sel {
   $("btnSaveNow").onclick = () => { saveWorld(true); setPaused(false); };
   $("btnPauseInv").onclick = () => { setPaused(false); togglePanel("bag"); };
   $("btnToTitle").onclick = goTitle;
-  $("btnRespawn").onclick = respawnPlayer;
+  $("btnRespawn").onclick = () => respawnPlayer(false);
+  if ($("btnRespawnBed")) $("btnRespawnBed").onclick = () => respawnPlayer(true);
   $("btnDeathTitle").onclick = goTitle;
 
   initTouchControls();
