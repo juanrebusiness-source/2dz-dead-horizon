@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>2DZ: Dead Horizon — 7 Days to Die Edition</title>
+<title>2DZ: Dead Horizon v9</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="./favicon.svg" />
 <link rel="manifest" href="./manifest.json" />
@@ -1504,7 +1504,7 @@ input[type="text"], select.mc-sel {
   box-shadow: 0 0 0 1.5px rgba(212,175,90,0.7), 0 3px 8px rgba(0,0,0,0.4);
   font-size: 12px; line-height: 26px; padding: 0;
 }
-#mmUnder { display: flex; align-items: center; gap: 4px; pointer-events: auto; }
+#mmUnder { display: flex; align-items: center; gap: 4px; pointer-events: auto; flex-wrap: nowrap; }
 #dukeChip {
   min-width: 52px; height: 26px; padding: 0 7px; border-radius: 999px;
   display: inline-flex; align-items: center; gap: 4px;
@@ -1769,7 +1769,7 @@ input[type="text"], select.mc-sel {
   background: rgba(12,16,22,0.78);
   box-shadow: 0 0 0 1px rgba(120, 210, 220, 0.35), 0 3px 8px rgba(0,0,0,0.35);
 }
-#mmUnder { flex-wrap: wrap; }
+#mmUnder { flex-wrap: nowrap; }
 #hudCycle, #hudKills, #hudEnv, #hudGS, #statusStrip .st-sub, #btnSpeed { display: none !important; }
 #statusStrip { right: calc(46px + var(--safe-r)); align-items: flex-end; }
 #statusStrip .st-line { flex-wrap: nowrap; }
@@ -1861,7 +1861,7 @@ input[type="text"], select.mc-sel {
   min-height: 36px;
 }
 .recipe-card > span, .build-card > span {
-  display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: nowrap;
+  display: flex; align-items: center; gap: 4px 6px; min-width: 0; flex-wrap: wrap;
 }
 .recipe-card b, .build-card b { white-space: nowrap; }
 .recipe-card.ready-craft, .build-card.ready-craft {
@@ -1873,7 +1873,9 @@ input[type="text"], select.mc-sel {
   background: rgba(0,0,0,0.35); border-radius: 6px; padding: 2px;
 }
 .recipe-card b, .build-card b { font-size: 12px; color: #f3f4f6; }
-.recipe-card .ing-pills, .build-card .ing-pills { margin-top: 2px; flex-wrap: nowrap; overflow: hidden; }
+.recipe-card .ing-pills, .build-card .ing-pills {
+  margin-top: 0; flex: 1 1 100%; width: 100%; flex-wrap: wrap; overflow: visible;
+}
 .recipe-card .mc-btn, .build-card .mc-btn {
   padding: 5px 8px; font-size: 11px; min-height: 28px; white-space: nowrap;
 }
@@ -1970,7 +1972,7 @@ input[type="text"], select.mc-sel {
 }
 #questTrack.on { display: block; }
 #lvlToast {
-  position: fixed; left: 50%; top: 18%; transform: translateX(-50%);
+  position: fixed; left: 50%; top: auto; bottom: calc(78px + var(--safe-b)); transform: translateX(-50%);
   z-index: 45; pointer-events: none; display: none;
   padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 900;
   color: #fff7d6; background: rgba(20,16,8,0.82); box-shadow: 0 0 0 1px #f6d56a, 0 8px 20px rgba(0,0,0,0.45);
@@ -1995,6 +1997,179 @@ input[type="text"], select.mc-sel {
   .more-body { max-height: calc(var(--vvh) - 78px); overflow: auto; }
 }
 
+/* ===== v9 UI cleanup: calm landscape HUD, readable panels, title fit ===== */
+.ver-chip {
+  display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px;
+  background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid rgba(245,158,11,0.45);
+  font-size: 11px; letter-spacing: 0.4px;
+}
+.surv-pill em {
+  position: relative; z-index: 1; font-style: normal; font-size: 9px; font-weight: 800;
+  letter-spacing: 0.3px; margin-right: auto; padding-left: 6px; color: #f8fafc;
+  text-shadow: 0 1px 2px #000;
+}
+.surv-pill { justify-content: space-between; gap: 4px; min-width: 78px; height: 18px; }
+.surv-pill span { padding-right: 2px; }
+#mmCluster { gap: 6px; }
+#questTrack {
+  position: static !important; left: auto !important; top: auto !important;
+  display: none; max-width: 168px; height: 18px; line-height: 18px;
+  font-size: 10px; padding: 0 8px; pointer-events: none;
+}
+#questTrack.on { display: block; }
+#waypointHud {
+  height: 24px !important; max-height: 24px !important; line-height: 22px !important;
+  padding: 0 10px !important; font-size: 11px !important; overflow: hidden;
+}
+#promptEl {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: min(280px, 52vw); font-size: 12px; padding: 5px 12px;
+}
+.mc-close, #btnClosePanel, #btnCloseMap {
+  min-width: 36px; min-height: 36px; padding: 0 !important; border-radius: 10px;
+}
+.recipe-card, .build-card { min-height: 44px; }
+.recipe-card .lv-badge, .build-card .lv-badge { white-space: nowrap; flex-shrink: 0; }
+.recipe-card.locked-craft, .build-card.locked-craft { opacity: 0.78; filter: saturate(0.7); }
+#panelArea { display: flex; flex-direction: column; }
+.more-pills { flex: 0 0 auto; }
+.more-body { flex: 1 1 auto; min-height: 0; overflow: auto; max-height: none; -webkit-overflow-scrolling: touch; }
+.char-grid { min-height: 0; }
+#survPills { max-width: 100%; }
+#charDoll { max-height: 120px !important; height: 110px !important; }
+.kb-help { font-size: 11px; line-height: 1.35; color: #cbd5e1 !important; }
+
+@media (pointer: coarse), (max-width: 900px) {
+  .mm-round, .rm-btn { width: 40px !important; height: 40px !important; font-size: 16px !important; line-height: 40px !important; }
+  .mm-pill { height: 40px !important; min-width: 52px; font-size: 13px !important; padding: 0 12px !important; }
+  #dukeChip { height: 40px !important; min-width: 52px; font-size: 13px !important; }
+  .mc-tab, .cat-pill, .daylen-pill, .more-pills .mc-btn { min-height: 36px; }
+  .mc-tab { min-height: 40px; padding: 8px 12px !important; }
+  #btnClosePanel, #btnCloseMap, .mc-close { min-width: 40px; min-height: 40px; }
+  .recipe-card .mc-btn, .build-card .mc-btn, .sk-card .mc-btn { min-height: 40px !important; }
+  .daylen-pill { min-height: 40px; padding: 8px 14px; font-size: 13px; }
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+  #mmCluster {
+    width: auto; max-width: 210px; gap: 5px;
+    top: calc(4px + var(--safe-t)); left: calc(4px + var(--safe-l));
+  }
+  #minimap { width: 64px; height: 64px; }
+  #mmSideBtns { left: 70px; top: 0; gap: 6px; }
+  #mmUnder { gap: 6px; flex-wrap: nowrap; }
+  #mmCluster { max-width: 220px; }
+  #questTrack { max-width: 200px; height: 18px; line-height: 18px; font-size: 10px; }
+  #statusStrip {
+    right: calc(50px + var(--safe-r));
+    max-width: calc(var(--vvw) - 250px);
+    gap: 4px;
+  }
+  #statusStrip .st-line { font-size: 12px; }
+  .surv-pill { min-width: 70px; height: 18px; }
+  .surv-pill span { display: inline !important; font-size: 10px; }
+  .surv-pill em { font-size: 9px; }
+  #rightMenu { top: calc(4px + var(--safe-t)); right: calc(4px + var(--safe-r)); }
+  #hud .hud-bottom {
+    width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 268px);
+    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 268px);
+    bottom: calc(4px + var(--safe-b));
+  }
+  #hud #hotbar { padding: 4px !important; }
+  #hud .hb-slot { height: 36px; }
+  #joyZone { width: 100px; height: 100px; }
+  #joyBase { width: 86px; height: 86px; }
+  #touch .actpad.radial, #buildTouch.radial-build { width: 188px; height: 168px; }
+  #hud #touch .actpad.radial .rad-atk, .rad-atk { width: 56px; height: 56px; right: 4px; bottom: 4px; font-size: 22px; }
+  #hud #touch .actpad.radial .rad-use, .rad-use { width: 40px; height: 40px; right: 70px; bottom: 12px; font-size: 16px; }
+  #hud #touch .actpad.radial .rad-sprint, .rad-sprint { width: 40px; height: 40px; right: 70px; bottom: 62px; font-size: 16px; }
+  #hud #touch .actpad.radial .rad-build, .rad-build { width: 40px; height: 40px; right: 12px; bottom: 70px; font-size: 15px; }
+  #hud #touch .actpad.radial #btnRideMob, #hud #touch .actpad.radial .rad-ride, .rad-ride {
+    width: 40px; height: 40px; right: 120px; bottom: 62px; font-size: 15px;
+  }
+  #waypointHud { top: calc(6px + var(--safe-t)); height: 24px !important; max-height: 24px !important; }
+  #stealthBadge { top: calc(118px + var(--safe-t)); }
+  #effects { top: calc(52px + var(--safe-t)); right: calc(50px + var(--safe-r)); }
+  #hud #promptEl { top: 42% !important; bottom: auto !important; }
+  #hud #searchBar, #hud #buildBar { bottom: auto !important; }
+  .mc-win { width: 78% !important; height: 86% !important; max-width: 82% !important; }
+  #mapCard { width: 78% !important; height: 86% !important; }
+  .char-grid { grid-template-columns: 150px 1fr !important; }
+  #charDoll { max-height: 72px !important; height: 68px !important; }
+  .recipe-grid, .build-grid { grid-template-columns: 1fr 1fr; }
+  .recipe-card, .build-card { min-height: 52px; padding: 4px 6px; grid-template-columns: 26px 1fr auto; }
+  .recipe-card b, .build-card b { font-size: 12px; }
+  .ing-pill { font-size: 10px; white-space: nowrap; }
+
+  #creatorScreen { padding: 3px 6px; overflow: hidden; align-items: stretch; }
+  #creatorScreen .title-box { width: 100%; height: 100%; gap: 3px; display: flex; flex-direction: column; margin: 0; }
+  #creatorScreen .title-banner { padding: 3px 8px; flex: 0 0 auto; }
+  #creatorScreen .mc-logo { font-size: 17px; }
+  #creatorScreen .mc-sub { display: none; }
+  #creatorScreen .creator-grid {
+    grid-template-columns: 150px 1fr !important; gap: 4px; flex: 1 1 auto; min-height: 0;
+  }
+  #creatorScreen .mc-panel { padding: 4px; min-height: 0; overflow: hidden; }
+  #creatorScreen .doll-window { max-height: 40px !important; }
+  #creatorScreen .mc-btn { min-height: 34px; }
+  #creatorScreen .creator-left { gap: 3px; }
+  #creatorScreen .creator-right { display: grid; gap: 2px; align-content: start; }
+  #creatorScreen .opt-label { font-size: 10px; }
+  #creatorScreen input[type="text"], #creatorScreen select.mc-sel { min-height: 24px; font-size: 12px; padding: 2px 6px; margin-top: 0; }
+  #creatorScreen .swatch { width: 22px; height: 22px; }
+  #creatorScreen .row { gap: 3px; }
+  #creatorScreen .row .mc-btn { min-height: 24px; padding: 2px 6px; font-size: 10px; }
+  #creatorScreen .sandbox-grid { grid-template-columns: repeat(4, 1fr); gap: 3px; padding-top: 2px; }
+  #creatorScreen .kb-help { display: none; }
+  #creatorScreen .daylen-pill { min-height: 30px; padding: 3px 8px; font-size: 11px; }
+  #creatorScreen .creator-right { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #previewLabel { font-size: 10px; }
+  .bag-layout { height: auto; gap: 4px; }
+  .bag-left { gap: 3px; }
+  .bag-left #invDoll { width: 42px; height: 46px; max-height: 46px; }
+  .bag-equip .equip-slot { min-height: 22px; }
+  .bag-actions { flex-direction: row; }
+  .bag-actions .mc-btn { min-height: 30px; }
+  #panelArea { overflow: auto; }
+  .mc-win { height: 90% !important; }
+}
+
+@media (orientation: landscape) and (max-height: 280px) {
+  #minimap { width: 56px; height: 56px; }
+  #mmSideBtns { left: 62px; }
+  #creatorScreen .doll-window { max-height: 36px !important; }
+  #creatorScreen .sandbox-grid { grid-template-columns: repeat(4, 1fr); }
+  #creatorScreen .creator-right > div > .opt-label { display: none; }
+  #creatorScreen .creator-right > label.opt-label { font-size: 0; }
+  #creatorScreen .creator-right > label.opt-label input { font-size: 12px; }
+  #creatorScreen .creator-right { gap: 3px; }
+  #creatorScreen .sb-field { font-size: 9px; }
+  #creatorScreen select.mc-sel { min-height: 22px; font-size: 11px; }
+  .surv-pill { min-width: 64px; height: 16px; }
+  #lvlToast { bottom: calc(72px + var(--safe-b)); font-size: 12px; padding: 4px 12px; }
+}
+
+@media (orientation: landscape) and (max-width: 700px) and (max-height: 320px) {
+  #hud .hud-bottom {
+    width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 248px);
+    max-width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 248px);
+  }
+  #statusStrip { right: calc(48px + var(--safe-r)); max-width: 208px; overflow: hidden; }
+  #survPills { max-width: 208px; }
+  .surv-pill { min-width: 46px; height: 16px; }
+  .surv-pill em { font-size: 8px; padding-left: 3px; }
+  .surv-pill span { font-size: 8px; }
+  #waypointHud { top: calc(6px + var(--safe-t)); }
+}
+
+@media (min-width: 1000px) and (min-height: 600px) {
+  #minimap { width: 112px; height: 112px; }
+  #mmSideBtns { left: 118px; }
+  .surv-pill { min-width: 92px; height: 20px; }
+  #chatLog { left: calc(160px + var(--safe-l)); bottom: calc(64px + var(--safe-b)); width: min(320px, 28vw); }
+  .mc-win { width: min(860px, 72%) !important; height: min(640px, 78%) !important; }
+}
+
 </style>
 </head>
 <body>
@@ -2017,7 +2192,7 @@ input[type="text"], select.mc-sel {
   <canvas id="titleBg" width="900" height="520"></canvas>
   <div class="title-box">
     <div class="title-banner">
-      <div class="mc-logo">2DZ: <span>DEAD HORIZON</span></div>
+      <div class="mc-logo">2DZ: <span>DEAD HORIZON</span> <span class="ver-chip">v9</span></div>
       <div class="mc-sub">Open 2D Survival · Vehicles · Companions · Weapon Mods · Blood Moon Bosses</div>
     </div>
     <div class="creator-grid">
@@ -2045,37 +2220,37 @@ input[type="text"], select.mc-sel {
         <div class="sandbox-grid">
           <label class="sb-field">Blood Moon Freq
             <select id="sbBloodMoon" class="mc-sel">
-              <option value="7" selected>Every 7 Days</option>
-              <option value="3">Every 3 Days</option>
-              <option value="5">Every 5 Days</option>
-              <option value="14">Every 14 Days</option>
+              <option value="7" selected>7 Days</option>
+              <option value="3">3 Days</option>
+              <option value="5">5 Days</option>
+              <option value="14">14 Days</option>
               <option value="0">Off</option>
             </select>
           </label>
           <label class="sb-field">Zombie Difficulty
             <select id="sbDiff" class="mc-sel">
               <option value="0.8">Scavenger</option>
-              <option value="1" selected>Nomad (Normal)</option>
-              <option value="1.35">Warrior (Hard)</option>
+              <option value="1" selected>Nomad</option>
+              <option value="1.35">Warrior</option>
               <option value="1.7">Insane</option>
             </select>
           </label>
           <label class="sb-field">Loot Abundance
             <select id="sbLoot" class="mc-sel">
-              <option value="0.75">75% Scarce</option>
-              <option value="1" selected>100% Normal</option>
-              <option value="1.5">150% Rich</option>
-              <option value="2">200% Plenty</option>
+              <option value="0.75">Scarce</option>
+              <option value="1" selected>Normal</option>
+              <option value="1.5">Rich</option>
+              <option value="2">Plenty</option>
             </select>
           </label>
           <label class="sb-field">Duke's Bandits
             <select id="sbBandits" class="mc-sel">
               <option value="0" selected>Off</option>
-              <option value="1">On (Raiders)</option>
+              <option value="1">On</option>
             </select>
           </label>
         </div>
-        <div class="opt-label">Move: A/D or ←/→ · Sprint: Shift · Sneak: C · Attack: Space/Click · Enter POI / Use / Loot / Ride: E · Map: M · Bag: I · Craft: V · Build: B · Vehicle: F · Pause: Esc</div>
+        <div class="opt-label kb-help">Move: A/D or ←/→ · Sprint: Shift · Sneak: C · Attack: Space/Click · Enter POI / Use / Loot / Ride: E · Map: M · Bag: I · Craft: V · Build: B · Vehicle: F · Pause: Esc</div>
       </div>
     </div>
   </div>
@@ -2095,6 +2270,7 @@ input[type="text"], select.mc-sel {
         <button class="mm-pill" data-panel="craft" title="Craft (V)">Craft</button>
         <div id="dukeChip" title="Duke's Tokens">◆ <span id="hudDukes">0</span></div>
       </div>
+      <div id="questTrack"></div>
     </div>
     <div id="statusStrip">
       <div class="st-line">
@@ -2110,11 +2286,11 @@ input[type="text"], select.mc-sel {
         <span id="hudGS" class="gs-tag">GS 2</span>
       </div>
       <div id="survPills">
-        <div class="surv-pill hp" id="pillHp" title="Health"><i id="hpFill"></i><span id="hpNum">100</span></div>
-        <div class="surv-pill hunger" id="pillHunger" title="Food"><i id="hungerFill"></i><span id="hungerNum">100</span></div>
-        <div class="surv-pill water" id="pillWater" title="Water"><i id="waterFill"></i><span id="waterNum">100</span></div>
-        <div class="surv-pill armor hidden" id="pillArmor"><i id="armorFill"></i><span id="armorNum">0</span></div>
-        <div class="surv-pill stam" id="pillStam" title="Stamina"><i id="stamFill"></i><span id="stamNum">100</span></div>
+        <div class="surv-pill hp" id="pillHp" title="Health"><i id="hpFill"></i><em>HP</em><span id="hpNum">100</span></div>
+        <div class="surv-pill hunger" id="pillHunger" title="Food"><i id="hungerFill"></i><em>Food</em><span id="hungerNum">100</span></div>
+        <div class="surv-pill water" id="pillWater" title="Water"><i id="waterFill"></i><em>H2O</em><span id="waterNum">100</span></div>
+        <div class="surv-pill armor hidden" id="pillArmor" title="Armor"><i id="armorFill"></i><em>Arm</em><span id="armorNum">0</span></div>
+        <div class="surv-pill stam" id="pillStam" title="Stamina"><i id="stamFill"></i><em>Sta</em><span id="stamNum">100</span></div>
       </div>
     </div>
     <div id="rightMenu">
@@ -2122,7 +2298,6 @@ input[type="text"], select.mc-sel {
       <button class="rm-btn hidden" data-panel="skills" id="btnSkills" title="Skills (K)">SK</button>
       <button class="rm-btn hidden" id="btnMap" title="World Map (M)">MAP</button>
     </div>
-    <div id="questTrack"></div>
     <div id="stealthBadge" class="hidden-st hidden">👁 HIDDEN</div>
     <div id="waypointHud"></div>
     <div id="fuelHud"></div>
@@ -2172,7 +2347,7 @@ input[type="text"], select.mc-sel {
 
   <div id="mapOverlay">
     <div class="mc-panel" id="mapCard">
-      <div class="panel-header"><b>World Map</b><span id="mapHint">Tap / click to set a waypoint · M or ✕ to close</span><button class="mc-btn" id="btnCloseMap">✕</button></div>
+      <div class="panel-header"><b>World Map</b><span id="mapHint">Tap the map to set a waypoint</span><button class="mc-btn mc-close" id="btnCloseMap">✕</button></div>
       <canvas id="mapCanvas" width="720" height="480"></canvas>
     </div>
   </div>
@@ -2605,15 +2780,41 @@ input[type="text"], select.mc-sel {
   const currentBiome = () => W ? BIOMES[biomeIdAtWorld(W.px, GROUND_Y)] : BIOMES.pine_forest;
   function worldCam() {
     if (!W) return { x: 0, y: 0 };
+    const m = viewportMetrics();
+    const visH = m.h / Math.max(0.001, viewScale);
+    const followY = (py, top, bot) => {
+      const bandH = bot - top;
+      if (bandH <= visH + 1) return (top + bot) / 2 - viewOY - visH / 2;
+      const target = py - viewOY - visH * 0.58;
+      return clamp(target, top - viewOY, bot - viewOY - visH);
+    };
     if (W.insidePoi) {
       const b = W.buildings.find((x) => x.id === W.insidePoi);
       if (b) {
         const minX = b.x - 36, maxX = b.x + b.w - CANVAS_W + 36;
         const x = maxX > minX ? clamp(W.px - CANVAS_W / 2, minX, maxX) : b.x + b.w / 2 - CANVAS_W / 2;
-        return { x, y: 0 };
+        return { x, y: followY(W.py, GROUND_Y - 200, INT_MAX_Y + 48) };
       }
     }
-    return { x: W.px - CANVAS_W / 2, y: 0 };
+    return { x: W.px - CANVAS_W / 2, y: followY(W.py, PLAY_MIN_Y - 100, PLAY_MAX_Y + 38) };
+  }
+  function clampWorldLabelX(ctx, text, x) {
+    const cam = worldCam();
+    const half = (ctx.measureText(text).width || 40) / 2;
+    const m = viewportMetrics();
+    const left = cam.x + viewOX + 10 + half;
+    const right = cam.x + viewOX + m.w / Math.max(0.001, viewScale) - 10 - half;
+    if (right <= left) return x;
+    return clamp(x, left, right);
+  }
+  function touchifyPrompt(text) {
+    if (!text) return "";
+    if (!isTouchUI()) return text;
+    return text
+      .replace(/\[E\s*\/\s*Click\]\s*/g, "Tap · ")
+      .replace(/\[E\s*\/\s*Use\]\s*/g, "Tap · ")
+      .replace(/\[Click\s*\/\s*E\]\s*/g, "Tap · ")
+      .replace(/\[E\]\s*/g, "Tap · ");
   }
   function onRoad(wx, wy) { return wy == null || (wy >= ROAD_TOP && wy <= ROAD_BOT); }
   function planeY() { return (W && W.py != null) ? W.py : GROUND_Y; }
@@ -2676,8 +2877,7 @@ input[type="text"], select.mc-sel {
     W.py = GROUND_Y;
     W.ridingVehicleId = null; W.ridingVehicle = null;
     populateInterior(b);
-    addFloat(W.px, GROUND_Y - 48, "ENTER " + b.label, "#86efac");
-    pushToast("Entered " + b.label + ". Press E at the door to leave.");
+    pushToast("Entered " + b.label + (isTouchUI() ? ". Tap at the door to leave." : ". Press E at the door to leave."));
     syncHud();
   }
   function exitPoi() {
@@ -2778,7 +2978,7 @@ input[type="text"], select.mc-sel {
     W.sparks = W.sparks || [];
     for (let i = 0; i < 16; i++) W.sparks.push({ x: W.px + randInt(-18, 18), y: W.py - 40, vx: randInt(-50, 50), vy: randInt(-70, -16), life: 0.55 });
     const el = $("lvlToast");
-    if (el) { el.textContent = "LEVEL UP!  Lv " + lv; el.classList.remove("on"); void el.offsetWidth; el.classList.add("on"); }
+    if (el && phase !== "dead") { el.textContent = "LEVEL UP!  Lv " + lv; el.classList.remove("on"); void el.offsetWidth; el.classList.add("on"); }
   }
 
   function poiNear(x, range) {
@@ -4604,7 +4804,8 @@ input[type="text"], select.mc-sel {
     if (!open) {
       ctx.fillStyle = "#fef08a"; ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
       ctx.strokeStyle = "#000"; ctx.lineWidth = 2.5;
-      ctx.strokeText("E", 0, -28); ctx.fillText("E", 0, -28);
+      const mark = isTouchUI() ? "·" : "E";
+      ctx.strokeText(mark, 0, -28); ctx.fillText(mark, 0, -28);
     }
     ctx.restore();
   }
@@ -4644,8 +4845,9 @@ input[type="text"], select.mc-sel {
     if (!n.looted) {
       ctx.fillStyle = "#fef08a"; ctx.font = "bold 11px monospace"; ctx.textAlign = "center";
       ctx.strokeStyle = "#000"; ctx.lineWidth = 3;
-      const lbl = dest ? "[E] Wrecked Car" : "[E] Abandoned Car";
-      ctx.strokeText(lbl, 0, -34); ctx.fillText(lbl, 0, -34);
+      const lbl = dest ? "Wrecked Car" : "Abandoned Car";
+      const lx = clampWorldLabelX(ctx, lbl, n.x) - n.x;
+      ctx.strokeText(lbl, lx, -34); ctx.fillText(lbl, lx, -34);
     }
     ctx.restore();
   }
@@ -4698,7 +4900,7 @@ input[type="text"], select.mc-sel {
       ctx.fillStyle = "#22c55e"; ctx.fillRect(tx - 8, ty - 14, 16, 16);
       ctx.fillStyle = "#e0ac82"; ctx.beginPath(); ctx.arc(tx, ty - 20, 7, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#fde047"; ctx.font = "bold 11px monospace"; ctx.textAlign = "center";
-      ctx.fillText("[E] " + TRADERS[b.traderId].name, tx, ty - 30);
+      ctx.fillText(TRADERS[b.traderId].name, clampWorldLabelX(ctx, TRADERS[b.traderId].name, tx), ty - 30);
     }
 
     // Solid Wall Borders (leaving clear doorway gap!)
@@ -4750,7 +4952,7 @@ input[type="text"], select.mc-sel {
     ctx.fillStyle = def.sign || "#18181b"; ctx.fillRect(b.x + 12, b.y - 22, Math.min(b.w - 24, 195), 20);
     ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.strokeRect(b.x + 12, b.y - 22, Math.min(b.w - 24, 195), 20);
     ctx.fillStyle = "#f8fafc"; ctx.font = "bold 11px monospace"; ctx.textAlign = "left";
-    ctx.fillText(b.label, b.x + 18, b.y - 8);
+    ctx.fillText(b.label, clampWorldLabelX(ctx, b.label, b.x + 18 + ctx.measureText(b.label).width / 2) - ctx.measureText(b.label).width / 2, b.y - 8);
     ctx.restore();
   }
 
@@ -4770,7 +4972,7 @@ input[type="text"], select.mc-sel {
       poly(ctx, [[-13, -18], [13, -18], [13, 0], [-13, 0]], "#8c5f32", INK, 2);
       ctx.fillStyle = "#fbbf24"; ctx.fillRect(-3, -10, 6, 4);
       ctx.fillStyle = "#fef08a"; ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
-      ctx.fillText("E", 0, -22);
+      ctx.fillText(isTouchUI() ? "·" : "E", 0, -22);
     }
     ctx.restore();
   }
@@ -7545,6 +7747,7 @@ input[type="text"], select.mc-sel {
     ctx.font = "bold 11px monospace";
     const tw = ctx.measureText(text).width;
     const sw = Math.max(w || 0, tw + 18);
+    cx = clampWorldLabelX(ctx, text, cx);
     hsRect(ctx, cx - sw / 2, y, sw, 20, col, 2);
     ctx.fillStyle = shade(col, 0.25); ctx.fillRect(cx - sw / 2 + 2, y + 2, sw - 4, 3);
     if (isNight) { ctx.save(); ctx.shadowColor = "#fde68a"; ctx.shadowBlur = 8; }
@@ -7994,7 +8197,7 @@ input[type="text"], select.mc-sel {
       ctx.fillStyle = "#22c55e"; ctx.fillRect(tx - 8, ty - 28, 16, 22);
       ctx.fillStyle = "#e0ac82"; ctx.beginPath(); ctx.arc(tx, ty - 36, 7, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#fde047"; ctx.font = "bold 11px monospace"; ctx.textAlign = "center";
-      ctx.fillText("[E] " + TRADERS[b.traderId].name, tx, ty - 48);
+      ctx.fillText(TRADERS[b.traderId].name, clampWorldLabelX(ctx, TRADERS[b.traderId].name, tx), ty - 48);
     }
     const dx = doorWorldX(b);
     ctx.fillStyle = "#121016"; ctx.fillRect(dx - 22, GROUND_Y - 52, 44, 52);
@@ -8094,7 +8297,8 @@ input[type="text"], select.mc-sel {
       ctx.fillStyle = "#fef08a"; ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
       ctx.strokeStyle = "#000"; ctx.lineWidth = 2.5;
       const ly = ico === "fridge" || ico === "locker" ? -38 : ico === "shelf" || ico === "safe" || ico === "medcab" || ico === "cabinet" ? -33 : -26;
-      ctx.strokeText("E", 0, ly); ctx.fillText("E", 0, ly);
+      const mark = isTouchUI() ? "·" : "E";
+      ctx.strokeText(mark, 0, ly); ctx.fillText(mark, 0, ly);
     }
     ctx.restore();
   }
@@ -8222,7 +8426,7 @@ input[type="text"], select.mc-sel {
     viewScale = portrait ? Math.max(vw / 620, vh / 1220) : Math.max(vw / CANVAS_W, vh / CANVAS_H);
     const visW = vw / viewScale, visH = vh / viewScale;
     viewOX = (CANVAS_W - visW) / 2;
-    viewOY = (CANVAS_H - visH) / 2 + (portrait ? -36 : (vh < 480 ? 70 : 18));
+    viewOY = (CANVAS_H - visH) / 2 + (portrait ? -36 : (vh < 480 ? 18 : 12));
   }
   let rotateLock = false;
   function isMobilePlayDevice() {
@@ -8976,15 +9180,16 @@ input[type="text"], select.mc-sel {
     lastHp = W.hp;
     const hpPct = clamp(W.hp / Math.max(1, W.maxHp), 0, 1);
     const hpFill = $("hpFill"); if (hpFill) hpFill.style.width = (hpPct * 100) + "%";
-    const hpNum = $("hpNum"); if (hpNum) hpNum.textContent = Math.max(0, Math.round(W.hp)) + "/" + Math.round(W.maxHp);
+    const compactHud = viewportMetrics().w <= 700;
+    const hpNum = $("hpNum"); if (hpNum) hpNum.textContent = compactHud ? String(Math.max(0, Math.round(W.hp))) : (Math.max(0, Math.round(W.hp)) + "/" + Math.round(W.maxHp));
     const pillHp = $("pillHp"); if (pillHp) pillHp.classList.toggle("low", hpPct < 0.3 || heartFlashTimer > 0 || W.hitFlash > 0);
     const hungerPct = clamp(W.hunger / 100, 0, 1);
     const hungerFill = $("hungerFill"); if (hungerFill) hungerFill.style.width = (hungerPct * 100) + "%";
-    const hungerNum = $("hungerNum"); if (hungerNum) hungerNum.textContent = Math.round(W.hunger) + "%";
+    const hungerNum = $("hungerNum"); if (hungerNum) hungerNum.textContent = Math.round(W.hunger) + (compactHud ? "" : "%");
     const pillHunger = $("pillHunger"); if (pillHunger) pillHunger.classList.toggle("low", W.hunger < 25);
     const waterPct = clamp(W.thirst / 100, 0, 1);
     const waterFill = $("waterFill"); if (waterFill) waterFill.style.width = (waterPct * 100) + "%";
-    const waterNum = $("waterNum"); if (waterNum) waterNum.textContent = Math.round(W.thirst) + "%";
+    const waterNum = $("waterNum"); if (waterNum) waterNum.textContent = Math.round(W.thirst) + (compactHud ? "" : "%");
     const pillWater = $("pillWater"); if (pillWater) pillWater.classList.toggle("low", W.thirst < 25);
     const arm = armorStats().armor;
     const armorFill = $("armorFill"); if (armorFill) armorFill.style.width = clamp(arm / 10, 0, 1) * 100 + "%";
@@ -8993,7 +9198,7 @@ input[type="text"], select.mc-sel {
     $("xpFill").style.width = clamp((W.skills.xp / xpNeed(W.skills.level)) * 100, 0, 100) + "%";
     const stamPct = clamp((W.stamina / Math.max(1, maxStamina())) * 100, 0, 100);
     $("stamFill").style.width = stamPct + "%";
-    const stamNum = $("stamNum"); if (stamNum) stamNum.textContent = Math.round(W.stamina) + "/" + Math.round(maxStamina());
+    const stamNum = $("stamNum"); if (stamNum) stamNum.textContent = compactHud ? String(Math.round(W.stamina)) : (Math.round(W.stamina) + "/" + Math.round(maxStamina()));
     const qt = $("questTrack");
     if (qt) {
       const q = W.quests && W.quests.active;
@@ -9063,16 +9268,23 @@ input[type="text"], select.mc-sel {
         if (p) near = p.kind === "rock" ? "[Click / E] Pick up Rock" : p.kind === "stick" ? "[Click / E] Pick up Stick" : "[Click / E] Harvest Grass";
       }
     }
-    pr.textContent = near; pr.style.display = near ? "block" : "none";
-    if (near) {
+    const shown = touchifyPrompt(near);
+    pr.textContent = shown; pr.style.display = shown ? "block" : "none";
+    if (shown) {
       const cam = worldCam();
       const sx = (W.px - cam.x - viewOX) * viewScale;
-      const sy = (W.py - 78 - cam.y - viewOY) * viewScale;
-      const hudBottom = 56;
-      const hotbarTop = (window.innerHeight || 400) - 58;
-      pr.style.left = clamp(sx, 90, (window.innerWidth || 800) - 90) + "px";
-      pr.style.top = clamp(sy, hudBottom + 18, hotbarTop) + "px";
+      const sy = (W.py - 86 - cam.y - viewOY) * viewScale;
+      const m = viewportMetrics();
+      const wp = $("waypointHud");
+      const wpBottom = (wp && wp.style.display !== "none" && wp.getBoundingClientRect().height) ? wp.getBoundingClientRect().bottom : 0;
+      const topSafe = Math.max(44, wpBottom, ($("statusStrip") && $("statusStrip").getBoundingClientRect().bottom) || 44) + 8;
+      const hot = $("hotbar") ? $("hotbar").getBoundingClientRect().top : (m.h - 52);
+      const maxW = Math.min(280, m.w * 0.46);
+      pr.style.maxWidth = maxW + "px";
+      pr.style.left = clamp(sx, 16 + maxW / 2, m.w - 16 - maxW / 2) + "px";
+      pr.style.top = clamp(sy, topSafe + 22, Math.max(topSafe + 24, hot - 8)) + "px";
       pr.style.bottom = "auto";
+      pr.style.setProperty("top", pr.style.top, "important");
       pr.style.transform = "translate(-50%, -100%)";
     }
   }
@@ -9090,6 +9302,7 @@ input[type="text"], select.mc-sel {
     const bedBtn = $("btnRespawnBed");
     if (bedBtn) bedBtn.style.display = W.hasBedroll ? "" : "none";
     $("deathScreen").classList.remove("hidden");
+    const toast = $("lvlToast"); if (toast) toast.classList.remove("on");
   }
   function respawnPlayer(atBed) {
     const kept = W.slots.filter(Boolean);
@@ -9709,8 +9922,12 @@ input[type="text"], select.mc-sel {
   }
   function drawWorldMap() {
     const c = $("mapCanvas"); if (!c || !W) return;
+    const box = c.getBoundingClientRect();
+    const w = Math.max(280, Math.round(box.width || 720));
+    const h = Math.max(110, Math.round(box.height || 220));
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     const ctx = c.getContext("2d");
-    const w = c.width, h = c.height;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = "#07090d"; ctx.fillRect(0, 0, w, h);
     const scale = 0.018;
     const ox = w / 2 - W.px * scale;
@@ -9751,8 +9968,8 @@ input[type="text"], select.mc-sel {
     if (W.waypoint) { ctx.strokeStyle = "#fde047"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ox + W.waypoint.x * scale, mid, 6, 0, Math.PI * 2); ctx.stroke(); }
     ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ox + W.px * scale, mid, 4, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = "#f59e0b"; ctx.beginPath(); ctx.moveTo(ox + W.px * scale, mid); ctx.lineTo(ox + W.px * scale + W.facing * 10, mid); ctx.stroke();
-    ctx.fillStyle = "#94a3b8"; ctx.font = "12px monospace"; ctx.textAlign = "left";
-    ctx.fillText("WEST", 10, mid - 28); ctx.textAlign = "right"; ctx.fillText("EAST", w - 10, mid - 28);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "12px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("WEST", 12, Math.max(16, mid - 22)); ctx.textAlign = "right"; ctx.fillText("EAST", w - 12, Math.max(16, mid - 22));
     c._map = { scale, ox, oy: mid };
   }
   function onMapClick(e) {
