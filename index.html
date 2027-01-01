@@ -2205,7 +2205,7 @@ input[type="text"], select.mc-sel {
 </style>
 </head>
 <body>
-<canvas id="game" width="900" height="700"></canvas>
+<canvas id="game" width="900" height="760"></canvas>
 <div id="rotateOverlay" class="hidden" aria-live="polite">
   <div class="rotate-card">
     <svg class="rotate-phone" viewBox="0 0 120 120" aria-hidden="true">
@@ -2221,7 +2221,7 @@ input[type="text"], select.mc-sel {
 
 <!-- TITLE / CHARACTER CREATOR + SANDBOX SETTINGS -->
 <div id="creatorScreen">
-  <canvas id="titleBg" width="900" height="700"></canvas>
+  <canvas id="titleBg" width="900" height="760"></canvas>
   <div class="title-box">
     <div class="title-banner">
       <div class="mc-logo">2DZ: <span>DEAD HORIZON</span> <span class="ver-chip">v10.1</span></div>
@@ -2416,7 +2416,7 @@ input[type="text"], select.mc-sel {
 
 <script>
 (() => {
-  const CANVAS_W = 900, CANVAS_H = 700, CHUNK_W = 2400, CHUNK_H = 700, TILE = 32, ROAD_W = 92;
+  const CANVAS_W = 900, CANVAS_H = 760, CHUNK_W = 2400, CHUNK_H = 760, TILE = 32, ROAD_W = 92;
   const SAVE_KEY = "2dz_dead_horizon_html_v8";
   const SAVE_KEY_V7 = "2dz_dead_horizon_html_v7";
   const SAVE_KEY_V6 = "2dz_dead_horizon_html_v6";
@@ -2425,11 +2425,13 @@ input[type="text"], select.mc-sel {
   const WALK_SPD = 108, SPRINT_MULT = 1.6, SNEAK_SPD = 62;
   const FORAGE_STAMINA = 5;
   const TRUNK_SIZE = 8;
-  const GROUND_Y = 430, HORIZON_Y = 248, ROAD_TOP = 392, ROAD_BOT = 468;
-  const MEDIAN_TOP = ROAD_BOT, MEDIAN_BOT = 516;
-  const LOWER_WALK_TOP = 516, LOWER_SIDEWALK = 526, LOWER_ROAD_TOP = 536, LOWER_ROAD_BOT = 612;
-  const LOWER_CURB = 620, LOWER_GROUND_Y = 628;
-  const PLAY_MIN_Y = ROAD_TOP - 22, PLAY_MAX_Y = LOWER_GROUND_Y + 26;
+  const GROUND_Y = 430, HORIZON_Y = 248;
+  const LOT_TOP = 348, SIDEWALK_TOP = 432, SIDEWALK_BOT = 448;
+  const ROAD_TOP = 454, ROAD_BOT = 530;
+  const MEDIAN_TOP = ROAD_BOT, MEDIAN_BOT = 574;
+  const LOWER_WALK_TOP = 574, LOWER_SIDEWALK = 584, LOWER_ROAD_TOP = 594, LOWER_ROAD_BOT = 670;
+  const LOWER_CURB = 678, LOWER_GROUND_Y = 686;
+  const PLAY_MIN_Y = LOT_TOP, PLAY_MAX_Y = LOWER_GROUND_Y + 26;
   const INT_MIN_Y = GROUND_Y - 34, INT_MAX_Y = GROUND_Y + 16;
   const PLAYER_R = 11;
   const Y_HIT_TOL = 58;
@@ -2887,10 +2889,36 @@ input[type="text"], select.mc-sel {
         return { x, y: followY(W.py, GROUND_Y - 200, INT_MAX_Y + 48) };
       }
     }
-    const hudPadTop = (m.h < 360 ? 52 : 36) / Math.max(0.001, viewScale);
-    const hudPadBot = (m.h < 360 ? 62 : 48) / Math.max(0.001, viewScale);
-    const lookY = W.py + (W.py > MEDIAN_BOT ? 36 : 0);
-    return { x: W.px - CANVAS_W / 2, y: followY(lookY, PLAY_MIN_Y - 108 - hudPadTop, PLAY_MAX_Y + 70 + hudPadBot) };
+    const hudPadTop = (m.h < 360 ? 58 : 36) / Math.max(0.001, viewScale);
+    const hudPadBot = (m.h < 360 ? 68 : 48) / Math.max(0.001, viewScale);
+    let lookY = W.py + (W.py > MEDIAN_BOT ? 36 : 0);
+    if (m.h < 360 && !W.insidePoi) {
+      const nearB = (W.buildings || []).find((b) => W.px > b.x - 40 && W.px < b.x + b.w + 40 && Math.abs(W.py - poiGroundY(b)) < 70);
+      if (nearB) {
+        const G = poiGroundY(nearB);
+        lookY = Math.min(W.py, G) - 42;
+      } else if (W.py < ROAD_TOP + 8) {
+        lookY = W.py - 28;
+      }
+    }
+    return { x: W.px - CANVAS_W / 2, y: followY(lookY, PLAY_MIN_Y - 120 - hudPadTop, PLAY_MAX_Y + 78 + hudPadBot) };
+  }
+  function worldToScreenY(wy) {
+    const cam = worldCam();
+    return (wy - cam.y - viewOY) * viewScale;
+  }
+  function hudClearTopPx() {
+    const strip = $("statusStrip");
+    const wp = $("waypointHud");
+    const a = strip ? strip.getBoundingClientRect().bottom : 44;
+    const b = wp && wp.style.display !== "none" ? wp.getBoundingClientRect().bottom : 0;
+    return Math.max(44, a, b) + 6;
+  }
+  function poiNamePlateY(b, roofTop) {
+    const st = typeof poiStyle === "function" ? poiStyle(b) : {};
+    let y = (st.roof === "gabled" || st.roof === "gambrel") ? b.y - 8 : ((roofTop || b.y) + 4);
+    if (worldToScreenY(y) < hudClearTopPx()) y = b.y + 34;
+    return y;
   }
   function clampWorldLabelX(ctx, text, x) {
     const cam = worldCam();
@@ -2915,6 +2943,17 @@ input[type="text"], select.mc-sel {
     return (wy >= ROAD_TOP && wy <= ROAD_BOT) || (wy >= LOWER_ROAD_TOP && wy <= LOWER_ROAD_BOT);
   }
   function onLowerStreet(wy) { return wy != null && wy >= MEDIAN_BOT - 4; }
+  function migrateStreetY(y) {
+    if (y == null || !isFinite(y)) return y;
+    if (y >= 392 && y <= 468) return ROAD_TOP + 14 + ((y - 392) / 76) * (ROAD_BOT - ROAD_TOP - 28);
+    if (y >= 516 && y <= 628) return LOWER_ROAD_TOP + 12 + ((y - 516) / 112) * (LOWER_ROAD_BOT - LOWER_ROAD_TOP - 24);
+    return y;
+  }
+  function roadLaneY(seed) {
+    const r = seeded(seed);
+    if (r > 0.5) return LOWER_ROAD_TOP + 14 + seeded(seed + 2.2) * (LOWER_ROAD_BOT - LOWER_ROAD_TOP - 28);
+    return ROAD_TOP + 14 + seeded(seed + 1.1) * (ROAD_BOT - ROAD_TOP - 28);
+  }
   function planeY() { return (W && W.py != null) ? W.py : GROUND_Y; }
   function walkMinY() { return (W && W.insidePoi) ? INT_MIN_Y : PLAY_MIN_Y; }
   function walkMaxY() { return (W && W.insidePoi) ? INT_MAX_Y : PLAY_MAX_Y; }
@@ -2962,7 +3001,7 @@ input[type="text"], select.mc-sel {
     if (!b) return false;
     const G = poiGroundY(b);
     const half = ((b.doorW || 52) / 2) + (pad == null ? 8 : pad);
-    return Math.abs(x - doorWorldX(b)) <= half && y >= G - 18 && y <= G + 26;
+    return Math.abs(x - doorWorldX(b)) <= half && y >= G - 18 && y <= Math.max(G + 26, SIDEWALK_BOT + 4);
   }
   function snapWorldToGround() {
     if (!W) return;
@@ -2974,13 +3013,15 @@ input[type="text"], select.mc-sel {
       if (!arr) continue;
       for (const o of arr) {
         if (!o) continue;
+        if (o.carKind || arr === W.vehicles) o.y = migrateStreetY(o.y);
         o.y = clampWalkY(o.y, !!o.interior);
       }
     }
     for (const b of W.buildings || []) {
       const def = POI_DEFS[b.kind] || POI_DEFS.house;
       b.h = b.farSide ? Math.min(def.h || 130, 108) : (def.h || 130);
-      if (b.groundY == null) b.groundY = b.farSide ? LOWER_GROUND_Y : GROUND_Y;
+      if (b.farSide) b.groundY = LOWER_GROUND_Y;
+      else if (b.groundY == null) b.groundY = GROUND_Y;
       b.y = b.groundY - b.h;
     }
     if (W.droppedPack) W.droppedPack.y = clampWalkY(W.droppedPack.y, false);
@@ -3909,8 +3950,8 @@ input[type="text"], select.mc-sel {
     if (cx === 0) {
       spawnPOI("b_home_0", "house", 70, biomeId);
       spawnPOI("b_tr_0", "trader", 1180, biomeId);
-      spawnCar("car_0_a", "destroyed", 760, laneY(2.2, false), 0.2);
-      spawnCar("car_0_b", "abandoned", 1680, laneY(5.1, false), 0.5);
+      spawnCar("car_0_a", "destroyed", 760, roadLaneY(2.2), 0.2);
+      spawnCar("car_0_b", "abandoned", 1680, roadLaneY(5.1), 0.5);
       spawnOre("ore_0_b", "boulder", 560, laneY(1.4, false));
       spawnOre("ore_0_c", "coal", 980, laneY(3.8, false));
       spawnOre("ore_0_i", "iron", 1960, laneY(7.2, false));
@@ -3933,7 +3974,7 @@ input[type="text"], select.mc-sel {
       const carN = r1 > 0.42 ? 2 : 1;
       for (let c = 0; c < carN; c++) {
         const cr = seeded(seed + c * 19);
-        spawnCar("car_" + key + "_" + c, cr > 0.45 ? "abandoned" : "destroyed", baseX + 520 + c * 780 + Math.floor(cr * 80), laneY(seed + c * 19 + 1.1, false), cr);
+        spawnCar("car_" + key + "_" + c, cr > 0.45 ? "abandoned" : "destroyed", baseX + 520 + c * 780 + Math.floor(cr * 80), roadLaneY(seed + c * 19 + 1.1), cr);
       }
     }
 
@@ -5050,7 +5091,8 @@ input[type="text"], select.mc-sel {
       }
     }
 
-    ctx.fillStyle = shade(b.ground, -0.08); ctx.fillRect(VL, HORIZON_Y - 4, VW, ROAD_TOP - HORIZON_Y + 8);
+    ctx.fillStyle = shade(b.ground, -0.08); ctx.fillRect(VL, HORIZON_Y - 4, VW, SIDEWALK_TOP - HORIZON_Y + 4);
+    ctx.fillStyle = shade(b.ground, 0.06); ctx.fillRect(VL, LOT_TOP, VW, GROUND_Y - LOT_TOP + 2);
     ctx.fillStyle = b.ground; ctx.fillRect(VL, ROAD_BOT, VW, Math.max(VT + VH - ROAD_BOT + Math.abs(camY || 0) + 80, PLAY_MAX_Y + 80 - ROAD_BOT));
     for (let gx = Math.floor((camX + VL) / 38) * 38; gx < camX + VL + VW + 38; gx += 38) {
       const s = seeded(gx * 0.37);
@@ -5062,8 +5104,11 @@ input[type="text"], select.mc-sel {
         ctx.fillRect(gx + s * 16 - camX, LOWER_CURB + 8 + s * 10, 4, 2);
       }
     }
-    ctx.fillStyle = "#6b6a64"; ctx.fillRect(VL, ROAD_TOP - 10, VW, 10);
-    ctx.fillStyle = "#5b5a55"; ctx.fillRect(VL, ROAD_TOP - 4, VW, 5); ctx.fillRect(VL, ROAD_BOT, VW, 5);
+    ctx.fillStyle = "#7a756c"; ctx.fillRect(VL, SIDEWALK_TOP, VW, SIDEWALK_BOT - SIDEWALK_TOP);
+    ctx.fillStyle = "#8a8478"; ctx.fillRect(VL, SIDEWALK_TOP, VW, 3);
+    ctx.fillStyle = "#5b5a55"; ctx.fillRect(VL, SIDEWALK_BOT, VW, ROAD_TOP - SIDEWALK_BOT);
+    ctx.fillStyle = "#6b6a64"; ctx.fillRect(VL, ROAD_TOP - 4, VW, 4);
+    ctx.fillStyle = "#5b5a55"; ctx.fillRect(VL, ROAD_BOT, VW, 5);
     ctx.fillStyle = "#2f3136"; ctx.fillRect(VL, ROAD_TOP, VW, ROAD_BOT - ROAD_TOP);
     ctx.strokeStyle = "#111"; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(VL, ROAD_TOP); ctx.lineTo(VL + VW, ROAD_TOP); ctx.moveTo(VL, ROAD_BOT); ctx.lineTo(VL + VW, ROAD_BOT); ctx.stroke();
@@ -8458,14 +8503,16 @@ input[type="text"], select.mc-sel {
       // neon trim
       ctx.strokeStyle = isNight ? "#ff6b6b" : "#b91c1c"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(b.x + 4, b.y + 20); ctx.lineTo(b.x + b.w - 4, b.y + 20); ctx.stroke();
     } else if (st.sign || b.kind === "trader" || b.kind === "house" || b.kind === "apartment" || b.kind === "barn" || b.kind === "colonial" || b.kind === "log_cabin" || b.kind === "trailer") {
-      const sy = (st.roof === "gabled" || st.roof === "gambrel") ? b.y - 8 : roofTop + 4;
-      if (st.sign || b.kind === "trader") hsSign(ctx, label, b.x + 14 + Math.min(b.w - 24, Math.max(110, label.length * 8 + 18)) / 2, b.kind === "trader" ? b.y + 2 : sy, st.signCol || def.sign || "#14532d", isNight);
+      let sy = (st.roof === "gabled" || st.roof === "gambrel") ? b.y - 8 : roofTop + 4;
+      if (worldToScreenY(sy) < hudClearTopPx()) sy = b.y + 46;
+      if (st.sign || b.kind === "trader") hsSign(ctx, label, b.x + 14 + Math.min(b.w - 24, Math.max(110, label.length * 8 + 18)) / 2, b.kind === "trader" ? Math.max(b.y + 2, sy) : sy, st.signCol || def.sign || "#14532d", isNight);
       else {
         // small weathered name plate
         ctx.font = "bold 10px monospace";
         const tw = ctx.measureText(b.label).width;
-        hsRect(ctx, b.x + 10, b.y + (st.floors2 ? -2 : 4), tw + 12, 15, "rgba(24,22,26,0.85)", 1.5);
-        ctx.fillStyle = "#e7e2d6"; ctx.textAlign = "left"; ctx.fillText(b.label, b.x + 16, b.y + (st.floors2 ? -2 : 4) + 11);
+        const py = worldToScreenY(b.y + 4) < hudClearTopPx() ? b.y + 46 : b.y + (st.floors2 ? -2 : 4);
+        hsRect(ctx, b.x + 10, py, tw + 12, 15, "rgba(24,22,26,0.85)", 1.5);
+        ctx.fillStyle = "#e7e2d6"; ctx.textAlign = "left"; ctx.fillText(b.label, b.x + 16, py + 11);
       }
     }
 
@@ -9895,6 +9942,9 @@ input[type="text"], select.mc-sel {
     }
     for (const t of W.trees || []) {
       if (t && onRoad(t.x, t.y)) t.y = t.y < MEDIAN_BOT ? (PLAY_MIN_Y + 18) : (LOWER_CURB + 16);
+    }
+    for (const o of W.oreNodes || []) {
+      if (o && !o.mined && onRoad(o.x, o.y)) o.y = o.y < MEDIAN_BOT ? (MEDIAN_TOP + 18) : (LOWER_CURB + 16);
     }
     W.explored = W.explored || {};
     W.explored[chunkKey(cx)] = true;
@@ -12206,7 +12256,7 @@ input[type="text"], select.mc-sel {
     ctx.font = "bold 11px monospace";
     const tw = ctx.measureText(b.label || "").width;
     const x = b.x + 16 + Math.min(tw + 8, 168);
-    const y = b.y + 5;
+    const y = (worldToScreenY(b.y + 5) < hudClearTopPx() ? b.y + 47 : b.y + 5);
     ctx.fillStyle = "rgba(20,16,18,0.88)";
     ctx.fillRect(x, y, Math.max(16, marks.length * 11 + 6), 14);
     ctx.strokeStyle = "#7f1d1d"; ctx.lineWidth = 1;
