@@ -2071,13 +2071,16 @@ input[type="text"], select.mc-sel {
 
 @media (orientation: landscape) and (max-height: 480px) {
   #mmCluster {
-    width: auto; max-width: 210px; gap: 5px;
+    width: auto; max-width: 196px; gap: 4px;
     top: calc(4px + var(--safe-t)); left: calc(4px + var(--safe-l));
   }
   #minimap { width: 64px; height: 64px; }
-  #mmSideBtns { left: 70px; top: 0; gap: 6px; }
-  #mmUnder { gap: 6px; flex-wrap: nowrap; }
-  #mmCluster { max-width: 220px; }
+  #mmSideBtns { left: 70px; top: 0; gap: 5px; }
+  #mmUnder { gap: 4px; flex-wrap: nowrap; }
+  #mmCluster { max-width: 196px; }
+  .mm-round, .rm-btn { width: 22px !important; height: 22px !important; font-size: 11px !important; line-height: 22px !important; }
+  .mm-pill { height: 20px !important; min-width: 0 !important; font-size: 10px !important; padding: 0 7px !important; }
+  #dukeChip { height: 20px !important; min-width: 40px !important; font-size: 10px !important; }
   #questTrack { max-width: 200px; height: 18px; line-height: 18px; font-size: 10px; }
   #statusStrip {
     right: calc(50px + var(--safe-r));
@@ -2164,7 +2167,8 @@ input[type="text"], select.mc-sel {
 }
 @media (orientation: landscape) and (max-height: 280px) {
   #minimap { width: 56px; height: 56px; }
-  #mmSideBtns { left: 62px; }
+  #mmSideBtns { left: 62px; top: 0; gap: 4px; }
+  #mmCluster { max-width: 188px; }
   #creatorScreen .doll-window { max-height: 36px !important; }
   #creatorScreen .sandbox-grid { grid-template-columns: repeat(4, 1fr); }
   #creatorScreen .creator-right > div > .opt-label { display: none; }
@@ -4976,7 +4980,7 @@ input[type="text"], select.mc-sel {
     // Headlight / taillight
     ctx.fillStyle = dest ? "#444" : "#fef08a"; ctx.fillRect(30, -14, 4, 4);
     ctx.fillStyle = "#dc2626"; ctx.fillRect(-34, -14, 3, 4);
-    if (!n.looted) {
+    if (!n.looted && typeof shouldShowWorldLabel === "function" && shouldShowWorldLabel(n.x, n.y)) {
       ctx.fillStyle = "#fef08a"; ctx.font = "bold 11px monospace"; ctx.textAlign = "center";
       ctx.strokeStyle = "#000"; ctx.lineWidth = 3;
       const lbl = dest ? "Wrecked Car" : "Abandoned Car";
@@ -5227,8 +5231,7 @@ input[type="text"], select.mc-sel {
       // Forge, Workbench, Chem Station, Generator, Chicken Coop
       poly(ctx, [[-15, 10], [-15, -18], [15, -18], [15, 10]], c, INK, 2.2);
       ctx.fillStyle = shade(c, 0.25); ctx.fillRect(-12, -15, 24, 5);
-      ctx.fillStyle = "#fff"; ctx.font = "bold 8px monospace"; ctx.textAlign = "center";
-      ctx.fillText(def.name.slice(0, 5).toUpperCase(), 0, 2);
+      ctx.fillStyle = shade(c, 0.35); ctx.fillRect(-6, -4, 12, 3);
     }
   }
 
@@ -9980,9 +9983,9 @@ input[type="text"], select.mc-sel {
   function drawExpansionOverlay(ctx, VL, VT, VW, VH, camX, camY, now) {
     const isBM = W.settings.bloodMoonFreq > 0 && (W.day % W.settings.bloodMoonFreq === 0) && (W.hour >= 22 || W.hour < 4);
     if (isBM) {
-      ctx.fillStyle = "rgba(120,10,18,0.18)"; ctx.fillRect(VL, VT, VW, VH);
-      const vg = ctx.createRadialGradient(VL + VW / 2, VT + VH / 2, VH * 0.2, VL + VW / 2, VT + VH / 2, VH * 0.72);
-      vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(80,0,8,0.45)");
+      ctx.fillStyle = "rgba(120,10,18,0.08)"; ctx.fillRect(VL, VT, VW, VH);
+      const vg = ctx.createRadialGradient(VL + VW / 2, VT + VH / 2, VH * 0.28, VL + VW / 2, VT + VH / 2, VH * 0.78);
+      vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(80,0,8,0.22)");
       ctx.fillStyle = vg; ctx.fillRect(VL, VT, VW, VH);
     }
     drawMinimap();
@@ -10288,13 +10291,13 @@ input[type="text"], select.mc-sel {
     const sh = a.gait * 3.2;
     ctx.save();
     ctx.translate(z.x, z.y);
-    ctx.scale((z.facing < 0 ? -1 : 1) * 1.18 * pulse, 1.12 * pulse);
+    ctx.scale((z.facing < 0 ? -1 : 1) * 1.46 * pulse, 1.38 * pulse);
     if (fuse) {
       const g = ctx.createRadialGradient(0, -28, 6, 0, -28, 38);
       g.addColorStop(0, "rgba(132,204,22,0.45)"); g.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -28, 38, 0, Math.PI * 2); ctx.fill();
     }
-    czShadow(ctx, 18, 5.2, 1.2);
+    czShadow(ctx, 22, 6, 1.2);
     const skin = hit ? "#fecaca" : "#6f8a58";
     const skinLo = hit ? "#f87171" : "#4d6840";
     const uni = hit ? "#fca5a5" : "#1c2838";
@@ -10305,7 +10308,7 @@ input[type="text"], select.mc-sel {
     czPoly(ctx, [[-10 + sh, -3], [0 + sh, -3], [1 + sh, 2], [-11 + sh, 2]], "#2a241c", CZ_INK, 1.6);
     czPoly(ctx, [[0 - sh, -3], [10 - sh, -3], [11 - sh, 2], [-1 - sh, 2]], "#2a241c", CZ_INK, 1.6);
     // bloated torso
-    czPoly(ctx, [[-16, -42], [15, -41], [18, -18], [-17, -17]], uni, CZ_INK, 2.4);
+    czPoly(ctx, [[-20, -44], [18, -43], [22, -17], [-21, -16]], uni, CZ_INK, 2.5);
     czPoly(ctx, [[-14, -40], [-2, -39], [-3, -20], [-15, -19]], uniLo, null, 0);
     // torn shirt rip + badge
     czPoly(ctx, [[-2, -34], [8, -33], [7, -24], [-3, -25]], skinLo, CZ_INK, 1.3);
@@ -10335,6 +10338,10 @@ input[type="text"], select.mc-sel {
       ctx.strokeStyle = "#bef264"; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.arc(0, -30, 20 + Math.sin((now || 0) * 0.03) * 3, 0, Math.PI * 2); ctx.stroke();
     }
+    if ((z.spitFx || 0) > 0) {
+      ctx.fillStyle = "rgba(163,230,53,0.9)";
+      ctx.beginPath(); ctx.arc(16, -36, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
     ctx.restore();
     czHpBar(ctx, z.x, z.y - 78, 40, z.hp, z.maxHp, fuse ? "#ef4444" : "#84cc16");
   }
@@ -10345,29 +10352,29 @@ input[type="text"], select.mc-sel {
     const crouch = !leaping && (z.leapCd != null && z.leapCd < 0.55);
     const a = v10Anim(z, now);
     const crawl = leaping ? 0 : a.gait * 4;
-    const lift = leaping ? -18 : crouch ? 4 : 0;
+    const lift = leaping ? -22 : 6;
     ctx.save();
     ctx.translate(z.x, z.y + lift);
-    ctx.scale(z.facing < 0 ? -1 : 1, 1);
-    czShadow(ctx, leaping ? 12 : 20, 4.2, 1);
+    ctx.scale((z.facing < 0 ? -1 : 1) * 1.28, 1.22);
+    czShadow(ctx, leaping ? 16 : 26, 4.6, 1);
     const skin = hit ? "#fecaca" : "#6d7a62";
     const skinLo = "#4a5544";
     // long rear limbs
-    czLine(ctx, -8, -8, -22, -2 + crawl, CZ_INK, 4.2);
-    czLine(ctx, -8, -8, -22, -2 + crawl, skinLo, 2.2);
-    czLine(ctx, -4, -7, -16, 3 - crawl, CZ_INK, 4);
-    czLine(ctx, -4, -7, -16, 3 - crawl, skin, 2);
+    czLine(ctx, -8, -8, -32, -1 + crawl, CZ_INK, 4.6);
+    czLine(ctx, -8, -8, -32, -1 + crawl, skinLo, 2.4);
+    czLine(ctx, -4, -7, -24, 5 - crawl, CZ_INK, 4.4);
+    czLine(ctx, -4, -7, -24, 5 - crawl, skin, 2.2);
     // body low and gaunt
     czPoly(ctx, [[-14, -12], [8, -13], [12, -4], [-12, -3]], hit ? "#fca5a5" : "#3f463c", CZ_INK, 2.1);
     czPoly(ctx, [[-10, -11], [2, -11.5], [1, -6], [-9, -6]], "#2c322c", null, 0);
     // exposed spine ticks
     czLine(ctx, -6, -10, 4, -10.4, "#c4b49a", 1.3);
     // front reaching arms
-    const reach = leaping ? 18 : crouch ? 8 : 14;
-    czLine(ctx, 6, -9, reach + 8, -4 + crawl * 0.4, CZ_INK, 4.4);
-    czLine(ctx, 6, -9, reach + 8, -4 + crawl * 0.4, skin, 2.3);
-    czLine(ctx, 4, -6, reach + 4, 2 - crawl * 0.4, CZ_INK, 4);
-    czLine(ctx, 4, -6, reach + 4, 2 - crawl * 0.4, skinLo, 2.1);
+    const reach = leaping ? 24 : crouch ? 10 : 20;
+    czLine(ctx, 6, -9, reach + 12, -3 + crawl * 0.4, CZ_INK, 4.6);
+    czLine(ctx, 6, -9, reach + 12, -3 + crawl * 0.4, skin, 2.4);
+    czLine(ctx, 4, -6, reach + 8, 4 - crawl * 0.4, CZ_INK, 4.2);
+    czLine(ctx, 4, -6, reach + 8, 4 - crawl * 0.4, skinLo, 2.2);
     // small head thrust forward
     ctx.fillStyle = skin; ctx.strokeStyle = CZ_INK; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.ellipse(14, -12, 7, 6.2, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -10388,11 +10395,11 @@ input[type="text"], select.mc-sel {
     const bob = a.bob;
     ctx.save();
     ctx.translate(z.x, z.y);
-    ctx.scale(z.facing < 0 ? -1 : 1, 1);
-    czShadow(ctx, 16, 4, 1);
-    const fur = hit ? "#fecaca" : "#6a5a48";
-    const furLo = "#3f3428";
-    const rot = "#5a6a48";
+    ctx.scale((z.facing < 0 ? -1 : 1) * 1.28, 1.22);
+    czShadow(ctx, 18, 4.4, 1);
+    const fur = hit ? "#fecaca" : "#6f7a58";
+    const furLo = "#3d4634";
+    const rot = "#84a35a";
     // tail stub
     czLine(ctx, -12, -10 + bob, -20, -14 + bob + run * 0.3, CZ_INK, 4.4);
     czLine(ctx, -12, -10 + bob, -20, -14 + bob + run * 0.3, furLo, 2.2);
@@ -10427,8 +10434,8 @@ input[type="text"], select.mc-sel {
     const flap = Math.sin((now || 0) * (dive ? 0.03 : 0.016)) * (dive ? 3 : 8);
     ctx.save();
     ctx.translate(z.x, fy);
-    ctx.scale(z.facing < 0 ? -1 : 1, 1);
-    if (!dive) czShadow(ctx, 10, 3, 62);
+    ctx.scale((z.facing < 0 ? -1 : 1) * 1.42, 1.38);
+    if (!dive) czShadow(ctx, 14, 3.4, 62);
     const feather = hit ? "#fecaca" : "#4a433c";
     const featherLo = "#2c2824";
     const raw = "#7a6a58";
@@ -10437,8 +10444,10 @@ input[type="text"], select.mc-sel {
       czPoly(ctx, [[-6, -2], [-18, 10], [-8, 4], [0, 2]], featherLo, CZ_INK, 1.7);
       czPoly(ctx, [[6, -2], [18, 12], [8, 4], [0, 2]], feather, CZ_INK, 1.7);
     } else {
-      czPoly(ctx, [[-4, -2], [-22, -6 + flap], [-18, 2 + flap * 0.3], [-2, 2]], featherLo, CZ_INK, 1.8);
-      czPoly(ctx, [[4, -2], [22, -8 - flap], [18, 2 - flap * 0.3], [2, 2]], feather, CZ_INK, 1.8);
+      czPoly(ctx, [[-4, -2], [-30, -10 + flap], [-24, 4 + flap * 0.3], [-2, 3]], featherLo, CZ_INK, 2);
+      czPoly(ctx, [[4, -2], [30, -12 - flap], [24, 4 - flap * 0.3], [2, 3]], feather, CZ_INK, 2);
+      czLine(ctx, -18, -4 + flap, -26, 2, CZ_INK, 1.4);
+      czLine(ctx, 18, -5 - flap, 26, 1, CZ_INK, 1.4);
     }
     // body
     czPoly(ctx, [[-8, -4], [8, -5], [10, 4], [-7, 5]], feather, CZ_INK, 2);
@@ -10520,9 +10529,9 @@ input[type="text"], select.mc-sel {
     const gait = Math.sin((now || 0) * 0.016 + a.x) * 4.2;
     ctx.save();
     ctx.translate(a.x, a.y);
-    ctx.scale(a.facing < 0 ? -1 : 1, 1);
-    czShadow(ctx, 16, 4.2, 1);
-    const fur = hit ? "#fecaca" : "#7b828c";
+    ctx.scale((a.facing < 0 ? -1 : 1) * 1.22, 1.18);
+    czShadow(ctx, 18, 4.4, 1);
+    const fur = hit ? "#fecaca" : "#8b939e";
     const furLo = "#4b5563";
     const cream = "#d6d3cd";
     czLine(ctx, -12, -11, -22, -16 + gait * 0.3, CZ_INK, 5.4);
@@ -10550,7 +10559,7 @@ input[type="text"], select.mc-sel {
     const gait = Math.sin((now || 0) * 0.01 + a.x) * 3;
     ctx.save();
     ctx.translate(a.x, a.y);
-    ctx.scale((a.facing < 0 ? -1 : 1) * 1.15, 1.15);
+    ctx.scale((a.facing < 0 ? -1 : 1) * 1.52, 1.48);
     czShadow(ctx, 20, 5, 1);
     const fur = hit ? "#fecaca" : "#6b4428";
     const furLo = "#3f2818";
@@ -10710,9 +10719,9 @@ input[type="text"], select.mc-sel {
     W.corpses = [];
     const y = GROUND_Y;
     const kinds = ["cop", "spider", "zdog", "vulture", "soldier", "hazmat", "charged", "crawler", "walker"];
-    const base = W.px - 320;
+    const base = W.px - 380;
     kinds.forEach((k, i) => {
-      const z = makeZombie("line_" + k, k === "walker" ? "walker" : k, base + i * 78, y - 8);
+      const z = makeZombie("line_" + k, k === "walker" ? "walker" : k, base + i * 92, y - 8);
       z.facing = 1; z.anim = 1.4; z.lineup = true;
       if (k === "vulture") { z.fly = true; z.swoopT = 0; z.y = y; }
       if (k === "cop") z.copFuse = 2.4;
@@ -10723,7 +10732,7 @@ input[type="text"], select.mc-sel {
     const animals = ["rabbit", "deer", "wolf", "bear"];
     animals.forEach((k, i) => {
       const hp = k === "bear" ? 260 : k === "wolf" ? 70 : k === "deer" ? 40 : 10;
-      W.wildlife.push({ id: "line_w_" + k, kind: k, x: base + 40 + i * 160, y: y + 42, hp, maxHp: hp, facing: 1, fleeT: (k === "rabbit" || k === "deer") ? 2 : 0, atkCd: 0, hitFlash: 0, lineup: true });
+      W.wildlife.push({ id: "line_w_" + k, kind: k, x: base + 50 + i * 180, y: y + 48, hp, maxHp: hp, facing: 1, fleeT: (k === "rabbit" || k === "deer") ? 2 : 0, atkCd: 0, hitFlash: 0, lineup: true });
     });
     W.lineupMode = true;
   }
@@ -11402,7 +11411,7 @@ input[type="text"], select.mc-sel {
         z.spitCd = 3;
         const ang = Math.atan2((W.py - 20) - (z.y - 28), W.px - z.x);
         W.projectiles.push({ x: z.x, y: z.y - 28, vx: Math.cos(ang) * 280, vy: Math.sin(ang) * 280, dmg: 10, life: 1.1, enemy: true, acid: true });
-        addFloat(z.x, z.y - 50, "SPIT!", "#84cc16");
+        z.spitFx = 0.45;
       }
     }
     if (z.kind === "spider") {
@@ -11423,7 +11432,7 @@ input[type="text"], select.mc-sel {
         z.leapX1 = z.x + dir * Math.min(leap, dist + 10);
         z.leapY1 = W.py;
         z.leapDur = 0.45; z.leapT = 0.45; z.leapCd = 4 + Math.random() * 2;
-        addFloat(z.x, z.y - 30, "LEAP!", "#f472b6");
+        z.leapFx = 0.4;
         return true;
       }
     }
@@ -11649,6 +11658,8 @@ input[type="text"], select.mc-sel {
     }
     for (const z of W.zombies) {
       tickCrawlRestore(z, dt);
+      if (z.spitFx > 0) z.spitFx -= dt;
+      if (z.leapFx > 0) z.leapFx -= dt;
       if (z.kind === "cop" && z.hp <= 0 && !z.boomed && z.copFuse != null) copExplode(z);
     }
     if (W.decals) for (let i = W.decals.length - 1; i >= 0; i--) { W.decals[i].t -= dt; if (W.decals[i].t <= 0) W.decals.splice(i, 1); }
@@ -11750,6 +11761,61 @@ input[type="text"], select.mc-sel {
       ctx.fillStyle = "#111"; ctx.fillRect(d.x - 8, d.y - 4, 16, 3);
       ctx.globalAlpha = 1;
     }
+  }
+
+  function promptIsShowing() {
+    const pr = $("promptEl");
+    return !!(pr && pr.style.display !== "none" && pr.textContent);
+  }
+  function shouldShowWorldLabel(x, y) {
+    if (!W || W.lineupMode) return false;
+    if (promptIsShowing()) return false;
+    if (mouse.on && !isTouchUI()) {
+      const cam = worldCam();
+      const mx = mouse.x + cam.x, my = mouse.y + cam.y;
+      return Math.hypot(mx - x, my - y) < 36;
+    }
+    return false;
+  }
+  function drawNearestWorldLabel(ctx, camX, camY) {
+    if (!W || promptIsShowing()) return;
+    if (!(mouse.on && !isTouchUI())) return;
+    let best = null, bd = 36;
+    const consider = (x, y, label) => {
+      const cam = worldCam();
+      const d = Math.hypot((mouse.x + cam.x) - x, (mouse.y + cam.y) - y);
+      if (d < bd) { bd = d; best = { x, y, label }; }
+    };
+    for (const s of W.structures || []) {
+      const def = STRUCTURES[s.kind];
+      if (def) consider(s.x, s.y, def.name);
+    }
+    if (!best) return;
+    ctx.save();
+    ctx.font = "bold 11px monospace";
+    ctx.textAlign = "center";
+    ctx.strokeStyle = "#000"; ctx.lineWidth = 3;
+    ctx.fillStyle = "#fde68a";
+    ctx.strokeText(best.label, best.x, best.y - 28);
+    ctx.fillText(best.label, best.x, best.y - 28);
+    ctx.restore();
+  }
+  function drawPlayerRim(ctx, camX, camY) {
+    if (!W) return;
+    const night = W.hour >= 21 || W.hour < 5.5;
+    const bm = W.settings.bloodMoonFreq > 0 && (W.day % W.settings.bloodMoonFreq === 0) && (W.hour >= 22 || W.hour < 4);
+    if (!night && !bm) return;
+    const x = W.px - camX, y = W.py - camY;
+    ctx.save();
+    const g = ctx.createRadialGradient(x, y - 24, 8, x, y - 24, 46);
+    g.addColorStop(0, "rgba(255,236,190,0.28)");
+    g.addColorStop(1, "rgba(255,236,190,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y - 24, 46, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255, 244, 214, 0.9)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(x, y - 22, 15, 27, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
   }
 
   function drawPoiSkulls(ctx, b) {
@@ -12362,10 +12428,17 @@ input[type="text"], select.mc-sel {
       ctx.beginPath(); ctx.moveTo(pr.x, pr.y); ctx.lineTo(pr.x - pr.vx * 0.03, pr.y - pr.vy * 0.03); ctx.stroke();
     }
     ctx.font = "bold 12px monospace"; ctx.textAlign = "center";
+    const placed = [];
     for (const f of W.floats) {
+      if (/^(SPIT!?|LEAP!?|BUILD|RESET)$/i.test(f.text || "")) continue;
+      let fy = f.y;
+      for (const p of placed) {
+        if (Math.abs(p.x - f.x) < 54 && Math.abs(p.y - fy) < 14) fy = p.y - 14;
+      }
+      placed.push({ x: f.x, y: fy });
       ctx.globalAlpha = clamp(f.life, 0, 1);
-      ctx.strokeStyle = "#000"; ctx.lineWidth = 3; ctx.strokeText(f.text, f.x, f.y);
-      ctx.fillStyle = f.color || "#fff"; ctx.fillText(f.text, f.x, f.y);
+      ctx.strokeStyle = "#000"; ctx.lineWidth = 3; ctx.strokeText(f.text, f.x, fy);
+      ctx.fillStyle = f.color || "#fff"; ctx.fillText(f.text, f.x, fy);
     }
     ctx.globalAlpha = 1;
     ctx.restore();
@@ -12373,7 +12446,8 @@ input[type="text"], select.mc-sel {
     // 7. Dynamic Weather Particles & Night / Torch Lighting
     drawWeatherOverlay(ctx, VL, VT, VW, VH, now);
     if (isNight) {
-      ctx.fillStyle = "rgba(6,10,22,0.44)"; ctx.fillRect(VL, VT, VW, VH);
+      const bmNow = W.settings.bloodMoonFreq > 0 && (W.day % W.settings.bloodMoonFreq === 0) && (W.hour >= 22 || W.hour < 4);
+      ctx.fillStyle = bmNow ? "rgba(28,8,12,0.28)" : "rgba(6,10,22,0.44)"; ctx.fillRect(VL, VT, VW, VH);
       const pxS = W.px - camX, pyS = W.py - camY;
       const g = ctx.createRadialGradient(pxS, pyS - 24, 18, pxS, pyS - 24, 190);
       g.addColorStop(0, "rgba(255,220,160,0.22)"); g.addColorStop(1, "rgba(0,0,0,0)");
@@ -12386,6 +12460,8 @@ input[type="text"], select.mc-sel {
       }
     }
     if (!W.lineupMode) drawOverheadBars(ctx, camX, camY);
+    if (!W.lineupMode && typeof drawPlayerRim === "function") drawPlayerRim(ctx, camX, camY);
+    if (!W.lineupMode && typeof drawNearestWorldLabel === "function") drawNearestWorldLabel(ctx, camX, camY);
     if (W.dust) for (const p of W.dust) {
       ctx.globalAlpha = clamp(p.life * 2, 0, 0.45);
       ctx.fillStyle = "#d6c7a1";
