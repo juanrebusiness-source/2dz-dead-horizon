@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>2DZ: Dead Horizon v10</title>
+<title>2DZ: Dead Horizon v10.1</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="./favicon.svg" />
 <link rel="manifest" href="./manifest.json" />
@@ -2205,7 +2205,7 @@ input[type="text"], select.mc-sel {
 </style>
 </head>
 <body>
-<canvas id="game" width="900" height="520"></canvas>
+<canvas id="game" width="900" height="700"></canvas>
 <div id="rotateOverlay" class="hidden" aria-live="polite">
   <div class="rotate-card">
     <svg class="rotate-phone" viewBox="0 0 120 120" aria-hidden="true">
@@ -2221,10 +2221,10 @@ input[type="text"], select.mc-sel {
 
 <!-- TITLE / CHARACTER CREATOR + SANDBOX SETTINGS -->
 <div id="creatorScreen">
-  <canvas id="titleBg" width="900" height="520"></canvas>
+  <canvas id="titleBg" width="900" height="700"></canvas>
   <div class="title-box">
     <div class="title-banner">
-      <div class="mc-logo">2DZ: <span>DEAD HORIZON</span> <span class="ver-chip">v10</span></div>
+      <div class="mc-logo">2DZ: <span>DEAD HORIZON</span> <span class="ver-chip">v10.1</span></div>
       <div class="mc-sub">Open 2D Survival · Blood Moon Hordes · Traders · Farming · Wildlife</div>
     </div>
     <div class="creator-grid">
@@ -2416,7 +2416,7 @@ input[type="text"], select.mc-sel {
 
 <script>
 (() => {
-  const CANVAS_W = 900, CANVAS_H = 520, CHUNK_W = 2400, CHUNK_H = 520, TILE = 32, ROAD_W = 92;
+  const CANVAS_W = 900, CANVAS_H = 700, CHUNK_W = 2400, CHUNK_H = 700, TILE = 32, ROAD_W = 92;
   const SAVE_KEY = "2dz_dead_horizon_html_v8";
   const SAVE_KEY_V7 = "2dz_dead_horizon_html_v7";
   const SAVE_KEY_V6 = "2dz_dead_horizon_html_v6";
@@ -2426,8 +2426,12 @@ input[type="text"], select.mc-sel {
   const FORAGE_STAMINA = 5;
   const TRUNK_SIZE = 8;
   const GROUND_Y = 430, HORIZON_Y = 248, ROAD_TOP = 392, ROAD_BOT = 468;
-  const PLAY_MIN_Y = ROAD_TOP - 22, PLAY_MAX_Y = Math.min(CANVAS_H - 10, ROAD_BOT + 40);
+  const MEDIAN_TOP = ROAD_BOT, MEDIAN_BOT = 516;
+  const LOWER_WALK_TOP = 516, LOWER_SIDEWALK = 526, LOWER_ROAD_TOP = 536, LOWER_ROAD_BOT = 612;
+  const LOWER_CURB = 620, LOWER_GROUND_Y = 628;
+  const PLAY_MIN_Y = ROAD_TOP - 22, PLAY_MAX_Y = LOWER_GROUND_Y + 26;
   const INT_MIN_Y = GROUND_Y - 34, INT_MAX_Y = GROUND_Y + 16;
+  const PLAYER_R = 11;
   const Y_HIT_TOL = 58;
   const BAG_SIZE = 30;
   const CHEST_SIZE = 18;
@@ -2883,7 +2887,10 @@ input[type="text"], select.mc-sel {
         return { x, y: followY(W.py, GROUND_Y - 200, INT_MAX_Y + 48) };
       }
     }
-    return { x: W.px - CANVAS_W / 2, y: followY(W.py, PLAY_MIN_Y - 100, PLAY_MAX_Y + 38) };
+    const hudPadTop = (m.h < 360 ? 52 : 36) / Math.max(0.001, viewScale);
+    const hudPadBot = (m.h < 360 ? 62 : 48) / Math.max(0.001, viewScale);
+    const lookY = W.py + (W.py > MEDIAN_BOT ? 36 : 0);
+    return { x: W.px - CANVAS_W / 2, y: followY(lookY, PLAY_MIN_Y - 108 - hudPadTop, PLAY_MAX_Y + 70 + hudPadBot) };
   }
   function clampWorldLabelX(ctx, text, x) {
     const cam = worldCam();
@@ -2903,19 +2910,33 @@ input[type="text"], select.mc-sel {
       .replace(/\[Click\s*\/\s*E\]\s*/g, "Tap · ")
       .replace(/\[E\]\s*/g, "Tap · ");
   }
-  function onRoad(wx, wy) { return wy == null || (wy >= ROAD_TOP && wy <= ROAD_BOT); }
+  function onRoad(wx, wy) {
+    if (wy == null) return true;
+    return (wy >= ROAD_TOP && wy <= ROAD_BOT) || (wy >= LOWER_ROAD_TOP && wy <= LOWER_ROAD_BOT);
+  }
+  function onLowerStreet(wy) { return wy != null && wy >= MEDIAN_BOT - 4; }
   function planeY() { return (W && W.py != null) ? W.py : GROUND_Y; }
   function walkMinY() { return (W && W.insidePoi) ? INT_MIN_Y : PLAY_MIN_Y; }
   function walkMaxY() { return (W && W.insidePoi) ? INT_MAX_Y : PLAY_MAX_Y; }
   function clampWalkY(y, interior) {
     const yy = (y == null || !isFinite(y)) ? GROUND_Y : y;
-    if (interior || (W && W.insidePoi)) return clamp(yy, INT_MIN_Y, INT_MAX_Y);
+    if (interior === true) return clamp(yy, INT_MIN_Y, INT_MAX_Y);
+    if (interior === false) return clamp(yy, PLAY_MIN_Y, PLAY_MAX_Y);
+    if (W && W.insidePoi) return clamp(yy, INT_MIN_Y, INT_MAX_Y);
     return clamp(yy, PLAY_MIN_Y, PLAY_MAX_Y);
   }
   function laneY(seed, interior) {
     const r = seeded(seed);
     if (interior) return INT_MIN_Y + 6 + r * (INT_MAX_Y - INT_MIN_Y - 12);
-    return PLAY_MIN_Y + 10 + r * (PLAY_MAX_Y - PLAY_MIN_Y - 20);
+    if (r > 0.62) return LOWER_ROAD_TOP + 8 + seeded(seed + 3.3) * (LOWER_ROAD_BOT - LOWER_ROAD_TOP - 16);
+    if (r > 0.48) return MEDIAN_TOP + 8 + seeded(seed + 1.7) * (MEDIAN_BOT - MEDIAN_TOP - 12);
+    return PLAY_MIN_Y + 10 + r * (ROAD_BOT + 18 - PLAY_MIN_Y);
+  }
+  function poiGroundY(b) {
+    if (!b) return GROUND_Y;
+    if (b.groundY != null) return b.groundY;
+    if (b.y != null && b.h != null) return b.y + b.h;
+    return GROUND_Y;
   }
   function dist2(ax, ay, bx, by) { return Math.hypot(ax - bx, (ay == null ? GROUND_Y : ay) - (by == null ? GROUND_Y : by)); }
   function near2(ax, ay, bx, by, range, yTol) {
@@ -2930,8 +2951,18 @@ input[type="text"], select.mc-sel {
   function nearDoor(b, range) {
     if (!b || !W) return false;
     const dx = Math.abs(W.px - doorWorldX(b));
-    const dy = Math.abs((W.py == null ? GROUND_Y : W.py) - GROUND_Y);
-    return dx < (range || 58) && dy < 46;
+    const plane = (W.insidePoi === b.id) ? GROUND_Y : poiGroundY(b);
+    const dy = Math.abs((W.py == null ? GROUND_Y : W.py) - plane);
+    const mobile = typeof isTouchUI === "function" && isTouchUI();
+    const rx = range || (mobile ? 74 : 62);
+    const ry = mobile ? 58 : 50;
+    return dx < rx && dy < ry;
+  }
+  function inDoorCorridor(b, x, y, pad) {
+    if (!b) return false;
+    const G = poiGroundY(b);
+    const half = ((b.doorW || 52) / 2) + (pad == null ? 8 : pad);
+    return Math.abs(x - doorWorldX(b)) <= half && y >= G - 18 && y <= G + 26;
   }
   function snapWorldToGround() {
     if (!W) return;
@@ -2948,8 +2979,9 @@ input[type="text"], select.mc-sel {
     }
     for (const b of W.buildings || []) {
       const def = POI_DEFS[b.kind] || POI_DEFS.house;
-      b.h = def.h || 130;
-      b.y = GROUND_Y - b.h;
+      b.h = b.farSide ? Math.min(def.h || 130, 108) : (def.h || 130);
+      if (b.groundY == null) b.groundY = b.farSide ? LOWER_GROUND_Y : GROUND_Y;
+      b.y = b.groundY - b.h;
     }
     if (W.droppedPack) W.droppedPack.y = clampWalkY(W.droppedPack.y, false);
     if (W.waypoint) W.waypoint.y = clampWalkY(W.waypoint.y, false);
@@ -2957,23 +2989,26 @@ input[type="text"], select.mc-sel {
   function enterPoi(b) {
     if (!b || !W) return;
     if (!b.doorOpen) { b.doorOpen = true; }
-    W.insidePoi = b.id;
     W.outX = doorWorldX(b);
-    W.outY = clampWalkY(W.py, false);
+    W.outY = clampWalkY(poiGroundY(b) + 26, false);
+    W.insidePoi = b.id;
     W.px = clamp(doorWorldX(b), b.x + 22, b.x + b.w - 22);
     W.py = GROUND_Y;
+    W.doorLockT = 0.45;
     W.ridingVehicleId = null; W.ridingVehicle = null;
     populateInterior(b);
-    pushToast("Entered " + b.label + (isTouchUI() ? ". Tap at the door to leave." : ". Press E at the door to leave."));
+    pushToast("Entered " + b.label + (isTouchUI() ? ". Walk to the door or tap to leave." : ". Walk to the door or press E to leave."));
     syncHud();
   }
   function exitPoi() {
     if (!W || !W.insidePoi) return;
     const b = currentInterior();
+    const G = b ? poiGroundY(b) : GROUND_Y;
     W.px = (W.outX != null) ? W.outX : (b ? doorWorldX(b) : W.px);
-    W.py = clampWalkY(W.outY != null ? W.outY : GROUND_Y, false);
     W.insidePoi = null;
-    addFloat(W.px, GROUND_Y - 48, "EXIT", "#fde047");
+    W.py = clampWalkY(W.outY != null ? W.outY : (G + 26), false);
+    W.doorLockT = 0.7;
+    addFloat(W.px, G - 48, "EXIT", "#fde047");
     syncHud();
   }
   function heldWeaponMods() {
@@ -3203,16 +3238,16 @@ input[type="text"], select.mc-sel {
       const claimed = isPoiClaimed(b);
       if (!boarded && !(claimed && (isNight || isBM))) continue;
       const dx = Math.abs(z.x - doorWorldX(b));
-      const dy = Math.abs((z.y || GROUND_Y) - GROUND_Y);
-      if (dx < 38 && dy < 52) {
+      const dy = Math.abs((z.y || GROUND_Y) - poiGroundY(b));
+      if (dx < 42 && dy < 56) {
         if (z.atkCd <= 0) {
           const dmg = (z.kind === "tank" || z.kind === "boss" || z.kind === "demolisher" ? 28 : 12) * (isBM ? 1.25 : 1);
           b.doorHp = Math.max(0, (b.doorHp || 0) - dmg);
           z.atkCd = 1.05;
-          addFloat(doorWorldX(b), GROUND_Y - 40, "BASH DOOR!", "#f87171");
+          addFloat(doorWorldX(b), poiGroundY(b) - 40, "BASH DOOR!", "#f87171");
           if (b.doorHp <= 0) {
             b.doorOpen = true; b.boarded = false;
-            addFloat(doorWorldX(b), GROUND_Y - 56, "DOOR BROKEN!", "#ef4444");
+            addFloat(doorWorldX(b), poiGroundY(b) - 56, "DOOR BROKEN!", "#ef4444");
           }
         }
         hit = true;
@@ -3413,21 +3448,38 @@ input[type="text"], select.mc-sel {
   function addFloat(x, y, text, color) { if (W) W.floats.push({ x, y, text, color, life: 1 }); }
 
   // ---------- Building Solid Walls, Doors & Car Collisions ----------
+  function buildingFootprint(b) {
+    const G = poiGroundY(b);
+    const depth = b.farSide ? 34 : 46;
+    const front = 11;
+    return { x: b.x + 1, y: G - depth, w: Math.max(24, b.w - 2), h: depth + front, G };
+  }
   function getBuildingWallRects(b, isZombie) {
-    const t = 12;
-    const doorX = b.x + b.doorOff;
-    const halfD = (b.doorW || 44) / 2;
+    const fp = buildingFootprint(b);
+    const doorX = doorWorldX(b);
+    const halfD = ((b.doorW || 52) / 2) + 2;
+    const bodyH = Math.max(10, fp.h - 16);
     const rects = [
-      { x: b.x, y: b.y, w: b.w, h: t },
-      { x: b.x, y: b.y, w: t, h: b.h },
-      { x: b.x + b.w - t, y: b.y, w: t, h: b.h },
-      { x: b.x, y: b.y + b.h - t, w: Math.max(0, (doorX - halfD) - b.x), h: t },
-      { x: doorX + halfD, y: b.y + b.h - t, w: Math.max(0, (b.x + b.w) - (doorX + halfD)), h: t }
+      { x: fp.x, y: fp.y, w: fp.w, h: bodyH },
+      { x: fp.x, y: fp.y + bodyH, w: Math.max(0, (doorX - halfD) - fp.x), h: fp.h - bodyH },
+      { x: doorX + halfD, y: fp.y + bodyH, w: Math.max(0, (fp.x + fp.w) - (doorX + halfD)), h: fp.h - bodyH }
     ];
-    if (!b.doorOpen && b.doorHp > 0) {
-      rects.push({ x: doorX - halfD, y: b.y + b.h - t, w: halfD * 2, h: t, isDoor: true, b });
+    if (isZombie || (!b.doorOpen && (b.doorHp || 0) > 0)) {
+      rects.push({ x: doorX - halfD, y: fp.y + bodyH - 2, w: halfD * 2, h: fp.h - bodyH + 4, isDoor: true, b });
     }
     return rects;
+  }
+  function getInteriorWallRects(b) {
+    const doorX = doorWorldX(b);
+    const halfD = ((b.doorW || 52) / 2) + 2;
+    const t = 12;
+    return [
+      { x: b.x, y: INT_MIN_Y - 10, w: b.w, h: t },
+      { x: b.x, y: INT_MIN_Y - 10, w: t, h: INT_MAX_Y - INT_MIN_Y + 24 },
+      { x: b.x + b.w - t, y: INT_MIN_Y - 10, w: t, h: INT_MAX_Y - INT_MIN_Y + 24 },
+      { x: b.x, y: INT_MAX_Y + 2, w: Math.max(0, (doorX - halfD) - b.x), h: t },
+      { x: doorX + halfD, y: INT_MAX_Y + 2, w: Math.max(0, (b.x + b.w) - (doorX + halfD)), h: t }
+    ];
   }
 
   function isInsideBuilding(x, y, b) {
@@ -3467,37 +3519,212 @@ input[type="text"], select.mc-sel {
     return true;
   }
 
-  function resolveEntityMove(x, y, radius, isZombie) {
-    const pos = { x, y: clampWalkY(y, !!(W && W.insidePoi && !isZombie)), isZombie: !!isZombie };
-    if (W.insidePoi && !isZombie) {
+  function structureSolidFor(s, isZombie) {
+    const def = STRUCTURES[s.kind];
+    if (!def) return false;
+    if (def.isDoor && s.open) return false;
+    if (def.solid) return true;
+    if (s.kind === "wood_spikes" || s.kind === "iron_spikes" || s.kind === "tank_spikes") return !!isZombie;
+    if (def.stationKey || s.kind === "workbench" || s.kind === "chem_station" || s.kind === "generator" || s.kind === "chicken_coop" || s.kind === "dew_collector" || s.kind === "cement_mixer" || s.kind === "forge" || s.kind === "furnace" || s.kind === "crafting_table" || s.kind === "campfire" || s.kind === "storage_chest") return true;
+    return false;
+  }
+  function collectSolidRects(isZombie, interior) {
+    const rects = [];
+    if (!W) return rects;
+    if (interior) {
       const b = currentInterior();
-      if (b) pos.x = clamp(pos.x, b.x + 18, b.x + b.w - 18);
-      pos.y = clamp(pos.y, INT_MIN_Y, INT_MAX_Y);
-      return pos;
+      if (b) for (const rc of getInteriorWallRects(b)) rects.push(rc);
+      return rects;
     }
-    for (let iter = 0; iter < 3; iter++) {
-      resolveMilCollisions(pos, radius);
-      for (const s of W.structures) {
-        const def = STRUCTURES[s.kind];
-        if (!def || !def.solid) continue;
-        if (def.isDoor && s.open) continue;
-        const rr = TILE / 2 + radius;
-        const dx = pos.x - s.x, dy = pos.y - s.y;
-        const d = Math.hypot(dx, dy);
-        if (d < rr) {
-          if (d > 0.001) { pos.x = s.x + (dx / d) * rr; pos.y = s.y + (dy / d) * rr; }
-          else pos.x = s.x + rr;
-        }
+    for (const b of W.buildings || []) {
+      for (const rc of getBuildingWallRects(b, isZombie)) rects.push(rc);
+    }
+    for (const n of W.lootNodes || []) {
+      if (!n.carKind) continue;
+      rects.push({ x: n.x - 32, y: (n.y || GROUND_Y) - 12, w: 64, h: 22 });
+    }
+    for (const t of W.trees || []) {
+      if (treeStage(t) < 2) continue;
+      rects.push({ x: t.x - 8, y: (t.y || GROUND_Y) - 6, w: 16, h: 12 });
+    }
+    if (W.oreNodes) for (const o of W.oreNodes) {
+      if (o.mined) continue;
+      const r = o.kind === "boulder" ? 16 : 13;
+      rects.push({ x: o.x - r, y: (o.y || GROUND_Y) - 8, w: r * 2, h: 16 });
+    }
+    for (const s of W.structures || []) {
+      if (!structureSolidFor(s, isZombie)) continue;
+      if (STRUCTURES[s.kind] && STRUCTURES[s.kind].isFloor) continue;
+      const hw = (STRUCTURES[s.kind] && STRUCTURES[s.kind].fp) ? 18 : 14;
+      rects.push({ x: s.x - hw, y: s.y - 10, w: hw * 2, h: 20 });
+    }
+    for (const p of W.streetProps || []) {
+      if (p.solid) rects.push({ x: p.x - (p.hw || 8), y: p.y - 6, w: (p.hw || 8) * 2, h: 12 });
+    }
+    return rects;
+  }
+  function circleHitsRect(cx, cy, r, rc) {
+    return circleIntersectsRect(cx, cy, r, rc.x, rc.y, rc.w, rc.h);
+  }
+  function pushOutAxis(pos, r, rc, axis, dir) {
+    if (!circleHitsRect(pos.x, pos.y, r, rc)) return false;
+    if (axis === "x") {
+      if (dir > 0) pos.x = rc.x - r - 0.05;
+      else if (dir < 0) pos.x = rc.x + rc.w + r + 0.05;
+      else {
+        const left = pos.x - (rc.x - r), right = (rc.x + rc.w + r) - pos.x;
+        pos.x = left < right ? rc.x - r - 0.05 : rc.x + rc.w + r + 0.05;
+      }
+    } else {
+      if (dir > 0) pos.y = rc.y - r - 0.05;
+      else if (dir < 0) pos.y = rc.y + rc.h + r + 0.05;
+      else {
+        const top = pos.y - (rc.y - r), bot = (rc.y + rc.h + r) - pos.y;
+        pos.y = top < bot ? rc.y - r - 0.05 : rc.y + rc.h + r + 0.05;
       }
     }
-    pos.y = clampWalkY(pos.y, false);
+    return true;
+  }
+  function resolveSolidsAxis(pos, radius, axis, dir, isZombie, interior) {
+    const rects = collectSolidRects(isZombie, interior);
+    for (let i = 0; i < 3; i++) {
+      let hit = false;
+      for (const rc of rects) if (pushOutAxis(pos, radius, rc, axis, dir)) hit = true;
+      if (!interior) resolveMilCollisions(pos, radius);
+      if (!hit) break;
+    }
+  }
+  function pointInAnySolid(x, y, radius, isZombie, interior) {
+    const r = radius || PLAYER_R;
+    for (const rc of collectSolidRects(isZombie, interior)) {
+      if (circleHitsRect(x, y, r - 0.4, rc)) return true;
+    }
+    return false;
+  }
+  function nearestWalkable(x, y, radius, interior) {
+    const r = radius || PLAYER_R;
+    const ix = interior || !!(W && W.insidePoi);
+    let px = x, py = clampWalkY(y, ix);
+    if (!pointInAnySolid(px, py, r, false, ix)) return { x: px, y: py };
+    for (let rad = 8; rad <= 220; rad += 8) {
+      for (let a = 0; a < 16; a++) {
+        const ang = (a / 16) * Math.PI * 2;
+        const nx = px + Math.cos(ang) * rad;
+        const ny = clampWalkY(py + Math.sin(ang) * rad, ix);
+        if (ix) {
+          const b = currentInterior();
+          if (b && (nx < b.x + 18 || nx > b.x + b.w - 18)) continue;
+        }
+        if (!pointInAnySolid(nx, ny, r, false, ix)) return { x: nx, y: ny };
+      }
+    }
+    return { x: px, y: clampWalkY(GROUND_Y + 24, ix) };
+  }
+  function resolveEntityMove(x, y, radius, isZombie) {
+    const interior = !!(W && W.insidePoi && !isZombie);
+    const pos = { x, y: clampWalkY(y, interior), isZombie: !!isZombie };
+    resolveSolidsAxis(pos, radius, "x", 0, isZombie, interior);
+    resolveSolidsAxis(pos, radius, "y", 0, isZombie, interior);
+    pos.y = clampWalkY(pos.y, interior);
+    if (interior) {
+      const b = currentInterior();
+      if (b) pos.x = clamp(pos.x, b.x + 16, b.x + b.w - 16);
+    }
     return pos;
+  }
+  function moveEntityAxis(ent, dx, dy, radius, isZombie) {
+    const interior = !!(W && W.insidePoi && !isZombie && ent === W);
+    let x = ent.x != null ? ent.x : ent.px;
+    let y = ent.y != null ? ent.y : ent.py;
+    const pos = { x, y, isZombie: !!isZombie };
+    if (dx) {
+      pos.x += dx;
+      resolveSolidsAxis(pos, radius, "x", dx, isZombie, interior);
+    }
+    if (dy) {
+      pos.y += dy;
+      resolveSolidsAxis(pos, radius, "y", dy, isZombie, interior);
+    }
+    pos.y = clampWalkY(pos.y, interior);
+    if (interior) {
+      const b = currentInterior();
+      if (b) pos.x = clamp(pos.x, b.x + 16, b.x + b.w - 16);
+    }
+    if (ent.x != null) { ent.x = pos.x; ent.y = pos.y; }
+    else { ent.px = pos.x; ent.py = pos.y; }
+    return pos;
+  }
+  function steerToward(ent, tx, ty, spd, dt, radius, isZombie) {
+    const x = ent.x, y = ent.y;
+    let dx = tx - x, dy = ty - y;
+    const dist = Math.hypot(dx, dy) || 1;
+    const step = Math.min(dist, spd * dt);
+    dx = (dx / dist) * step; dy = (dy / dist) * step;
+    const beforeX = ent.x, beforeY = ent.y;
+    moveEntityAxis(ent, dx, dy, radius, isZombie);
+    const moved = Math.hypot(ent.x - beforeX, ent.y - beforeY);
+    if (moved < step * 0.18 && dist > 10) {
+      const side = (ent._avoidSide || (ent.x < tx ? 1 : -1));
+      ent._avoidSide = side;
+      const bypassY = y < GROUND_Y + 8 ? (GROUND_Y + 28) : (y > MEDIAN_BOT ? (LOWER_ROAD_TOP + 20) : (PLAY_MIN_Y + 14));
+      moveEntityAxis(ent, side * step, (bypassY - ent.y) * 0.35, radius, isZombie);
+      ent._stuckT = (ent._stuckT || 0) + dt;
+      if (ent._stuckT > 0.7) {
+        ent._avoidSide = -side;
+        ent._stuckT = 0;
+        const open = nearestWalkable(ent.x + side * 28, bypassY, radius, false);
+        ent.x = open.x; ent.y = open.y;
+      }
+    } else ent._stuckT = 0;
+    return moved;
+  }
+  function tryDoorWalk() {
+    if (!W || (W.doorLockT || 0) > 0) return;
+    const mx = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0) + touchDir.dx;
+    const my = (keys.s || keys.arrowdown ? 1 : 0) - (keys.w || keys.arrowup ? 1 : 0) + touchDir.dy;
+    if (W.insidePoi) {
+      const inn = currentInterior();
+      if (inn && nearDoor(inn, 46) && my > 0.12) exitPoi();
+      return;
+    }
+    if (Math.hypot(mx, my) < 0.12) return;
+    for (const b of W.buildings || []) {
+      if (!inDoorCorridor(b, W.px, W.py, 12)) continue;
+      if (!b.doorOpen) continue;
+      const toward = b.farSide ? my > 0.12 : my < -0.12;
+      if (!toward && Math.abs(mx) < 0.2) continue;
+      enterPoi(b);
+      return;
+    }
+  }
+  function unstickWorldActors() {
+    if (!W) return;
+    const p = nearestWalkable(W.px, W.py, PLAYER_R, !!W.insidePoi);
+    W.px = p.x; W.py = p.y;
+    if (W.dogTamed) {
+      const d = nearestWalkable(W.dogX, W.dogY, 9, !!W.insidePoi);
+      W.dogX = d.x; W.dogY = d.y;
+    }
+    const lists = [
+      [W.zombies, 11], [W.bandits, 11], [W.chickens, 8], [W.wildlife, 9], [W.strayDogs, 9], [W.vehicles, 14]
+    ];
+    for (const [arr, r] of lists) {
+      if (!arr) continue;
+      for (const o of arr) {
+        if (!o || o.interior) continue;
+        const n = nearestWalkable(o.x, o.y, r, false);
+        o.x = n.x; o.y = n.y;
+      }
+    }
   }
 
   // ---------- World Generation (5 Biomes, 12 POIs, Cars, Chickens, Bandits) ----------
   function freeSpot(x, y) {
     const yy = y == null ? GROUND_Y : y;
-    for (const b of W.buildings) if (x > b.x - 36 && x < b.x + b.w + 36 && yy < GROUND_Y + 10) return false;
+    for (const b of W.buildings) {
+      const fp = buildingFootprint(b);
+      if (x > fp.x - 28 && x < fp.x + fp.w + 28 && yy > fp.y - 10 && yy < fp.y + fp.h + 16) return false;
+    }
     for (const n of W.lootNodes) if (Math.abs(n.x - x) < (n.carKind ? 58 : 30) && Math.abs((n.y || GROUND_Y) - yy) < 26) return false;
     for (const t of W.trees) if (Math.abs(t.x - x) < 42 && Math.abs((t.y || GROUND_Y) - yy) < 28) return false;
     for (const g of W.grass) if (Math.abs(g.x - x) < 22 && Math.abs((g.y || GROUND_Y) - yy) < 18) return false;
@@ -3520,12 +3747,16 @@ input[type="text"], select.mc-sel {
 
   function spawnPOI(id, kind, x, biomeId, y) {
     const def = POI_DEFS[kind] || POI_DEFS.house;
-    const yy = GROUND_Y - def.h;
-    const doorOff = Math.round(def.w * 0.5);
+    const farSide = y != null && y >= LOWER_GROUND_Y - 8;
+    const groundY = farSide ? LOWER_GROUND_Y : GROUND_Y;
+    const h = farSide ? Math.min(def.h || 130, 108) : def.h;
+    const w = farSide ? Math.min(def.w, 210) : def.w;
+    const yy = groundY - h;
+    const doorOff = Math.round(w * 0.5);
     const traderId = kind === "trader" ? (BIOMES[biomeId] ? BIOMES[biomeId].trader : "rekt") : null;
     const b = {
-      id, kind, x, y: yy, w: def.w, h: def.h,
-      doorOff, doorW: 52, doorOpen: true, doorHp: 180, doorMaxHp: 180,
+      id, kind, x, y: yy, w, h, groundY, farSide: !!farSide,
+      doorOff, doorW: farSide ? 48 : 52, doorOpen: true, doorHp: 180, doorMaxHp: 180,
       interiorFade: 0, traderId,
       label: traderId ? TRADERS[traderId].name + "'s Outpost" : def.name,
       tier: (kind === "trader" ? 0 : ({ house:1, log_cabin:1, trailer:1, colonial:1, gas_station:2, diner:2, barn:2, garage:2, ranger:2, pharmacy:3, hardware:3, bookstore:3, apartment:3, gun_store:4, police:4, firehouse:4, warehouse:4, bunker:5 }[kind] || 1))
@@ -3534,7 +3765,7 @@ input[type="text"], select.mc-sel {
     def.props.forEach((p, i) => {
       W.lootNodes.push({
         id: id + "_p_" + i, buildingId: id, interior: true,
-        x: x + clamp(p.x, 28, def.w - 28),
+        x: x + clamp(p.x * (w / def.w), 28, w - 28),
         y: INT_MIN_Y + clamp((p.y || 40) / 100, 0.08, 0.92) * (INT_MAX_Y - INT_MIN_Y),
         label: p.label, ico: p.ico, looted: false
       });
@@ -3543,10 +3774,10 @@ input[type="text"], select.mc-sel {
     for (const n of W.lootNodes) {
       if (n.buildingId !== id || !n.interior) continue;
       if (Math.abs(n.x - doorX) < 50) n.x = n.x <= doorX ? doorX - 58 : doorX + 58;
-      n.x = clamp(n.x, x + 28, x + def.w - 28);
+      n.x = clamp(n.x, x + 28, x + w - 28);
     }
     if (kind === "house" || kind === "apartment" || kind === "colonial" || kind === "log_cabin") {
-      W.lootNodes.push({ id: id + "_mb", x: x + def.w + 22, y: laneY(x * 0.17, false), label: "Mailbox", ico: "mailbox", looted: false });
+      W.lootNodes.push({ id: id + "_mb", x: x + w + 22, y: farSide ? (LOWER_ROAD_BOT - 10) : laneY(x * 0.17, false), label: "Mailbox", ico: "mailbox", looted: false });
     }
     return b;
   }
@@ -3708,7 +3939,14 @@ input[type="text"], select.mc-sel {
 
     const treeN = biomeId === "pine_forest" ? 14 : biomeId === "snow" ? 11 : biomeId === "burnt_forest" ? 8 : 5;
     const grassN = biomeId === "pine_forest" ? 14 : biomeId === "desert" ? 6 : 10;
-    for (let k = 0; k < treeN; k++) { const p = pickSpot(cx, 0, k, 1); if (p) W.trees.push(makeTree("t_" + key + "_" + k, p.x, p.y, seeded(seed + k))); }
+    for (let k = 0; k < treeN; k++) {
+      const p = pickSpot(cx, 0, k, 1);
+      if (!p) continue;
+      let ty = p.y;
+      if (onRoad(p.x, ty)) ty = ty < MEDIAN_BOT ? (PLAY_MIN_Y + 16) : (LOWER_CURB + 14);
+      if (onRoad(p.x, ty)) continue;
+      W.trees.push(makeTree("t_" + key + "_" + k, p.x, ty, seeded(seed + k)));
+    }
     for (let k = 0; k < grassN; k++) { const p = pickSpot(cx, 0, k, 5); if (p) W.grass.push({ id:"g_" + key + "_" + k, x:p.x, y:p.y, harvested:false, v:seeded(seed + k * 11) }); }
     const rockN = (biomeId === "desert" || biomeId === "wasteland") ? 12 : 8;
     const stickN = (biomeId === "pine_forest" || biomeId === "burnt_forest") ? 8 : 6;
@@ -3717,7 +3955,13 @@ input[type="text"], select.mc-sel {
 
     const rocky = biomeId === "desert" || biomeId === "wasteland" || biomeId === "snow";
     const boulderN = rocky ? 4 : 3;
-    for (let k = 0; k < boulderN; k++) { const p = pickSpot(cx, 0, k, 21); if (p) spawnOre("oreb_" + key + "_" + k, "boulder", p.x, p.y); }
+    for (let k = 0; k < boulderN; k++) {
+      const p = pickSpot(cx, 0, k, 21);
+      if (!p) continue;
+      let oy = p.y;
+      if (oy > ROAD_BOT - 6 && oy < LOWER_ROAD_TOP + 6) oy = MEDIAN_TOP + 16;
+      spawnOre("oreb_" + key + "_" + k, "boulder", p.x, oy);
+    }
     if (seeded(seed + 31) > (rocky ? 0.35 : 0.62)) { const p = pickSpot(cx, 0, 1, 27); if (p) spawnOre("orec_" + key, "coal", p.x, p.y); }
     if (seeded(seed + 41) > (rocky ? 0.62 : 0.82)) { const p = pickSpot(cx, 0, 2, 29); if (p) spawnOre("orei_" + key, "iron", p.x, p.y); }
     if (seeded(seed + 47) > (rocky ? 0.68 : 0.86)) { const p = pickSpot(cx, 0, 3, 33); if (p) spawnOre("oreu_" + key, "copper", p.x, p.y); }
@@ -3785,7 +4029,7 @@ input[type="text"], select.mc-sel {
       droppedPack: null, searching: null,
       generatedChunks: {}, buildings: [], lootNodes: [], trees: [], grass: [], rocks: [], sticks: [],
       structures: [], zombies: [], bandits: [], chickens: [], projectiles: [], floats: [], weatherParticles: [],
-      oreNodes: [], vehicles: [], strayDogs: [], explored: {}, waypoint: null, discoveredOres: {}, ridingVehicleId: null,
+      oreNodes: [], vehicles: [], strayDogs: [], streetProps: [], lowerStreetChunks: {}, doorLockT: 0, explored: {}, waypoint: null, discoveredOres: {}, ridingVehicleId: null,
       hordeTimer: 0, hordeRemaining: 0, bloodMoonNotified: false, saveTimer: 0, coopTimer: 0,
       injuries: { sprain:0, broken:0, concussion:0, abrasion:0, dysentery:0 },
       wildlife: [], traderPoints: 0, questOffers: [], pendingReward: null,
@@ -3800,6 +4044,7 @@ input[type="text"], select.mc-sel {
       if (typeof ensureV10 === "function") ensureV10();
       streamChunks2D();
       snapWorldToGround();
+      unstickWorldActors();
       ensureInvSize();
       pushToast("Day 1: You have NOTHING. Pick up Rocks & Sticks, craft a Stone Axe, and a Stone Pickaxe (2 Wood + 3 Stone)!");
     } else {
@@ -3815,6 +4060,7 @@ input[type="text"], select.mc-sel {
       if (typeof ensureV10 === "function") ensureV10();
       streamChunks2D();
       snapWorldToGround();
+      unstickWorldActors();
     }
     phase = "play"; paused = false; openPanel = "none"; heldStack = null; buildMode = null; openChestId = null;
     $("creatorScreen").classList.add("hidden");
@@ -4108,7 +4354,10 @@ input[type="text"], select.mc-sel {
     if (W.insidePoi && !claimish) return { ok: false, reason: "Leave the building first" };
     // Block placing inside world POI footprints, except Bedroll / Land Claim used to take a home
     if (!claimish) {
-      for (const b of W.buildings) if (gx > b.x - 10 && gx < b.x + b.w + 10) return { ok: false, reason: "Blocked by POI" };
+      for (const b of W.buildings) {
+        const fp = buildingFootprint(b);
+        if (gx > fp.x - 10 && gx < fp.x + fp.w + 10 && gy > fp.y - 10 && gy < fp.y + fp.h + 12) return { ok: false, reason: "Blocked by POI" };
+      }
     }
     // Block placing on cars
     for (const n of W.lootNodes) if (n.carKind && Math.abs(gx - n.x) < 42 && Math.abs(gy - n.y) < 22) return { ok: false, reason: "Blocked by car" };
@@ -4699,9 +4948,10 @@ input[type="text"], select.mc-sel {
     if (W.weather === "storm" || W.weather === "rain") { topC = lerpCol(topC, "#1e242c", 0.55); botC = lerpCol(botC, "#3a424d", 0.45); }
     else if (W.weather === "overcast" || W.weather === "fog") { topC = lerpCol(topC, "#525a63", 0.4); botC = lerpCol(botC, "#7d8690", 0.35); }
 
-    const sky = ctx.createLinearGradient(0, VT, 0, HORIZON_Y);
+    const horY = HORIZON_Y - (camY || 0);
+    const sky = ctx.createLinearGradient(0, VT, 0, horY);
     sky.addColorStop(0, topC); sky.addColorStop(1, botC);
-    ctx.fillStyle = sky; ctx.fillRect(VL, VT, VW, HORIZON_Y - VT + 8);
+    ctx.fillStyle = sky; ctx.fillRect(VL, VT, VW, horY - VT + 8);
 
     if (hr >= 20 || hr < 6) {
       const alpha = (hr >= 21 || hr < 5) ? 0.85 : 0.4;
@@ -4758,6 +5008,8 @@ input[type="text"], select.mc-sel {
       }
     }
 
+    ctx.save();
+    ctx.translate(0, -(camY || 0));
     const ridgeCol = isNight ? "#111827" : isBM ? "#330e14" : b.id === "desert" ? "#9c6d45" : b.id === "snow" ? "#6c879e" : b.id === "wasteland" ? "#3b4236" : "#3a4c4b";
     ctx.fillStyle = ridgeCol;
     ctx.beginPath(); ctx.moveTo(VL, HORIZON_Y);
@@ -4799,13 +5051,15 @@ input[type="text"], select.mc-sel {
     }
 
     ctx.fillStyle = shade(b.ground, -0.08); ctx.fillRect(VL, HORIZON_Y - 4, VW, ROAD_TOP - HORIZON_Y + 8);
-    ctx.fillStyle = b.ground; ctx.fillRect(VL, ROAD_BOT, VW, VT + VH - ROAD_BOT);
+    ctx.fillStyle = b.ground; ctx.fillRect(VL, ROAD_BOT, VW, Math.max(VT + VH - ROAD_BOT + Math.abs(camY || 0) + 80, PLAY_MAX_Y + 80 - ROAD_BOT));
     for (let gx = Math.floor((camX + VL) / 38) * 38; gx < camX + VL + VW + 38; gx += 38) {
       const s = seeded(gx * 0.37);
       if (s < 0.55) {
         ctx.fillStyle = shade(b.ground, s < 0.25 ? -0.16 : 0.08);
         ctx.fillRect(gx + s * 28 - camX, HORIZON_Y + 18 + s * 40, 4, 2);
         ctx.fillRect(gx + s * 18 - camX, ROAD_BOT + 10 + s * 18, 5, 2);
+        ctx.fillRect(gx + s * 22 - camX, MEDIAN_BOT - 18 + s * 10, 5, 2);
+        ctx.fillRect(gx + s * 16 - camX, LOWER_CURB + 8 + s * 10, 4, 2);
       }
     }
     ctx.fillStyle = "#6b6a64"; ctx.fillRect(VL, ROAD_TOP - 10, VW, 10);
@@ -4822,6 +5076,19 @@ input[type="text"], select.mc-sel {
       const s = seeded(cx * 0.13), x0 = cx + s * 60 - camX, y0 = ROAD_TOP + 8 + s * 40;
       ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + 18, y0 + 10); ctx.lineTo(x0 + 8, y0 + 22); ctx.stroke();
     }
+    ctx.fillStyle = shade(b.ground, -0.04); ctx.fillRect(VL, MEDIAN_TOP, VW, MEDIAN_BOT - MEDIAN_TOP);
+    ctx.fillStyle = "#6b6a64"; ctx.fillRect(VL, LOWER_SIDEWALK - 8, VW, 10);
+    ctx.fillStyle = "#5b5a55"; ctx.fillRect(VL, LOWER_ROAD_TOP - 4, VW, 5); ctx.fillRect(VL, LOWER_ROAD_BOT, VW, 5);
+    ctx.fillStyle = "#2a2c31"; ctx.fillRect(VL, LOWER_ROAD_TOP, VW, LOWER_ROAD_BOT - LOWER_ROAD_TOP);
+    ctx.strokeStyle = "#111"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(VL, LOWER_ROAD_TOP); ctx.lineTo(VL + VW, LOWER_ROAD_TOP); ctx.moveTo(VL, LOWER_ROAD_BOT); ctx.lineTo(VL + VW, LOWER_ROAD_BOT); ctx.stroke();
+    ctx.fillStyle = "#d6d3c4";
+    for (let rx = Math.floor((camX + VL) / 90) * 90; rx < camX + VL + VW + 90; rx += 90) {
+      ctx.fillRect(rx - camX, (LOWER_ROAD_TOP + LOWER_ROAD_BOT) / 2 - 2, 40, 4);
+    }
+    ctx.fillStyle = "#5b5a55"; ctx.fillRect(VL, LOWER_CURB, VW, 6);
+    ctx.fillStyle = shade(b.ground, -0.1); ctx.fillRect(VL, LOWER_CURB + 6, VW, 48);
+    ctx.restore();
 
     let tint = null;
     if (isBM) tint = "rgba(90,8,16,0.22)";
@@ -5113,6 +5380,29 @@ input[type="text"], select.mc-sel {
       ctx.fillStyle = "#fbbf24"; ctx.fillRect(-3, -10, 6, 4);
       ctx.fillStyle = "#fef08a"; ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
       ctx.fillText(isTouchUI() ? "·" : "E", 0, -22);
+    }
+    ctx.restore();
+  }
+
+  function drawStreetProp(ctx, p) {
+    if (!p) return;
+    ctx.save(); ctx.translate(p.x, p.y);
+    contactShadow(ctx, p.kind === "bench" ? 16 : 10, 3.5);
+    if (p.kind === "hydrant") {
+      hsRect(ctx, -6, -18, 12, 18, "#c8322a", 1.8);
+      hsRect(ctx, -9, -14, 18, 5, "#a3201c", 1.4);
+      ctx.fillStyle = "#f2d36b"; ctx.fillRect(-2, -22, 4, 5);
+    } else if (p.kind === "lamp") {
+      ctx.fillStyle = "#3f4450"; ctx.fillRect(-2, -42, 4, 42);
+      hsRect(ctx, -8, -50, 16, 10, "#f6e7a8", 1.5);
+      ctx.fillStyle = "rgba(253,224,71,0.18)"; ctx.beginPath(); ctx.arc(0, -44, 16, 0, Math.PI * 2); ctx.fill();
+    } else if (p.kind === "bench") {
+      hsRect(ctx, -16, -10, 32, 6, "#7a5534", 1.6);
+      hsRect(ctx, -16, -18, 32, 5, "#8a623b", 1.5);
+      ctx.fillStyle = "#3f2a18"; ctx.fillRect(-14, -4, 3, 6); ctx.fillRect(11, -4, 3, 6);
+    } else {
+      hsRect(ctx, -7, -14, 14, 14, "#4b5563", 1.6);
+      ctx.fillStyle = "#9ca3af"; ctx.fillRect(-5, -16, 10, 3);
     }
     ctx.restore();
   }
@@ -8138,6 +8428,10 @@ input[type="text"], select.mc-sel {
     } else if (!st.stilts) {
       hsRect(ctx, dx - dw / 2 - 6, G - 1, dw + 12, 5, "#6d6a64", 1.6);
     }
+    ctx.fillStyle = b.doorOpen ? "rgba(134,239,172,0.38)" : "rgba(251,191,36,0.32)";
+    ctx.fillRect(dx - dw / 2 - 8, G + 2, dw + 16, 14);
+    ctx.strokeStyle = b.doorOpen ? "#86efac" : "#fbbf24"; ctx.lineWidth = 1.6;
+    ctx.strokeRect(dx - dw / 2 - 8, G + 2, dw + 16, 14);
     if (st.stilts) { // stairs down from the deck in front of the door
       poly(ctx, [[dx - 30, G + 26], [dx - 30, G + 19], [dx - 16, G + 19], [dx - 16, G + 12], [dx - 2, G + 12], [dx - 2, G + 5], [dx + 30, G + 5], [dx + 30, G], [dx + 30, G + 26]], "#7a5c3a", INK, 1.8);
       ctx.strokeStyle = "#4a3622"; ctx.lineWidth = 1;
@@ -9525,10 +9819,83 @@ input[type="text"], select.mc-sel {
     }
   };
 
+  function ensureLowerStreetChunk(cx) {
+    if (!W) return;
+    W.lowerStreetChunks = W.lowerStreetChunks || {};
+    W.streetProps = W.streetProps || [];
+    const key = chunkKey(cx);
+    if (W.lowerStreetChunks[key]) return;
+    W.lowerStreetChunks[key] = true;
+    const baseX = cx * CHUNK_W;
+    const seed = cx * 41 + 19;
+    const biomeId = biomeIdForChunk(cx);
+    const addProp = (kind, x, y, solid, hw) => {
+      if (W.streetProps.some((p) => Math.abs(p.x - x) < 28 && Math.abs(p.y - y) < 16)) return;
+      W.streetProps.push({ id: "sp_" + key + "_" + kind + "_" + W.streetProps.length, kind, x, y, solid: !!solid, hw: hw || 8 });
+    };
+    for (let i = 0; i < 5; i++) {
+      const x = baseX + 140 + i * 440 + seeded(seed + i) * 80;
+      addProp(i % 2 ? "lamp" : "hydrant", x, LOWER_SIDEWALK + 4, true, i % 2 ? 7 : 8);
+      addProp("bench", x + 90, LOWER_CURB - 8, true, 14);
+      addProp("trash", x + 160, MEDIAN_BOT - 10, false, 8);
+    }
+    const carN = 1 + (seeded(seed + 2) > 0.45 ? 1 : 0);
+    for (let c = 0; c < carN; c++) {
+      const cr = seeded(seed + c * 11);
+      spawnCar("lcar_" + key + "_" + c, cr > 0.5 ? "abandoned" : "destroyed", baseX + 380 + c * 860 + cr * 70, LOWER_ROAD_TOP + 18 + cr * 36, cr);
+    }
+    for (let k = 0; k < 6; k++) {
+      const x = baseX + 90 + seeded(seed + k * 5) * (CHUNK_W - 180);
+      const y = LOWER_WALK_TOP + 10 + seeded(seed + k * 7) * (PLAY_MAX_Y - LOWER_WALK_TOP - 18);
+      if (!freeSpot(x, y)) continue;
+      if (k % 3 === 0) W.grass.push({ id: "lg_" + key + "_" + k, x, y, harvested: false, v: seeded(seed + k) });
+      else if (k % 3 === 1) W.rocks.push({ id: "lr_" + key + "_" + k, x, y, taken: false, v: seeded(seed + k + 1) });
+      else W.sticks.push({ id: "lk_" + key + "_" + k, x, y, taken: false, v: seeded(seed + k + 2) });
+    }
+    if (seeded(seed + 8) > 0.4) {
+      const lx = baseX + 720 + seeded(seed + 9) * 400;
+      if (freeSpot(lx, LOWER_ROAD_BOT - 14)) W.lootNodes.push({ id: "ll_" + key, x: lx, y: LOWER_ROAD_BOT - 14, label: "Supply Crate", ico: "crate", looted: false });
+    }
+    for (const o of W.oreNodes || []) {
+      if (o.x >= baseX && o.x < baseX + CHUNK_W && o.y > ROAD_BOT - 4 && o.y < LOWER_ROAD_TOP + 4) {
+        o.y = LOWER_CURB + 16;
+      }
+    }
+    if (cx !== 0 && seeded(seed + 12) > 0.38) {
+      const pool = ["trailer", "diner", "garage", "bookstore", "log_cabin", "ranger"].filter((k) => POI_DEFS[k] && POI_DEFS[k].biomes.includes(biomeId));
+      const kind = pool[Math.floor(seeded(seed + 13) * pool.length) % Math.max(1, pool.length)] || "trailer";
+      const px = baseX + 980 + Math.floor(seeded(seed + 14) * 220);
+      if (!W.buildings.some((b) => Math.abs(b.x - px) < 260 && b.farSide)) spawnPOI("b_low_" + key, kind, px, biomeId, LOWER_GROUND_Y);
+    }
+    if (seeded(seed + 16) > 0.5) {
+      const kind = pickZombieKind(biomeId, seeded(seed + 17));
+      const z = makeZombie("lz_" + key, kind, baseX + 640 + seeded(seed + 18) * 500, LOWER_ROAD_TOP + 24);
+      z.daySpawn = true;
+      if (!W.zombies.some((q) => Math.hypot(q.x - z.x, q.y - z.y) < 180)) W.zombies.push(z);
+    }
+    if ((biomeId === "pine_forest" || biomeId === "snow") && seeded(seed + 21) > 0.45) {
+      W.wildlife = W.wildlife || [];
+      W.wildlife.push({ id: "lwl_" + key, kind: seeded(seed + 22) > 0.5 ? "rabbit" : "deer", x: baseX + 1500, y: LOWER_CURB - 18, hp: 12, maxHp: 12, facing: 1, fleeT: 0, atkCd: 0, hitFlash: 0 });
+    }
+    if (cx === 0) {
+      spawnCar("lcar_0_home", "destroyed", 980, LOWER_ROAD_TOP + 28, 0.3);
+      addProp("hydrant", 610, LOWER_SIDEWALK + 4, true, 8);
+      addProp("lamp", 860, LOWER_SIDEWALK + 4, true, 7);
+      addProp("bench", 1240, LOWER_CURB - 8, true, 14);
+    }
+    snapWorldToGround();
+  }
+
   function streamChunks2D() {
     if (!W) return;
     const cx = Math.floor(W.px / CHUNK_W);
-    for (let dx = -2; dx <= 2; dx++) ensureChunk2D(cx + dx, 0);
+    for (let dx = -2; dx <= 2; dx++) {
+      ensureChunk2D(cx + dx, 0);
+      ensureLowerStreetChunk(cx + dx);
+    }
+    for (const t of W.trees || []) {
+      if (t && onRoad(t.x, t.y)) t.y = t.y < MEDIAN_BOT ? (PLAY_MIN_Y + 18) : (LOWER_CURB + 16);
+    }
     W.explored = W.explored || {};
     W.explored[chunkKey(cx)] = true;
   }
@@ -9538,6 +9905,9 @@ input[type="text"], select.mc-sel {
     W.oreNodes = W.oreNodes || [];
     W.vehicles = W.vehicles || [];
     W.strayDogs = W.strayDogs || [];
+    W.streetProps = W.streetProps || [];
+    W.lowerStreetChunks = W.lowerStreetChunks || {};
+    W.doorLockT = W.doorLockT || 0;
     W.explored = W.explored || {};
     W.waypoint = W.waypoint || null;
     W.dogTamed = !!W.dogTamed;
@@ -9645,7 +10015,7 @@ input[type="text"], select.mc-sel {
     const kind = STRUCTURES[id] ? id : (id === "crafting_table" ? "crafting_table" : id === "furnace" ? "furnace" : null);
     if (!kind) return false;
     const x = Math.round((W.px + W.facing * 40) / TILE) * TILE;
-    const y = GROUND_Y;
+    const y = clampWalkY(W.py, false);
     const chk = canPlaceAt(kind, x, y);
     if (!chk.ok) { pushToast("Can't place: " + chk.reason); return true; }
     removeItem(id, 1);
@@ -9836,12 +10206,12 @@ input[type="text"], select.mc-sel {
       for (const z of W.zombies) { const d = Math.hypot(z.x - W.px, z.y - W.py); if (d < bestD) { bestD = d; dTgt = z; } }
       if (dTgt) {
         const dx = dTgt.x - W.dogX, dy = dTgt.y - W.dogY, dd = Math.hypot(dx, dy) || 1;
-        if (dd > 26) { W.dogX += (dx / dd) * 185 * dt; W.dogY += (dy / dd) * 185 * dt; W.dogY = clampWalkY(W.dogY, !!W.insidePoi); }
+        if (dd > 26) { const dog = { x: W.dogX, y: W.dogY }; steerToward(dog, dTgt.x, dTgt.y, 185, dt, 9, false); W.dogX = dog.x; W.dogY = dog.y; }
         else if (W.dogAtkCd <= 0) { dTgt.hp -= 16; dTgt.hitFlash = 0.14; W.dogAtkCd = 0.9; addFloat(dTgt.x, dTgt.y - 44, "BITE 16", "#f59e0b"); }
         if (W.dogBarkTimer <= 0) { W.dogBarkTimer = 5.5; addFloat(W.dogX, W.dogY - 26, "WOOF!", "#fbbf24"); SFX.play("bark"); }
       } else {
         const dx = (W.px - W.facing * 42) - W.dogX, dy = (W.py + 10) - W.dogY, dd = Math.hypot(dx, dy);
-        if (dd > 18) { W.dogX += (dx / dd) * 170 * dt; W.dogY += (dy / dd) * 170 * dt; W.dogY = clampWalkY(W.dogY, !!W.insidePoi); }
+        if (dd > 18) { const dog = { x: W.dogX, y: W.dogY }; steerToward(dog, W.px - W.facing * 42, W.py + 10, 170, dt, 9, false); W.dogX = dog.x; W.dogY = dog.y; }
       }
     } else {
       for (const d of W.strayDogs) {
@@ -10035,40 +10405,45 @@ input[type="text"], select.mc-sel {
       ctx.fillStyle = BIOMES[biomeIdForChunk(cx)].ground;
       ctx.fillRect(ox + cx * CHUNK_W * scale, 8, CHUNK_W * scale + 1, h - 16);
     }
+    const yToMap = (yy) => 10 + ((clampWalkY(yy, false) - PLAY_MIN_Y) / Math.max(1, PLAY_MAX_Y - PLAY_MIN_Y)) * (h - 20);
     ctx.fillStyle = "rgba(47,49,54,0.95)";
-    ctx.fillRect(0, h / 2 - 7, w, 14);
+    ctx.fillRect(0, yToMap((ROAD_TOP + ROAD_BOT) / 2) - 4, w, 8);
     ctx.fillStyle = "#c9a03c";
-    ctx.fillRect(0, h / 2 - 1, w, 2);
+    ctx.fillRect(0, yToMap((ROAD_TOP + ROAD_BOT) / 2) - 1, w, 2);
+    ctx.fillStyle = "rgba(42,44,49,0.95)";
+    ctx.fillRect(0, yToMap((LOWER_ROAD_TOP + LOWER_ROAD_BOT) / 2) - 4, w, 8);
+    ctx.fillStyle = "#d6d3c4";
+    ctx.fillRect(0, yToMap((LOWER_ROAD_TOP + LOWER_ROAD_BOT) / 2) - 1, w, 2);
     for (const b of W.buildings) {
       if (Math.abs(b.x - W.px) > range) continue;
-      ctx.fillStyle = b.kind === "trader" ? "#22c55e" : "#f59e0b";
-      ctx.fillRect(ox + (b.x + b.w / 2) * scale - 2, h / 2 - 10, 5, 8);
+      ctx.fillStyle = b.kind === "trader" ? "#22c55e" : (b.farSide ? "#fb923c" : "#f59e0b");
+      ctx.fillRect(ox + (b.x + b.w / 2) * scale - 2, yToMap(poiGroundY(b)) - 6, 5, 8);
     }
     for (const v of W.vehicles || []) {
       if (Math.abs(v.x - W.px) > range) continue;
-      ctx.fillStyle = "#fb7185"; ctx.fillRect(ox + v.x * scale - 2, h / 2 + 8, 4, 4);
+      ctx.fillStyle = "#fb7185"; ctx.fillRect(ox + v.x * scale - 2, yToMap(v.y) + 4, 4, 4);
     }
     if (W.waypoint) {
       ctx.strokeStyle = "#fde047"; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(ox + W.waypoint.x * scale, h / 2, 4, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(ox + W.waypoint.x * scale, yToMap(W.waypoint.y), 4, 0, Math.PI * 2); ctx.stroke();
     }
     for (const z of W.zombies) {
       if (Math.abs(z.x - W.px) > range) continue;
       ctx.fillStyle = z.bossId ? "#f97316" : "#ef4444";
-      ctx.beginPath(); ctx.arc(ox + z.x * scale, h / 2 + 1, z.bossId ? 3.2 : 2.1, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(ox + z.x * scale, yToMap(z.y), z.bossId ? 3.2 : 2.1, 0, Math.PI * 2); ctx.fill();
     }
-    if (W.hasBedroll) { ctx.fillStyle = "#86efac"; ctx.fillRect(ox + W.bedX * scale - 2, h / 2 - 12, 4, 4); }
-    if (W.droppedPack) { ctx.fillStyle = "#f8fafc"; ctx.fillRect(ox + W.droppedPack.x * scale - 2, h / 2 + 10, 5, 4); ctx.fillStyle = "#111"; ctx.fillRect(ox + W.droppedPack.x * scale - 1, h / 2 + 11, 3, 2); }
+    if (W.hasBedroll) { ctx.fillStyle = "#86efac"; ctx.fillRect(ox + W.bedX * scale - 2, yToMap(W.bedY) - 4, 4, 4); }
+    if (W.droppedPack) { ctx.fillStyle = "#f8fafc"; ctx.fillRect(ox + W.droppedPack.x * scale - 2, yToMap(W.droppedPack.y) + 4, 5, 4); ctx.fillStyle = "#111"; ctx.fillRect(ox + W.droppedPack.x * scale - 1, yToMap(W.droppedPack.y) + 5, 3, 2); }
     if (W.quests && W.quests.active && W.quests.active.x != null) {
       ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(ox + W.quests.active.x * scale, h / 2, 5, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(ox + W.quests.active.x * scale, yToMap(W.quests.active.y || GROUND_Y), 5, 0, Math.PI * 2); ctx.stroke();
     }
     if (W.airdrop && W.airdrop.landed && !W.airdrop.looted) {
-      ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(ox + W.airdrop.x * scale, h / 2 - 6, 3.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(ox + W.airdrop.x * scale, yToMap(W.airdrop.y), 3.4, 0, Math.PI * 2); ctx.fill();
     }
     ctx.fillStyle = "#67e8f9";
-    ctx.beginPath(); ctx.arc(w / 2, h / 2, 3.2, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "#f6d56a"; ctx.beginPath(); ctx.moveTo(w / 2, h / 2); ctx.lineTo(w / 2 + W.facing * 7, h / 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(w / 2, yToMap(W.py), 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#f6d56a"; ctx.beginPath(); ctx.moveTo(w / 2, yToMap(W.py)); ctx.lineTo(w / 2 + W.facing * 7, yToMap(W.py)); ctx.stroke();
     ctx.restore();
   }
 
@@ -10097,41 +10472,45 @@ input[type="text"], select.mc-sel {
       ctx.fillStyle = BIOMES[biomeIdForChunk(cx)].ground;
       ctx.fillRect(ox + cx * CHUNK_W * scale, mid - 46, CHUNK_W * scale + 1, 92);
     }
+    const yToMap = (yy) => mid - 40 + ((clampWalkY(yy, false) - PLAY_MIN_Y) / Math.max(1, PLAY_MAX_Y - PLAY_MIN_Y)) * 80;
     ctx.fillStyle = "rgba(47,49,54,0.95)";
-    ctx.fillRect(0, mid - 8, w, 16);
-    ctx.fillStyle = "#c9a03c"; ctx.fillRect(0, mid - 1, w, 2);
+    ctx.fillRect(0, yToMap((ROAD_TOP + ROAD_BOT) / 2) - 5, w, 10);
+    ctx.fillStyle = "#c9a03c"; ctx.fillRect(0, yToMap((ROAD_TOP + ROAD_BOT) / 2) - 1, w, 2);
+    ctx.fillStyle = "rgba(42,44,49,0.95)";
+    ctx.fillRect(0, yToMap((LOWER_ROAD_TOP + LOWER_ROAD_BOT) / 2) - 5, w, 10);
+    ctx.fillStyle = "#d6d3c4"; ctx.fillRect(0, yToMap((LOWER_ROAD_TOP + LOWER_ROAD_BOT) / 2) - 1, w, 2);
     for (const b of W.buildings) {
-      ctx.fillStyle = b.kind === "trader" ? "#22c55e" : "#f59e0b";
-      ctx.fillRect(ox + b.x * scale, mid - 18, 6, 10);
+      ctx.fillStyle = b.kind === "trader" ? "#22c55e" : (b.farSide ? "#fb923c" : "#f59e0b");
+      ctx.fillRect(ox + b.x * scale, yToMap(poiGroundY(b)) - 10, 6, 10);
       if (b.kind !== "trader" && typeof poiTierOf === "function") {
-        ctx.fillStyle = "#fca5a5"; ctx.font = "8px monospace"; ctx.fillText(String(poiTierOf(b)), ox + b.x * scale, mid - 20);
+        ctx.fillStyle = "#fca5a5"; ctx.font = "8px monospace"; ctx.fillText(String(poiTierOf(b)), ox + b.x * scale, yToMap(poiGroundY(b)) - 12);
       }
     }
     if (W.airdrop && W.airdrop.landed && !W.airdrop.looted) {
-      ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(ox + W.airdrop.x * scale, mid - 8, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(ox + W.airdrop.x * scale, yToMap(W.airdrop.y), 4, 0, Math.PI * 2); ctx.fill();
     }
     for (const s of W.structures) {
       ctx.fillStyle = s.kind === "command_bunker" ? "#38bdf8" : "#94a3b8";
-      ctx.fillRect(ox + s.x * scale, mid + 12, 3, 3);
+      ctx.fillRect(ox + s.x * scale, yToMap(s.y), 3, 3);
     }
     for (const v of W.vehicles || []) {
-      ctx.fillStyle = "#fb7185"; ctx.fillRect(ox + v.x * scale, mid + 18, 4, 4);
+      ctx.fillStyle = "#fb7185"; ctx.fillRect(ox + v.x * scale, yToMap(v.y), 4, 4);
     }
     for (const o of W.oreNodes || []) {
       if (o.mined || !(W.discoveredOres || {})[o.id]) continue;
       ctx.fillStyle = o.kind === "coal" ? "#111827" : o.kind === "iron" ? "#b45309" : o.kind === "copper" ? "#ea580c" : "#9ca3af";
-      ctx.beginPath(); ctx.arc(ox + o.x * scale, mid + 24, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(ox + o.x * scale, yToMap(o.y), 2.2, 0, Math.PI * 2); ctx.fill();
     }
     if (W.droppedPack) { ctx.fillStyle = "#f8fafc"; ctx.fillRect(ox + W.droppedPack.x * scale - 3, mid - 5, 6, 6); ctx.fillStyle = "#111"; ctx.font = "9px monospace"; ctx.fillText("☠", ox + W.droppedPack.x * scale - 4, mid - 8); }
-    if (W.hasBedroll) { ctx.fillStyle = "#86efac"; ctx.fillRect(ox + W.bedX * scale - 2, mid + 8, 5, 5); }
+    if (W.hasBedroll) { ctx.fillStyle = "#86efac"; ctx.fillRect(ox + W.bedX * scale - 2, yToMap(W.bedY), 5, 5); }
     if (W.quests && W.quests.active && W.quests.active.x != null) {
       ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(ox + W.quests.active.x * scale, mid, 7, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(ox + W.quests.active.x * scale, yToMap(W.quests.active.y || GROUND_Y), 7, 0, Math.PI * 2); ctx.stroke();
     }
     for (const z of W.zombies) if (z.bossId) { ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(ox + z.x * scale, mid - 10, 4, 0, Math.PI * 2); ctx.fill(); }
-    if (W.waypoint) { ctx.strokeStyle = "#fde047"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ox + W.waypoint.x * scale, mid, 6, 0, Math.PI * 2); ctx.stroke(); }
-    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ox + W.px * scale, mid, 4, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "#f59e0b"; ctx.beginPath(); ctx.moveTo(ox + W.px * scale, mid); ctx.lineTo(ox + W.px * scale + W.facing * 10, mid); ctx.stroke();
+    if (W.waypoint) { ctx.strokeStyle = "#fde047"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ox + W.waypoint.x * scale, yToMap(W.waypoint.y), 6, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ox + W.px * scale, yToMap(W.py), 4, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#f59e0b"; ctx.beginPath(); ctx.moveTo(ox + W.px * scale, yToMap(W.py)); ctx.lineTo(ox + W.px * scale + W.facing * 10, yToMap(W.py)); ctx.stroke();
     ctx.fillStyle = "#94a3b8"; ctx.font = "12px sans-serif"; ctx.textAlign = "left";
     ctx.fillText("WEST", 12, Math.max(16, mid - 22)); ctx.textAlign = "right"; ctx.fillText("EAST", w - 12, Math.max(16, mid - 22));
     c._map = { scale, ox, oy: mid };
@@ -10825,6 +11204,8 @@ input[type="text"], select.mc-sel {
     W.dewAcc = W.dewAcc || 0;
     W.baconBuff = W.baconBuff || 0;
     W.wildlifeSpawned = W.wildlifeSpawned || {};
+    W.streetProps = W.streetProps || [];
+    W.lowerStreetChunks = W.lowerStreetChunks || {};
     W.plane = W.plane || null;
     W.acidPuddles = W.acidPuddles || [];
     W.decals = W.decals || [];
@@ -11060,7 +11441,7 @@ input[type="text"], select.mc-sel {
     const claimed = Object.keys(W.claimedPois || {});
     for (const id of claimed) {
       const b = W.buildings.find((x) => x.id === id);
-      if (b && Math.abs((b.x + b.w / 2) - W.px) < 900) return { x: b.x + b.w / 2, y: GROUND_Y };
+      if (b && Math.abs((b.x + b.w / 2) - W.px) < 900) return { x: doorWorldX(b), y: poiGroundY(b) + 16 };
     }
     return { x: W.px, y: W.py };
   }
@@ -11270,14 +11651,13 @@ input[type="text"], select.mc-sel {
           a.fleeT = Math.max(0, a.fleeT - dt);
           a.facing = a.x >= W.px ? 1 : -1;
           const spd = a.kind === "deer" ? 150 : 128;
-          a.x += a.facing * spd * dt;
-          a.y = clampWalkY(a.y + ((W.py >= a.y ? -1 : 1) * 30 * dt), false);
+          moveEntityAxis(a, a.facing * spd * dt, (W.py >= a.y ? -1 : 1) * 30 * dt, 9, false);
         }
       } else if (a.kind === "wolf") {
         const hostile = isNight || d < 90;
         if (hostile && d < 280) {
           a.facing = W.px >= a.x ? 1 : -1;
-          if (d > 28) { a.x += a.facing * 120 * dt; a.y += ((W.py - a.y) * 1.4 * dt); a.y = clampWalkY(a.y, false); }
+          if (d > 28) steerToward(a, W.px, W.py, 120, dt, 10, false);
           else if (a.atkCd <= 0) {
             const dmg = Math.max(4, Math.round(10 * (1 - armorStats().armor * 0.06)));
             W.hp -= dmg; W.hitFlash = 0.18; a.atkCd = 1.1;
@@ -11288,7 +11668,7 @@ input[type="text"], select.mc-sel {
       } else if (a.kind === "bear") {
         if (d < 120) {
           a.facing = W.px >= a.x ? 1 : -1;
-          if (d > 32) { a.x += a.facing * 78 * dt; a.y += ((W.py - a.y) * dt); a.y = clampWalkY(a.y, false); }
+          if (d > 32) steerToward(a, W.px, W.py, 78, dt, 12, false);
           else if (a.atkCd <= 0) {
             const dmg = Math.max(6, Math.round(24 * (1 - armorStats().armor * 0.06)));
             W.hp -= dmg; W.hitFlash = 0.22; a.atkCd = 1.35;
@@ -11976,11 +12356,12 @@ input[type="text"], select.mc-sel {
     biomeIdAtWorld, chunkKey, spendStamina, nearbyZombieCount, enterPoi, exitPoi, performInteract, performAttack, craftRecipe,
     nearestLootNode, claimPoi, nearTraderPost, bagSlotCount, totalInvSlots, stackMax, ensureInvSize, makeZombie,
     spawnAirdrop, debugSpawnKind, showCreatureLineup, offerTraderQuests, acceptQuestOffer, addInjury, ensureV10,
-    GROUND_Y, PLAY_MIN_Y, PLAY_MAX_Y, INT_MIN_Y, INT_MAX_Y,
+    GROUND_Y, PLAY_MIN_Y, PLAY_MAX_Y, INT_MIN_Y, INT_MAX_Y, LOWER_ROAD_TOP, LOWER_ROAD_BOT, LOWER_GROUND_Y,
     get sprintToggle() { return sprintToggle; },
     setSprintToggle(v) { sprintToggle = !!v; },
     setHour(h) { if (W) W.hour = h; },
-    CHUNK_W, CHUNK_H, WALK_SPD, SPRINT_MULT
+    CHUNK_W, CHUNK_H, WALK_SPD, SPRINT_MULT,
+    buildingFootprint, pointInAnySolid, nearestWalkable, unstickWorldActors, poiGroundY, inDoorCorridor, tryDoorWalk
   };
 
   // ---------- Main Game Loop & Event Bindings ----------
@@ -12046,10 +12427,11 @@ input[type="text"], select.mc-sel {
       if (len > 0.05) {
         if (mx !== 0) W.facing = mx > 0 ? 1 : -1;
         const inv = len > 1 ? 1 / len : 1;
-        const next = resolveEntityMove(W.px + mx * inv * spd * dt, W.py + my * inv * spd * dt, 11, false);
-        W.px = next.x; W.py = next.y;
+        moveEntityAxis(W, mx * inv * spd * dt, my * inv * spd * dt, rideNow ? 16 : PLAYER_R, false);
         walkPhase += dt * (W.sneaking ? 5 : W.sprinting ? 14 : 8);
       } else walkPhase = 0;
+      if (W.doorLockT > 0) W.doorLockT = Math.max(0, W.doorLockT - dt);
+      tryDoorWalk();
 
       // Chunk streaming & Trade Route quest check
       streamChunks2D();
@@ -12120,9 +12502,7 @@ input[type="text"], select.mc-sel {
         if (d < 90 || ch.fleeT > 0) {
           ch.fleeT = Math.max(0, ch.fleeT - dt);
           ch.facing = ch.x >= W.px ? 1 : -1;
-          ch.x += ch.facing * 110 * dt;
-          ch.y += ((W.py >= ch.y ? -1 : 1) * 40 * dt);
-          ch.y = clampWalkY(ch.y, false);
+          moveEntityAxis(ch, ch.facing * 110 * dt, (W.py >= ch.y ? -1 : 1) * 40 * dt, 8, false);
         }
       }
 
@@ -12262,9 +12642,7 @@ input[type="text"], select.mc-sel {
             const ddx = tx - z.x, ddy = ty - z.y, dd = Math.hypot(ddx, ddy) || 1;
             if (dd > 22) {
               const zSpd = (isNight || isBM ? 96 : 40);
-              z.x += (ddx / dd) * zSpd * dt;
-              z.y += (ddy / dd) * zSpd * dt;
-              z.y = clampWalkY(z.y, false);
+              steerToward(z, tx, ty, zSpd, dt, 11, true);
             }
           }
           bashClosedPoiDoor(z, isNight, isBM);
@@ -12310,8 +12688,7 @@ input[type="text"], select.mc-sel {
             const spdMul = (z.slowT || 0) > 0 ? 0.5 : 1;
             z.slowT = Math.max(0, (z.slowT || 0) - dt);
             const ddx = tgt.x - z.x, ddy = tgt.y - z.y, dd = Math.hypot(ddx, ddy) || 1;
-            const next = resolveEntityMove(z.x + (ddx / dd) * zSpd * spdMul * dt, z.y + (ddy / dd) * zSpd * spdMul * dt, 11, true);
-            z.x = next.x; z.y = next.y;
+            steerToward(z, tgt.x, tgt.y, zSpd * spdMul, dt, 11, true);
           }
           if (dist < 36 && z.atkCd <= 0) {
             const raw = (z.kind === "boss" ? 34 : z.kind === "tank" ? 24 : 14) * (z.enraged ? 1.3 : 1) * (W.settings.diff || 1);
@@ -12379,6 +12756,11 @@ input[type="text"], select.mc-sel {
       for (const r of W.rocks) if (!r.taken && inView(r.x, r.y, 40)) drawList.push({ y: r.y - 0.4, draw: () => drawRock(ctx, r) });
       for (const k of W.sticks) if (!k.taken && inView(k.x, k.y, 40)) drawList.push({ y: k.y - 0.3, draw: () => drawStick(ctx, k) });
       for (const t of W.trees) if (inView(t.x, t.y, 80)) drawList.push({ y: t.y, draw: () => drawTree(ctx, t, Math.abs(W.px - t.x) < 110) });
+      for (const p of W.streetProps || []) if (inView(p.x, p.y, 40)) drawList.push({ y: p.y, draw: () => drawStreetProp(ctx, p) });
+      for (const b of W.buildings) {
+        if (b.x + b.w < camX + VL - 60 || b.x > camX + VL + VW + 60) continue;
+        drawList.push({ y: poiGroundY(b), draw: () => drawBuildingExterior(ctx, b, isNight) });
+      }
     }
     for (const n of W.lootNodes) {
       if (W.lineupMode) continue;
@@ -12409,12 +12791,6 @@ input[type="text"], select.mc-sel {
     if (!W.lineupMode) drawList.push({ y: W.py, draw: () => drawSurvivor(ctx, W.px, W.py, W.facing, W.appearance, W.inv, W.swingAnim, W.ridingVehicle, W.hitFlash, walkPhase, currentWeapon().id, W.sneaking) });
     drawList.sort((a, b) => a.y - b.y);
     for (const d of drawList) d.draw();
-
-    // 4. Building Exterior Roofs / Facades (cut away smoothly when inside!)
-    if (!inside && !W.lineupMode) for (const b of W.buildings) {
-      if (b.x + b.w < camX + VL - 60 || b.x > camX + VL + VW + 60) continue;
-      drawBuildingExterior(ctx, b, isNight);
-    }
 
     // 5. Live Grid-Snapped Build Highlight Ghost Preview!
     drawBooms(ctx);
