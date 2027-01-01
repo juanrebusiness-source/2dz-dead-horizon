@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>2DZ: Dead Horizon v9</title>
+<title>2DZ: Dead Horizon v10</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="./favicon.svg" />
 <link rel="manifest" href="./manifest.json" />
@@ -1998,6 +1998,25 @@ input[type="text"], select.mc-sel {
 }
 
 /* ===== v9 UI cleanup: calm landscape HUD, readable panels, title fit ===== */
+
+.bm-count { font-size: 10px; color: #f6d56a; letter-spacing: 0.2px; }
+.bm-count.tonight { color: #f87171; }
+.bm-count.hidden { display: none !important; }
+#injIcons { display: flex; gap: 3px; align-items: center; }
+.inj-ico { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 4px; background: rgba(0,0,0,0.62); border: 1px solid #7f1d1d; font-size: 10px; line-height: 16px; }
+#heatPip { display: none; font-size: 9px; color: #fb923c; border: 1px solid #9a3412; background: rgba(0,0,0,0.55); padding: 0 5px; height: 16px; line-height: 16px; border-radius: 4px; }
+#heatPip:not(.hidden) { display: inline-block; }
+.quest-offer { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; }
+.quest-offer .mc-btn { text-align: left; min-height: 24px; font-size: 11px; padding: 2px 8px; }
+@media (orientation: landscape) and (max-height: 320px) {
+  .quest-offer .mc-btn { min-height: 26px; font-size: 11px; }
+  .quest-card { font-size: 11px; }
+}
+@media (orientation: landscape) and (max-height: 280px) {
+  .bm-count { font-size: 9px; }
+  .inj-ico { min-width: 14px; height: 14px; font-size: 9px; line-height: 14px; }
+}
+
 .ver-chip {
   display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px;
   background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid rgba(245,158,11,0.45);
@@ -2052,13 +2071,16 @@ input[type="text"], select.mc-sel {
 
 @media (orientation: landscape) and (max-height: 480px) {
   #mmCluster {
-    width: auto; max-width: 210px; gap: 5px;
+    width: auto; max-width: 196px; gap: 4px;
     top: calc(4px + var(--safe-t)); left: calc(4px + var(--safe-l));
   }
   #minimap { width: 64px; height: 64px; }
-  #mmSideBtns { left: 70px; top: 0; gap: 6px; }
-  #mmUnder { gap: 6px; flex-wrap: nowrap; }
-  #mmCluster { max-width: 220px; }
+  #mmSideBtns { left: 70px; top: 0; gap: 5px; }
+  #mmUnder { gap: 4px; flex-wrap: nowrap; }
+  #mmCluster { max-width: 196px; }
+  .mm-round, .rm-btn { width: 22px !important; height: 22px !important; font-size: 11px !important; line-height: 22px !important; }
+  .mm-pill { height: 20px !important; min-width: 0 !important; font-size: 10px !important; padding: 0 7px !important; }
+  #dukeChip { height: 20px !important; min-width: 40px !important; font-size: 10px !important; }
   #questTrack { max-width: 200px; height: 18px; line-height: 18px; font-size: 10px; }
   #statusStrip {
     right: calc(50px + var(--safe-r));
@@ -2089,6 +2111,8 @@ input[type="text"], select.mc-sel {
   }
   #waypointHud { top: calc(6px + var(--safe-t)); height: 24px !important; max-height: 24px !important; }
   #stealthBadge { top: calc(118px + var(--safe-t)); }
+  #heatPip { position: fixed; left: calc(8px + var(--safe-l)); top: calc(118px + var(--safe-t)); z-index: 12; }
+  #injIcons { position: fixed; right: calc(50px + var(--safe-r)); top: calc(36px + var(--safe-t)); z-index: 12; }
   #effects { top: calc(52px + var(--safe-t)); right: calc(50px + var(--safe-r)); }
   #hud #promptEl { top: 42% !important; bottom: auto !important; }
   #hud #searchBar, #hud #buildBar { bottom: auto !important; }
@@ -2134,9 +2158,17 @@ input[type="text"], select.mc-sel {
   .mc-win { height: 90% !important; }
 }
 
+@media (orientation: landscape) and (max-height: 320px) {
+  .mc-tab { min-height: 28px !important; padding: 3px 8px !important; }
+  .more-pills { margin-bottom: 3px; }
+  .more-pills .cat-pill, .more-pills .mc-btn { min-height: 26px !important; padding: 2px 8px !important; }
+  .quest-card .panel-header, .more-body > .panel-header { display: none; }
+  .quest-adopt { display: none !important; }
+}
 @media (orientation: landscape) and (max-height: 280px) {
   #minimap { width: 56px; height: 56px; }
-  #mmSideBtns { left: 62px; }
+  #mmSideBtns { left: 62px; top: 0; gap: 4px; }
+  #mmCluster { max-width: 188px; }
   #creatorScreen .doll-window { max-height: 36px !important; }
   #creatorScreen .sandbox-grid { grid-template-columns: repeat(4, 1fr); }
   #creatorScreen .creator-right > div > .opt-label { display: none; }
@@ -2192,8 +2224,8 @@ input[type="text"], select.mc-sel {
   <canvas id="titleBg" width="900" height="520"></canvas>
   <div class="title-box">
     <div class="title-banner">
-      <div class="mc-logo">2DZ: <span>DEAD HORIZON</span> <span class="ver-chip">v9</span></div>
-      <div class="mc-sub">Open 2D Survival · Vehicles · Companions · Weapon Mods · Blood Moon Bosses</div>
+      <div class="mc-logo">2DZ: <span>DEAD HORIZON</span> <span class="ver-chip">v10</span></div>
+      <div class="mc-sub">Open 2D Survival · Blood Moon Hordes · Traders · Farming · Wildlife</div>
     </div>
     <div class="creator-grid">
       <div class="mc-panel creator-left">
@@ -2276,6 +2308,7 @@ input[type="text"], select.mc-sel {
       <div class="st-line">
         <span id="hudDay">Day 1</span>
         <span id="hudClock">☀ 08:00</span>
+        <span id="hudBM" class="bm-count">BM 6d</span>
         <span id="hudCycle" class="cyc-day hidden">WALKERS</span>
         <span id="hudKills" class="hidden">Kills 0</span>
         <button id="btnSpeed" class="mc-btn pe hidden">1x</button>
@@ -2299,6 +2332,8 @@ input[type="text"], select.mc-sel {
       <button class="rm-btn hidden" id="btnMap" title="World Map (M)">MAP</button>
     </div>
     <div id="stealthBadge" class="hidden-st hidden">👁 HIDDEN</div>
+    <div id="heatPip" class="hidden">HEAT</div>
+    <div id="injIcons"></div>
     <div id="waypointHud"></div>
     <div id="fuelHud"></div>
     <div id="effects"></div>
@@ -2408,7 +2443,7 @@ input[type="text"], select.mc-sel {
   };
 
   const TRADERS = {
-    rekt: { id:"rekt", name:"Trader Rekt", biome:"pine_forest",  spec:"Food, Seeds & Farming",  greeting:"Get your supplies and get off my lawn!", stock:[["canned_beans",22],["boiled_water",18],["tree_seed",15],["bandage",24],["nails",8],["stone_axe",45],["mag_melee",75]] },
+    rekt: { id:"rekt", name:"Trader Rekt", biome:"pine_forest",  spec:"Food, Seeds & Farming",  greeting:"Get your supplies and get off my lawn!", stock:[["canned_beans",22],["boiled_water",18],["tree_seed",15],["corn_seed",12],["potato_seed",12],["bandage",24],["nails",8],["stone_axe",45],["stone_shovel",28],["mag_melee",75]] },
     jen:  { id:"jen",  name:"Trader Jen",  biome:"burnt_forest", spec:"Meds, Smoothies & Mags", greeting:"Stay patched up out there, survivor.",    stock:[["medkit",65],["antibiotics",60],["bandage",22],["warm_smoothie",35],["cool_smoothie",35],["rad_smoothie",45],["mag_med",80],["mag_forge",85]] },
     bob:  { id:"bob",  name:"Trader Bob",  biome:"desert",       spec:"Tools, Parts & Vehicles",greeting:"Need parts for a ride? I got ya covered!",stock:[["forged_iron",26],["battery",55],["nails",8],["scrap",10],["cool_smoothie",32],["mag_tech",90],["mag_forge",85],["bicycle",240],["minibike",520],["motorcycle",860],["gas_can",45],["silencer_mod",180],["ext_mag_mod",160],["red_dot_mod",170]] },
     hugh: { id:"hugh", name:"Trader Hugh", biome:"snow",         spec:"Weapons & Ammo",         greeting:"Keep your powder dry in this freeze.",    stock:[["ammo_9mm",4],["ammo_shell",7],["ammo_rifle",9],["arrow",3],["pistol",150],["shotgun",240],["warm_smoothie",32],["mag_firearm",95]] },
@@ -2445,9 +2480,10 @@ input[type="text"], select.mc-sel {
     stone_pickaxe:{ id:"stone_pickaxe",name:"Stone Pickaxe", kind:"melee", dmg:18, range:54, stamina:16, cooldown:0.88, color:"#9ea6b2", chop:0.7, mine:2.2, comic:"CLINK!", mag:null },
     iron_pickaxe:{ id:"iron_pickaxe", name:"Iron Pickaxe",  kind:"melee",  dmg:26, range:56,  stamina:23, cooldown:0.82, color:"#cbd5e1", chop:0.9, mine:3.2, comic:"CLANG!", mag:"mag_forge" },
     fire_axe:    { id:"fire_axe",    name:"Fire Axe",      kind:"melee",  dmg:38, range:62,  stamina:16, cooldown:0.90, color:"#b91c1c", chop:2.6, mine:1.1, comic:"CHOP!", mag:"mag_forge" },
-    steel_pickaxe:{ id:"steel_pickaxe",name:"Steel Pickaxe",kind:"melee", dmg:32, range:58,  stamina:20, cooldown:0.78, color:"#94a3b8", chop:1.1, mine:4.0, comic:"CLANG!", mag:"mag_forge" }
+    steel_pickaxe:{ id:"steel_pickaxe",name:"Steel Pickaxe",kind:"melee", dmg:32, range:58,  stamina:20, cooldown:0.78, color:"#94a3b8", chop:1.1, mine:4.0, comic:"CLANG!", mag:"mag_forge" },
+    stone_shovel:{ id:"stone_shovel", name:"Stone Shovel", kind:"melee", dmg:16, range:52, stamina:10, cooldown:0.9, color:"#9ea6b2", chop:0.5, comic:"DIG!", mag:null }
   };
-  const WEAPON_ORDER = ["stone_axe","stone_pickaxe","iron_pickaxe","fire_axe","steel_pickaxe","club","bone_knife","stone_spear","bow","pipe","bat","sledgehammer","katana","chainsaw","pistol","shotgun","rifle"];
+  const WEAPON_ORDER = ["stone_axe","stone_pickaxe","iron_pickaxe","fire_axe","steel_pickaxe","stone_shovel","club","bone_knife","stone_spear","bow","pipe","bat","sledgehammer","katana","chainsaw","pistol","shotgun","rifle"];
 
   const ITEMS = {
     wood:         { name:"Wood",         short:"Wood",      cat:"resource", stack:100, color:"#8b5e34", desc:"Lumber from chopping trees. Core building & crafting material." },
@@ -2530,7 +2566,33 @@ input[type="text"], select.mc-sel {
     silencer_mod: { name:"Silencer",      short:"Silencer",  cat:"mod",   stack:5, color:"#64748b", desc:"Gun mod: quieter shots and smaller zombie aggro radius." },
     ext_mag_mod:  { name:"Extended Mag",  short:"Ext Mag",   cat:"mod",   stack:5, color:"#eab308", desc:"Gun mod: +50% ammo efficiency (every other shot is free)." },
     red_dot_mod:  { name:"Red-Dot Scope", short:"Red-Dot",   cat:"mod",   stack:5, color:"#ef4444", desc:"Ranged mod: +range and +crit chance." },
-    flaming_mod:  { name:"Flaming Mod",   short:"Flame",     cat:"mod",   stack:5, color:"#f97316", desc:"Melee mod: burn damage over time and fire sparks." }
+    flaming_mod:  { name:"Flaming Mod",   short:"Flame",     cat:"mod",   stack:5, color:"#f97316", desc:"Melee mod: burn damage over time and fire sparks." },
+    stone_shovel: { name:"Stone Shovel",  short:"Shovel",    cat:"weapon", stack:1, color:"#9ea6b2", desc:"Hand-crafted shovel. Hold it and dig inside a Buried Supplies search circle." },
+    corn:         { name:"Corn",          short:"Corn",      cat:"food",   stack:40, color:"#eab308", desc:"Farm crop. Cook Cornbread or Meat Stew at a Campfire." },
+    potato:       { name:"Potato",        short:"Potato",    cat:"food",   stack:40, color:"#a3844a", desc:"Farm crop. Used in Meat Stew." },
+    yucca:        { name:"Yucca Fruit",   short:"Yucca",     cat:"food",   stack:40, color:"#67e8f9", desc:"Desert crop. Juice it or eat raw." },
+    goldenrod:    { name:"Goldenrod",     short:"Goldenrod", cat:"food",   stack:40, color:"#facc15", desc:"Pine and Burnt Forest flower. Brew Goldenrod Tea for Dysentery." },
+    aloe:         { name:"Aloe",          short:"Aloe",      cat:"food",   stack:40, color:"#4ade80", desc:"Desert plant. Craft Aloe Cream for abrasions." },
+    corn_seed:    { name:"Corn Seed",     short:"Corn Seed", cat:"cropseed", stack:40, color:"#eab308", desc:"Plant on a Farm Plot. Matures in 2 days." },
+    potato_seed:  { name:"Potato Seed",   short:"Pot Seed",  cat:"cropseed", stack:40, color:"#a3844a", desc:"Plant on a Farm Plot. Matures in 2 days." },
+    yucca_seed:   { name:"Yucca Seed",    short:"Yuc Seed",  cat:"cropseed", stack:40, color:"#67e8f9", desc:"Plant on a Farm Plot. Best in the Desert." },
+    goldenrod_seed:{ name:"Goldenrod Seed",short:"Gold Seed",cat:"cropseed", stack:40, color:"#facc15", desc:"Plant on a Farm Plot. Best in Pine or Burnt Forest." },
+    meat_stew:    { name:"Meat Stew",     short:"Stew",      cat:"food",   stack:10, color:"#b45309", desc:"+60 Hunger, +20 Thirst, +20 HP." },
+    cornbread:    { name:"Cornbread",     short:"Cornbread", cat:"food",   stack:10, color:"#d97706", desc:"+35 Hunger." },
+    bacon_eggs:   { name:"Bacon and Eggs",short:"BaconEgg",  cat:"food",   stack:10, color:"#fef3c7", desc:"+45 Hunger and +10 max stamina for 5 min." },
+    goldenrod_tea:{ name:"Goldenrod Tea", short:"Gold Tea",  cat:"med",    stack:10, color:"#eab308", desc:"Cures Dysentery and restores +20 Thirst." },
+    yucca_juice:  { name:"Yucca Juice",   short:"Yuc Juice", cat:"water",  stack:10, color:"#22d3ee", desc:"+40 Thirst." },
+    splint:       { name:"Splint",        short:"Splint",    cat:"med",    stack:10, color:"#d6c7a1", desc:"Treats a Sprained Leg." },
+    plaster_cast: { name:"Plaster Cast",  short:"Cast",      cat:"med",    stack:5,  color:"#e5e7eb", desc:"Treats a Broken Leg. Halves remaining time and restores sprint." },
+    aloe_cream:   { name:"Aloe Cream",    short:"Aloe Crm",  cat:"med",    stack:10, color:"#86efac", desc:"Treats Abrasions and heals a little HP." },
+    sand:         { name:"Sand",          short:"Sand",      cat:"resource",stack:100,color:"#d6c08a", desc:"Scooped from Desert and roadside rocks. Used in Concrete Mix." },
+    concrete_mix: { name:"Concrete Mix",  short:"Con Mix",   cat:"resource",stack:50, color:"#9ca3af", desc:"Made at a Cement Mixer. Upgrades Cobble to Concrete." },
+    water_filter: { name:"Water Filter",  short:"Filter",    cat:"resource",stack:5,  color:"#38bdf8", desc:"Install on a Dew Collector to produce clean water." },
+    farm_plot:    { name:"Farm Plot",     short:"Plot",      cat:"station", stack:10, color:"#5a3b22", desc:"Use to place. Plant crop seeds and harvest in 2 days." },
+    dew_collector:{ name:"Dew Collector", short:"Dew",       cat:"station", stack:5,  color:"#64748b", desc:"Use to place. Collects Murky Water over time." },
+    cement_mixer: { name:"Cement Mixer",  short:"Mixer",     cat:"station", stack:5,  color:"#9ca3af", desc:"Use to place. Mixes Concrete Mix for concrete upgrades." },
+    barbed_wire:  { name:"Barbed Wire",   short:"Barbed",    cat:"station", stack:20, color:"#9ca3af", desc:"Use to place. Slows zombies and deals damage." },
+    dart_trap:    { name:"Dart Trap",     short:"Dart",      cat:"station", stack:10, color:"#38bdf8", desc:"Use to place. Powered trap that fires darts down its lane." }
   };
   const WEAPON_MODS = {
     silencer_mod: { guns:true, melee:false },
@@ -2600,7 +2662,23 @@ input[type="text"], select.mc-sel {
     { id:"r_powder",    out:"gunpowder",   qty:5, cat:"materials",station:"chem", cost:[["stone",4],["wood",2]], mag:null, desc:"Synthesize 5 Gunpowder for ammunition." },
     { id:"r_medkit",    out:"medkit",      qty:1, cat:"meds",   station:"chem", cost:[["bandage",2],["antibiotics",1],["cloth",2]], mag:{id:"mag_med",lvl:2}, desc:"Full First Aid Kit (+80 HP, cures bleed & infection)." },
     { id:"r_antibio",   out:"antibiotics", qty:1, cat:"meds",   station:"chem", cost:[["boiled_water",1],["plant_fiber",6],["cloth",1]], mag:{id:"mag_med",lvl:1}, desc:"Brew Antibiotics (-60% Infection)." },
-    { id:"r_rad_sm",    out:"rad_smoothie",qty:1, cat:"meds",   station:"chem", cost:[["boiled_water",1],["antibiotics",1]], mag:{id:"mag_med",lvl:2}, desc:"Wasteland Rad-Away Tonic (blocks Radiation hazard)." }
+    { id:"r_rad_sm",    out:"rad_smoothie",qty:1, cat:"meds",   station:"chem", cost:[["boiled_water",1],["antibiotics",1]], mag:{id:"mag_med",lvl:2}, desc:"Wasteland Rad-Away Tonic (blocks Radiation hazard)." },
+    { id:"r_shovel",    out:"stone_shovel", qty:1, cat:"tools", station:"hand", cost:[["wood",3],["stone",2]], mag:null, minLevel:1, desc:"Stone Shovel for Buried Supplies quests." },
+    { id:"r_splint",    out:"splint", qty:1, cat:"meds", station:"hand", cost:[["stick",2],["cloth",1]], mag:null, minLevel:1, desc:"Splint for a sprained leg." },
+    { id:"r_cast",      out:"plaster_cast", qty:1, cat:"meds", station:"campfire", cost:[["cloth",2],["stone",2],["boiled_water",1]], mag:null, minLevel:1, desc:"Plaster Cast for a broken leg." },
+    { id:"r_aloe",      out:"aloe_cream", qty:1, cat:"meds", station:"hand", cost:[["aloe",2],["cloth",1]], mag:null, minLevel:1, desc:"Aloe Cream for abrasions." },
+    { id:"r_gtea",      out:"goldenrod_tea", qty:1, cat:"meds", station:"campfire", cost:[["boiled_water",1],["goldenrod",2]], mag:null, minLevel:1, desc:"Goldenrod Tea cures Dysentery." },
+    { id:"r_stew",      out:"meat_stew", qty:1, cat:"meds", station:"campfire", cost:[["boiled_water",1],["cooked_meat",1],["potato",1],["corn",1]], mag:null, minLevel:1, desc:"Hearty Meat Stew." },
+    { id:"r_cornbread", out:"cornbread", qty:1, cat:"meds", station:"campfire", cost:[["corn",2],["boiled_water",1]], mag:null, minLevel:1, desc:"Simple Cornbread." },
+    { id:"r_bacon",     out:"bacon_eggs", qty:1, cat:"meds", station:"campfire", cost:[["cooked_meat",1],["egg",2]], mag:null, minLevel:1, desc:"Bacon and Eggs." },
+    { id:"r_yjuice",    out:"yucca_juice", qty:1, cat:"meds", station:"campfire", cost:[["yucca",2],["boiled_water",1]], mag:null, minLevel:1, desc:"Yucca Juice." },
+    { id:"r_plot",      out:"farm_plot", qty:1, cat:"stations", station:"hand", cost:[["wood",4],["plant_fiber",4]], mag:null, minLevel:1, desc:"Farm Plot for crops." },
+    { id:"r_dew",       out:"dew_collector", qty:1, cat:"stations", station:"hand", cost:[["scrap",6],["wood",2],["cloth",2]], mag:null, minLevel:1, desc:"Dew Collector for renewable water." },
+    { id:"r_filter",    out:"water_filter", qty:1, cat:"stations", station:"hand", cost:[["cloth",4],["coal",2],["scrap",1]], mag:null, minLevel:1, desc:"Water Filter for the Dew Collector." },
+    { id:"r_mixer",     out:"cement_mixer", qty:1, cat:"stations", station:"workbench", cost:[["scrap",8],["stone",4],["battery",1]], mag:null, minLevel:4, desc:"Cement Mixer for Concrete Mix." },
+    { id:"r_cmix",      out:"concrete_mix", qty:2, cat:"materials", station:"mixer", cost:[["stone",4],["sand",2]], mag:null, minLevel:4, desc:"Concrete Mix for concrete upgrades." },
+    { id:"r_barbed",    out:"barbed_wire", qty:1, cat:"stations", station:"hand", cost:[["scrap",3],["wood",1]], mag:null, minLevel:1, desc:"Barbed Wire trap." },
+    { id:"r_dart",      out:"dart_trap", qty:1, cat:"stations", station:"workbench", cost:[["scrap",6],["forged_iron",2],["battery",1]], mag:{id:"mag_tech",lvl:1}, minLevel:8, desc:"Powered Dart Trap." }
   ];
 
   const STRUCTURES = {
@@ -2608,9 +2686,9 @@ input[type="text"], select.mc-sel {
     cobble_floor: { id:"cobble_floor", name:"Cobblestone Floor",    cat:"walls",    hp:280, cost:[["stone",4]], solid:false, isFloor:true, shootThrough:true, upgradeTo:null, tier:"Cobble", color:"#7e8590", desc:"Heavy stone flagstone floor tile for fortified bases." },
     wood_frame:   { id:"wood_frame",   name:"Wood Frame",           cat:"walls",    hp:80,  cost:[["wood",2]], solid:true,  shootThrough:false, upgradeTo:"wood_wall", upgradeCost:[["wood",3],["nails",2]], tier:"Starter", color:"#b08450", desc:"Cheap starter building block. Upgrade to Reinforced Wood -> Cobble -> Concrete -> Steel!" },
     wood_wall:    { id:"wood_wall",    name:"Reinforced Wood Wall", cat:"walls",    hp:220, cost:[["wood",5],["nails",2]], solid:true, shootThrough:false, upgradeTo:"cobble_wall", upgradeCost:[["stone",4],["wood",2]], tier:"Wood", color:"#865931", desc:"Solid timber wall. Blocks zombies and protects your mini base." },
-    cobble_wall:  { id:"cobble_wall",  name:"Cobblestone Wall",     cat:"walls",    hp:420, cost:[["stone",6],["wood",2]], solid:true, shootThrough:false, upgradeTo:"concrete_wall", upgradeCost:[["stone",6],["scrap",3]], tier:"Cobble", color:"#7c838d", desc:"Thick mortared stone wall. Great early Blood Moon defense." },
-    brick_wall:   { id:"brick_wall",   name:"Brick Wall",           cat:"walls",    hp:520, cost:[["stone",8],["plant_fiber",2]], solid:true, shootThrough:false, upgradeTo:"concrete_wall", upgradeCost:[["stone",5],["scrap",3]], tier:"Brick", color:"#9c4a3b", desc:"Classic dark-comic red brick wall with strong durability." },
-    concrete_wall:{ id:"concrete_wall",name:"Concrete Wall",        cat:"walls",    hp:850, cost:[["stone",6],["scrap",4]], solid:true, shootThrough:false, upgradeTo:"steel_wall", upgradeCost:[["forged_iron",6],["scrap",4]], tier:"Concrete", color:"#9ca3af", mag:{id:"mag_forge",lvl:1}, desc:"Poured reinforced concrete wall. Resists Blood Moon hordes." },
+    cobble_wall:  { id:"cobble_wall",  name:"Cobblestone Wall",     cat:"walls",    hp:420, cost:[["stone",6],["wood",2]], solid:true, shootThrough:false, upgradeTo:"concrete_wall", upgradeCost:[["concrete_mix",4]], tier:"Cobble", color:"#7c838d", desc:"Thick mortared stone wall. Upgrade with Concrete Mix from a Cement Mixer." },
+    brick_wall:   { id:"brick_wall",   name:"Brick Wall",           cat:"walls",    hp:520, cost:[["stone",8],["plant_fiber",2]], solid:true, shootThrough:false, upgradeTo:"concrete_wall", upgradeCost:[["concrete_mix",3]], tier:"Brick", color:"#9c4a3b", desc:"Classic dark-comic red brick wall with strong durability." },
+    concrete_wall:{ id:"concrete_wall",name:"Concrete Wall",        cat:"walls",    hp:850, cost:[["concrete_mix",4],["scrap",2]], solid:true, shootThrough:false, upgradeTo:"steel_wall", upgradeCost:[["forged_iron",6],["scrap",4]], tier:"Concrete", color:"#9ca3af", mag:{id:"mag_forge",lvl:1}, desc:"Poured reinforced concrete wall. Needs Concrete Mix." },
     steel_wall:   { id:"steel_wall",   name:"Steel Wall",           cat:"walls",    hp:1600,cost:[["forged_iron",6],["scrap",4]], solid:true, shootThrough:false, upgradeTo:null, tier:"Steel", color:"#475569", mag:{id:"mag_forge",lvl:3}, desc:"Top-tier riveted steel bunker wall. Nearly indestructible." },
     iron_bars:    { id:"iron_bars",    name:"Iron Bars",            cat:"walls",    hp:300, cost:[["scrap",4]], solid:true, shootThrough:true, upgradeTo:null, tier:"Tactical", color:"#525a66", desc:"Blocks zombies completely while letting you shoot guns & bows right through!" },
     sandbag:      { id:"sandbag",      name:"Sandbag Barrier",      cat:"walls",    hp:260, cost:[["plant_fiber",4],["stone",4]], solid:true, shootThrough:true, upgradeTo:null, tier:"Cover", color:"#b39b6d", desc:"Low military cover. Shoot over it while blocking walkers." },
@@ -2645,7 +2723,12 @@ input[type="text"], select.mc-sel {
     workbench:    { id:"workbench",    name:"Workbench",            cat:"stations", hp:260, cost:[["wood",10],["scrap",8],["nails",4]], solid:false, shootThrough:true, stationKey:"workbench", upgradeTo:null, tier:"Station", color:"#b45309", desc:"Unlocks firearms, ammo pressing, Riot Armor & Vehicles." },
     chem_station: { id:"chem_station", name:"Chemistry Station",    cat:"stations", hp:240, cost:[["scrap",8],["forged_iron",4],["battery",2]], solid:false, shootThrough:true, stationKey:"chem", upgradeTo:null, tier:"Station", color:"#10b981", mag:{id:"mag_med",lvl:1}, desc:"Unlocks Gunpowder, Antibiotics, Medkits, Rad Tonic & Hazmat Suit." },
     generator:    { id:"generator",    name:"Generator Bank",       cat:"stations", hp:280, cost:[["scrap",8],["forged_iron",4],["battery",2]], solid:false, shootThrough:true, upgradeTo:null, tier:"Power", color:"#eab308", mag:{id:"mag_tech",lvl:1}, desc:"Powers nearby Electric Fences, Blade Traps, Turrets & Worklights (240px radius)." },
-    chicken_coop: { id:"chicken_coop", name:"Chicken Coop",         cat:"stations", hp:160, cost:[["wood",8],["plant_fiber",4],["nails",2]], solid:false, shootThrough:true, upgradeTo:null, tier:"Farm", color:"#d97706", desc:"Periodically produces fresh Eggs & Feathers for food and arrows!" }
+    chicken_coop: { id:"chicken_coop", name:"Chicken Coop",         cat:"stations", hp:160, cost:[["wood",8],["plant_fiber",4],["nails",2]], solid:false, shootThrough:true, upgradeTo:null, tier:"Farm", color:"#d97706", desc:"Periodically produces fresh Eggs & Feathers for food and arrows!" },
+    farm_plot:    { id:"farm_plot",    name:"Farm Plot",            cat:"stations", hp:80,  cost:[["wood",4],["plant_fiber",4]], solid:false, shootThrough:true, upgradeTo:null, tier:"Farm", color:"#5a3b22", desc:"Plant Corn, Potato, Yucca or Goldenrod. Harvest after 2 days." },
+    dew_collector:{ id:"dew_collector",name:"Dew Collector",        cat:"stations", hp:140, cost:[["scrap",6],["wood",2],["cloth",2]], solid:false, shootThrough:true, upgradeTo:null, tier:"Farm", color:"#64748b", desc:"Collects 1 water every 6 hours, max 3. Filter makes clean water." },
+    cement_mixer: { id:"cement_mixer", name:"Cement Mixer",         cat:"stations", hp:220, cost:[["scrap",8],["stone",4],["battery",1]], solid:false, shootThrough:true, stationKey:"mixer", upgradeTo:null, tier:"Station", color:"#9ca3af", desc:"Mixes Concrete Mix from Stone and Sand." },
+    barbed_wire:  { id:"barbed_wire",  name:"Barbed Wire",          cat:"traps",    hp:90,  cost:[["scrap",3],["wood",1]], solid:false, shootThrough:true, upgradeTo:null, tier:"Trap", color:"#9ca3af", desc:"Slows zombies 50% and deals 6 damage per second." },
+    dart_trap:    { id:"dart_trap",    name:"Dart Trap",            cat:"traps",    hp:180, cost:[["scrap",6],["forged_iron",2],["battery",1]], solid:false, shootThrough:true, powered:true, upgradeTo:null, tier:"Powered", color:"#38bdf8", mag:{id:"mag_tech",lvl:1}, desc:"Powered trap. Fires a dart every 1.2s at the nearest zombie in its lane." }
   };
   const STRUCTURE_ORDER = Object.keys(STRUCTURES);
 
@@ -2712,7 +2795,7 @@ input[type="text"], select.mc-sel {
   const LOOT_TABLES = {
     "Kitchen Fridge":      [["canned_beans",1,2,0.55],["boiled_water",1,2,0.55],["dirty_water",1,2,0.45],["raw_meat",1,2,0.35],["egg",1,3,0.4]],
     "Wall Cabinets":       [["canned_beans",1,2,0.5],["cloth",2,4,0.5],["wood",2,5,0.45],["dirty_water",1,2,0.4],["jerky",1,2,0.35]],
-    "Pantry Shelf":        [["canned_beans",1,2,0.6],["jerky",1,2,0.5],["boiled_water",1,2,0.45],["egg",1,2,0.35],["tree_seed",1,2,0.35]],
+    "Pantry Shelf":        [["canned_beans",1,2,0.6],["jerky",1,2,0.5],["boiled_water",1,2,0.45],["egg",1,2,0.35],["tree_seed",1,2,0.35],["corn_seed",1,1,0.28],["potato_seed",1,1,0.25]],
     "Drink Cooler":        [["boiled_water",1,2,0.65],["dirty_water",1,2,0.45],["cool_smoothie",1,1,0.25],["canned_beans",1,1,0.3]],
     "Snack Shelf":         [["jerky",1,2,0.65],["canned_beans",1,2,0.5],["boiled_water",1,1,0.4],["cloth",1,3,0.3]],
     "Medicine Cabinet":    [["bandage",1,3,0.75],["painkillers",1,2,0.55],["antibiotics",1,1,0.45],["medkit",1,1,0.32],["mag_med",1,1,0.35]],
@@ -2726,7 +2809,7 @@ input[type="text"], select.mc-sel {
     "Supply Crate":        [["wood",4,9,0.65],["scrap",3,7,0.6],["nails",3,8,0.55],["forged_iron",1,3,0.35],["cloth",2,5,0.5],["battery",1,1,0.25]],
     "Locker":              [["cloth",2,5,0.55],["leather",2,4,0.45],["cap",1,1,0.2],["bike_helmet",1,1,0.22],["leather_vest",1,1,0.2],["winter_coat",1,1,0.16],["bat",1,1,0.18]],
     "Dresser":             [["cloth",2,5,0.65],["leather",1,3,0.45],["cap",1,1,0.22],["bandage",1,2,0.4],["winter_coat",1,1,0.18]],
-    "Seed Crate":          [["tree_seed",2,4,0.75],["plant_fiber",4,8,0.7],["wood",3,6,0.55],["feather",2,5,0.5],["egg",1,3,0.45]],
+    "Seed Crate":          [["tree_seed",2,4,0.75],["plant_fiber",4,8,0.7],["wood",3,6,0.55],["feather",2,5,0.5],["egg",1,3,0.45],["corn_seed",1,2,0.45],["potato_seed",1,2,0.4]],
     "Military Footlocker": [["riot_helmet",1,1,0.28],["riot_vest",1,1,0.26],["hazmat_suit",1,1,0.22],["military_armor",1,1,0.16],["pistol",1,1,0.22],["shotgun",1,1,0.16],["rifle",1,1,0.12],["katana",1,1,0.08],["medkit",1,1,0.45],["ammo_rifle",6,12,0.65],["forged_iron",2,5,0.55],["mag_firearm",1,1,0.42],["silencer_mod",1,1,0.14]],
     "Quest Satchel":       [["canned_beans",1,2,0.8],["bandage",1,2,0.7],["scrap",2,5,0.6],["cloth",2,4,0.55]],
     "Reward Crate":        [["forged_iron",2,4,0.8],["ammo_9mm",8,14,0.55],["medkit",1,1,0.4],["mag_forge",1,1,0.35]],
@@ -2735,7 +2818,11 @@ input[type="text"], select.mc-sel {
     "Destroyed Car":       [["scrap",4,8,0.85],["nails",3,8,0.65],["cloth",2,5,0.55],["battery",1,1,0.28],["forged_iron",1,2,0.3]],
     "Abandoned Car":       [["battery",1,1,0.5],["scrap",4,9,0.75],["canned_beans",1,2,0.55],["boiled_water",1,2,0.5],["bandage",1,2,0.45],["ammo_9mm",5,12,0.4],["mag_tech",1,1,0.32],["mag_forge",1,1,0.28]],
     "Wrecked Sedan":       [["scrap",3,7,0.75],["battery",1,1,0.38],["cloth",2,4,0.45],["nails",2,6,0.5],["dirty_water",1,2,0.4]],
-    "Mailbox":             [["mag_forge",1,1,0.42],["mag_melee",1,1,0.42],["mag_firearm",1,1,0.36],["mag_med",1,1,0.36],["mag_tech",1,1,0.36]]
+    "Mailbox":             [["mag_forge",1,1,0.42],["mag_melee",1,1,0.42],["mag_firearm",1,1,0.36],["mag_med",1,1,0.36],["mag_tech",1,1,0.36]],
+    "Supply Drop":         [["ammo_9mm",8,16,0.8],["bandage",1,3,0.6],["medkit",1,1,0.35],["mag_firearm",1,1,0.55],["ammo_rifle",4,8,0.4]],
+    "Horde Supply Crate":  [["ammo_9mm",8,14,0.8],["bandage",2,3,0.7],["canned_beans",2,3,0.6],["mag_melee",1,1,0.5]],
+    "Infested Cache":      [["ammo_9mm",12,20,0.9],["ammo_rifle",6,12,0.7],["pistol",1,1,0.45],["medkit",1,1,0.4]],
+    "Buried Supplies":     [["canned_beans",2,3,0.8],["bandage",1,2,0.7],["scrap",3,6,0.6],["cloth",2,4,0.5]]
   };
 
   const charCfg = {
@@ -2949,7 +3036,8 @@ input[type="text"], select.mc-sel {
   }
   function questHudLabel(q) {
     if (!q) return "";
-    const kind = q.kind === "clear" ? "Clear" : q.kind === "fetch" ? "Fetch" : "Quest";
+    const names = { clear:"Clear", fetch:"Fetch", buried:"Dig", restore:"Power", infested:"Infest", fetchclear:"F+C" };
+    const kind = names[q.kind] || "Quest";
     return "T" + (q.tier || 1) + " " + kind + " " + (q.prog || 0) + "/" + (q.goal || 1);
   }
   function syncDayLenPills(mins) {
@@ -3019,6 +3107,7 @@ input[type="text"], select.mc-sel {
     return n;
   }
   function populateInterior(b, forceN) {
+    if (typeof populateInteriorV10 === "function") return populateInteriorV10(b, forceN);
     if (!b || b.kind === "trader" || isPoiClaimed(b)) return;
     if (b.cleared && !forceN) return;
     if (interiorZombieCount(b.id) > 0) return;
@@ -3072,6 +3161,10 @@ input[type="text"], select.mc-sel {
   function makeTraderQuest(kind) {
     const tier = traderTier();
     const poi = nearestQuestPoi();
+    if (kind === "buried" && typeof makeBuriedQuest === "function") return makeBuriedQuest();
+    if (kind === "restore" && typeof makeRestoreQuest === "function") return makeRestoreQuest();
+    if (kind === "infested" && typeof makeInfestedQuest === "function") return makeInfestedQuest();
+    if (kind === "fetchclear" && typeof makeFetchClearQuest === "function") return makeFetchClearQuest();
     if (kind === "clear") {
       if (!poi) return null;
       populateInterior(poi, 2 + tier);
@@ -3131,7 +3224,7 @@ input[type="text"], select.mc-sel {
   function tickQuestProgress() {
     const q = W.quests && W.quests.active;
     if (!q) return;
-    if (q.kind === "clear" && q.poiId) {
+    if ((q.kind === "clear" || q.kind === "infested") && q.poiId) {
       const left = interiorZombieCount(q.poiId);
       q.prog = Math.max(0, q.goal - left);
       if (left <= 0) {
@@ -3139,6 +3232,12 @@ input[type="text"], select.mc-sel {
         if (b) b.cleared = true;
         q.ready = true;
       }
+    }
+    if (q.kind === "fetchclear" && q.poiId) {
+      const left = interiorZombieCount(q.poiId);
+      q.cleared = left <= 0;
+      q.prog = (q.fetched ? 1 : 0) + (q.cleared ? 1 : 0);
+      if (q.fetched && q.cleared) q.ready = true;
     }
   }
 
@@ -3279,6 +3378,8 @@ input[type="text"], select.mc-sel {
     let rate = 13 + fort * 2.6;
     if (W.hunger < 25 || W.thirst < 25) rate *= 0.45;
     else if (W.hunger < 45 || W.thirst < 45) rate *= 0.72;
+    if (W.hunger > 75) rate *= 1.15;
+    if (W.baconBuff > 0) rate *= 1.08;
     return rate;
   }
   function currentWeapon() {
@@ -3426,7 +3527,8 @@ input[type="text"], select.mc-sel {
       id, kind, x, y: yy, w: def.w, h: def.h,
       doorOff, doorW: 52, doorOpen: true, doorHp: 180, doorMaxHp: 180,
       interiorFade: 0, traderId,
-      label: traderId ? TRADERS[traderId].name + "'s Outpost" : def.name
+      label: traderId ? TRADERS[traderId].name + "'s Outpost" : def.name,
+      tier: (kind === "trader" ? 0 : ({ house:1, log_cabin:1, trailer:1, colonial:1, gas_station:2, diner:2, barn:2, garage:2, ranger:2, pharmacy:3, hardware:3, bookstore:3, apartment:3, gun_store:4, police:4, firehouse:4, warehouse:4, bunker:5 }[kind] || 1))
     };
     W.buildings.push(b);
     def.props.forEach((p, i) => {
@@ -3459,7 +3561,7 @@ input[type="text"], select.mc-sel {
     });
   }
 
-  const ZHP = { walker:110, crawler:78, feral:165, tank:250, radiated:240, charged:220, boss:540, screamer:90, demolisher:280, juggernaut:720, soldier:196, hazmat:178 };
+  const ZHP = { walker:110, crawler:78, feral:165, tank:250, radiated:240, charged:220, boss:540, screamer:90, demolisher:280, juggernaut:720, soldier:196, hazmat:178, cop:230, spider:120, zdog:90, vulture:30 };
   function makeZombie(id, kind, x, y) {
     const diff = W ? (W.settings.diff || 1) : 1;
     const gsScale = 1 + Math.min(1.8, ((gameStage() - 1) * 0.045));
@@ -3495,6 +3597,7 @@ input[type="text"], select.mc-sel {
     const lv = (W && W.skills && W.skills.level) || 1;
     if (lv >= 8 && rz > 0.9) kind = "feral";
     if (lv >= 12 && rz > 0.94) kind = "demolisher";
+    if (biomeId === "wasteland" && rz > 0.72 && rz < 0.78) kind = "cop";
     return kind;
   }
   function spawnChunkZombies(cx, cy, key, seed, biomeId, baseX, baseY) {
@@ -3517,7 +3620,7 @@ input[type="text"], select.mc-sel {
     }
   }
   function syncDayNightZombies(isNight, isBM) {
-    if (!W || isBM) return;
+    if (!W || isBM || W.lineupMode) return;
     if (isNight) {
       W.nightReinforced = W.nightReinforced || {};
       const cx = Math.floor(W.px / CHUNK_W);
@@ -3683,7 +3786,10 @@ input[type="text"], select.mc-sel {
       generatedChunks: {}, buildings: [], lootNodes: [], trees: [], grass: [], rocks: [], sticks: [],
       structures: [], zombies: [], bandits: [], chickens: [], projectiles: [], floats: [], weatherParticles: [],
       oreNodes: [], vehicles: [], strayDogs: [], explored: {}, waypoint: null, discoveredOres: {}, ridingVehicleId: null,
-      hordeTimer: 0, hordeRemaining: 0, bloodMoonNotified: false, saveTimer: 0, coopTimer: 0
+      hordeTimer: 0, hordeRemaining: 0, bloodMoonNotified: false, saveTimer: 0, coopTimer: 0,
+      injuries: { sprain:0, broken:0, concussion:0, abrasion:0, dysentery:0 },
+      wildlife: [], traderPoints: 0, questOffers: [], pendingReward: null,
+      airdrop: null, airdropDay: 0, hordeStage: 0, corpses: []
     };
   }
 
@@ -3691,6 +3797,7 @@ input[type="text"], select.mc-sel {
     if (loadSaved) W = loadAnySave();
     if (!W) {
       W = newWorld();
+      if (typeof ensureV10 === "function") ensureV10();
       streamChunks2D();
       snapWorldToGround();
       ensureInvSize();
@@ -3705,6 +3812,7 @@ input[type="text"], select.mc-sel {
       W.rocks = W.rocks || []; W.sticks = W.sticks || []; W.chickens = W.chickens || []; W.bandits = W.bandits || [];
       W.weatherParticles = []; W.searching = null;
       ensureWorldArrays();
+      if (typeof ensureV10 === "function") ensureV10();
       streamChunks2D();
       snapWorldToGround();
     }
@@ -3738,7 +3846,12 @@ input[type="text"], select.mc-sel {
     if (!spendStamina(FORAGE_STAMINA, "Low Stamina")) return false;
     o.taken = true;
     const qty = randInt(1, 2);
-    const got = giveItems([[id, qty]], o.x, o.y);
+    const loot = [[id, qty]];
+    if (id === "stone") {
+      const bio = biomeIdAtWorld(o.x, o.y);
+      if (bio === "desert" || bio === "wasteland" || Math.random() < 0.35) loot.push(["sand", 1]);
+    }
+    const got = giveItems(loot, o.x, o.y);
     addFloat(o.x, o.y - 20, "+" + qty + " " + label, id === "stone" ? "#d6dbe2" : "#e0b982");
     if (!got.length) pushToast("Inventory full (30/30)!");
     awardXp(2);
@@ -3783,6 +3896,7 @@ input[type="text"], select.mc-sel {
     const strMult = 1 + skillRank("miner") * 0.14;
     const dmg = (wep.chop || 1) * qMult * strMult;
     t.hp -= dmg;
+    if (typeof addHeat === "function") addHeat(wep.id === "chainsaw" ? 0.5 : 0.3);
     addFloat(t.x, t.y - 54, wep.id === "fists" ? "PUNCH!" : "CHOP!", "#d8b27a");
     if (wep.id === "fists" && Math.random() < 0.25 && t.hp > 0) {
       giveItems([["stick", 1]], t.x, t.y);
@@ -3823,6 +3937,8 @@ input[type="text"], select.mc-sel {
   // ---------- Timed Looting / Searching System ----------
   function searchDurationFor(label) {
     let base = 1.25;
+    if (W && W.searching && W.searching.node && W.searching.node.dig) return 2;
+    if (W && W.searching && W.searching.gen) return 4;
     if (label === "Gun Safe" || label === "Military Footlocker") base = 2.6;
     else if (label === "Abandoned Car") base = 2.0;
     else if (label === "Destroyed Car" || label === "Wrecked Sedan") base = 1.6;
@@ -3877,11 +3993,14 @@ input[type="text"], select.mc-sel {
 
   function completeSearch() {
     if (!W || !W.searching) return;
+    if (W.searching.node && W.searching.node.dig) { W.searching = null; if (typeof completeDig === "function") completeDig(); return; }
+    if (W.searching.gen) { const node = W.searching.node; W.searching = null; if (typeof completeGenerator === "function") completeGenerator(node); return; }
     const n = W.searching.node;
     W.searching = null;
     if (!n || n.looted) return;
     n.looted = true;
-    const rolled = rollLoot(n.label);
+    n.lootedDay = W.day;
+    const rolled = (typeof rollLootV10 === "function") ? rollLootV10(n.label, n) : rollLoot(n.label);
     const got = giveItems(rolled, n.x, n.y);
     // Cash registers & safes also drop Duke's Tokens!
     if (n.label === "Cash Register" || n.label === "Gun Safe" || n.label === "Desk" || n.label === "Abandoned Car") {
@@ -3893,6 +4012,15 @@ input[type="text"], select.mc-sel {
       W.quests.active.prog = 1;
       W.quests.active.ready = true;
       pushToast("Quest item secured! Return to the Trader.");
+    }
+    if (W.quests.active && W.quests.active.kind === "fetchclear" && (n.questFetch || n.label === "Quest Satchel")) {
+      W.quests.active.fetched = true;
+      W.quests.active.prog = (W.quests.active.cleared ? 1 : 0) + 1;
+      if (W.quests.active.cleared) { W.quests.active.ready = true; pushToast("Satchel secured and POI cleared! Return to the Trader."); }
+      else pushToast("Satchel secured. Clear the remaining zombies.");
+    }
+    if (n.buriedCrate && W.quests.active && W.quests.active.kind === "buried") {
+      W.quests.active.prog = 1; W.quests.active.ready = true;
     }
     if (W.quests.active && W.quests.active.kind === "fetch" && W.quests.active.ore && !n.interior) {
       W.quests.active.prog = 1; W.quests.active.ready = true;
@@ -3919,6 +4047,9 @@ input[type="text"], select.mc-sel {
     }
     if (stKey === "forge" || stKey === "campfire") {
       for (const s of W.structures) if (s.kind === "furnace" && Math.hypot(W.px - s.x, W.py - s.y) < 160) return true;
+    }
+    if (stKey === "mixer") {
+      for (const s of W.structures) if (s.kind === "cement_mixer" && Math.hypot(W.px - s.x, W.py - s.y) < 160) return true;
     }
     return false;
   }
@@ -4114,8 +4245,9 @@ input[type="text"], select.mc-sel {
         if (z.interior && W.insidePoi !== z.interior) continue;
         if (!z.interior && W.insidePoi) continue;
         if ((z.x - W.px) * W.facing < -8) continue;
-        const d = Math.hypot(z.x - W.px, z.y - W.py);
-        if (d < aimD && d < wep.range * scope + 24) { aimD = d; aimY = (z.y - 26) - (W.py - 28); }
+        const zy = z.kind === "vulture" ? (z.y - ((z.swoopT || 0) > 0 ? 10 : 70)) : z.y;
+        const d = Math.hypot(z.x - W.px, zy - W.py) - (z.kind === "vulture" && (z.swoopT || 0) > 0 ? 40 : 0);
+        if (d < aimD && d < wep.range * scope + 24) { aimD = d; aimY = (zy - 26) - (W.py - 28); }
       }
       const aimAng = Math.atan2(aimY, W.facing * Math.max(40, aimD === 1e9 ? 80 : aimD));
       for (let i = 0; i < wep.pellets; i++) {
@@ -4146,13 +4278,16 @@ input[type="text"], select.mc-sel {
       if (!z.interior && W.insidePoi) continue;
       const dx = (z.x - W.px) * W.facing, dy = Math.abs(z.y - W.py);
       if (dx > -20 && dx <= wep.range + 20 && dy <= Y_HIT_TOL) {
-        z.hp -= dmg; z.hitFlash = 0.18;
+        const head = Math.random() < (0.10 + skillRank("brawler") * 0.03);
+        const dealt = (typeof applyZombieDamage === "function") ? applyZombieDamage(z, Math.round(dmg * ((typeof concussionDmgMult === "function") ? concussionDmgMult() : 1)), { head, tag: "" }) : (z.hp -= dmg, dmg);
+        z.hitFlash = 0.18;
         if (wep.bleed) z.bleedT = 4;
         z.x += W.facing * (wep.id === "fists" ? 12 : wep.id === "sledgehammer" ? 36 : 22) * (weaponHasMod("spiked_mod") ? 1.35 : 1);
         if (weaponHasMod("flaming_mod")) { z.burnT = 3.2; addFloat(z.x, z.y - 36, "BURN", "#fb923c"); }
         const tag = isSneak ? "SNEAK " : (crit > 1 ? "CRIT " : "");
         const word = wep.id === "fists" ? (Math.random() < 0.5 ? "POW!" : "PUNCH!") : (wep.comic || "BAM!");
-        addFloat(z.x, z.y - 50, tag + word + " -" + dmg, isSneak ? "#38bdf8" : "#ffdf5a");
+        if (!(typeof applyZombieDamage === "function")) addFloat(z.x, z.y - 50, tag + word + " -" + dmg, isSneak ? "#38bdf8" : "#ffdf5a");
+        else addFloat(z.x, z.y - 62, tag + word, isSneak ? "#38bdf8" : "#ffdf5a");
         hit = true;
       }
     }
@@ -4170,6 +4305,7 @@ input[type="text"], select.mc-sel {
         addFloat(ch.x, ch.y - 24, "-" + dmg, "#fde047"); hit = true;
       }
     }
+    if (typeof hitWildlife === "function" && hitWildlife(dmg, wep.range)) hit = true;
     if (!hit) {
       const t = nearestTreeInFront(wep.range + 8);
       if (t) { hit = chopTree(t, wep); if (hit) SFX.play("chop"); }
@@ -4247,6 +4383,7 @@ input[type="text"], select.mc-sel {
         }
       }
     }
+    if (typeof tryV10Interact === "function" && tryV10Interact()) return;
     if (tryExpansionInteract()) return;
     // 1b. Military Base: bunker blast door, blast gate, sprung bear trap
     const ms = nearestMilInteract();
@@ -4489,6 +4626,7 @@ input[type="text"], select.mc-sel {
     if (id === "crafting_table") { oRect(2, 6, 12, 7, "#8a5a32"); px(g, 3, 4, 10, 3, "#c4a574"); return; }
     if (id === "furnace") { oRect(3, 3, 10, 11, "#4b5563"); px(g, 6, 8, 4, 4, "#f97316"); return; }
     if (id === "gas_can") { oRect(4, 3, 8, 11, "#f59e0b"); px(g, 6, 1, 4, 3, "#92400e"); return; }
+    if (typeof drawV10ItemIcon === "function" && drawV10ItemIcon(g, id)) return;
     oRect(3, 3, 10, 10, c); px(g, 5, 5, 3, 3, "rgba(255,255,255,0.35)");
   }
   function itemIconURL(id) {
@@ -4842,7 +4980,7 @@ input[type="text"], select.mc-sel {
     // Headlight / taillight
     ctx.fillStyle = dest ? "#444" : "#fef08a"; ctx.fillRect(30, -14, 4, 4);
     ctx.fillStyle = "#dc2626"; ctx.fillRect(-34, -14, 3, 4);
-    if (!n.looted) {
+    if (!n.looted && typeof shouldShowWorldLabel === "function" && shouldShowWorldLabel(n.x, n.y)) {
       ctx.fillStyle = "#fef08a"; ctx.font = "bold 11px monospace"; ctx.textAlign = "center";
       ctx.strokeStyle = "#000"; ctx.lineWidth = 3;
       const lbl = dest ? "Wrecked Car" : "Abandoned Car";
@@ -4968,6 +5106,8 @@ input[type="text"], select.mc-sel {
       if (img.complete && img.naturalWidth) { ctx.imageSmoothingEnabled = false; ctx.drawImage(img, -9, -16, 18, 18); }
     } else if (n.ico === "mailbox") {
       ctx.restore(); drawInteriorProp(ctx, n); return;
+    } else if ((n.airdrop || n.label === "Supply Drop") && typeof drawSupplyDropSprite === "function") {
+      ctx.restore(); drawSupplyDropSprite(ctx, n, performance.now()); return;
     } else {
       poly(ctx, [[-13, -18], [13, -18], [13, 0], [-13, 0]], "#8c5f32", INK, 2);
       ctx.fillStyle = "#fbbf24"; ctx.fillRect(-3, -10, 6, 4);
@@ -5091,8 +5231,7 @@ input[type="text"], select.mc-sel {
       // Forge, Workbench, Chem Station, Generator, Chicken Coop
       poly(ctx, [[-15, 10], [-15, -18], [15, -18], [15, 10]], c, INK, 2.2);
       ctx.fillStyle = shade(c, 0.25); ctx.fillRect(-12, -15, 24, 5);
-      ctx.fillStyle = "#fff"; ctx.font = "bold 8px monospace"; ctx.textAlign = "center";
-      ctx.fillText(def.name.slice(0, 5).toUpperCase(), 0, 2);
+      ctx.fillStyle = shade(c, 0.35); ctx.fillRect(-6, -4, 12, 3);
     }
   }
 
@@ -7354,6 +7493,7 @@ input[type="text"], select.mc-sel {
 
   // ---------- 4. ZOMBIES (ALL ARCHETYPES) ----------
   function drawZombie(ctx, z, isNight, now) {
+    if (typeof drawV10Zombie === "function" && drawV10Zombie(ctx, z, isNight, now)) return;
     const kind = z.kind || "walker";
     const isBoss = kind === "boss";
     const isTank = kind === "tank" || kind === "brute";
@@ -7605,6 +7745,7 @@ input[type="text"], select.mc-sel {
     // Floating HP bar
     const hpCol = enraged ? "#ef4444" : isRad ? "#84cc16" : isCharged ? "#38bdf8" : "#f59e0b";
     czHpBar(ctx, z.x, z.y - 64 * sc, 36 * sc, z.hp, z.maxHp, hpCol);
+    if (typeof refreshEliteOverlay === "function") refreshEliteOverlay(ctx, z, isNight, now);
   }
     // ===== end mil char art =====
 
@@ -8053,6 +8194,7 @@ input[type="text"], select.mc-sel {
     else if (b.kind === "log_cabin") { // stacked firewood
       for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - r; i++) { ctx.fillStyle = "#9a6a3c"; ctx.beginPath(); ctx.arc(b.x + 14 + i * 8 + r * 4, G - 4 - r * 7, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.3; ctx.stroke(); }
     } else if (b.kind === "trailer") { hsCrate(ctx, b.x + 8, G, 16); }
+    if (typeof drawPoiSkulls === "function") drawPoiSkulls(ctx, b);
     ctx.restore();
   }
 
@@ -8642,6 +8784,7 @@ input[type="text"], select.mc-sel {
       addFloat(W.px, W.py - 60, MAGS[id].short + " " + W.mags[id] + "/10", "#a855f7");
       return true;
     }
+    if (typeof v10UseItem === "function" && v10UseItem(id)) return true;
     if (it.cat === "seed") { plantSeed(); return true; }
     if (it.cat === "armor") {
       W.inv[it.slot] = it.val;
@@ -8649,7 +8792,7 @@ input[type="text"], select.mc-sel {
       return true;
     }
     if (it.cat === "gear") { placeVehicleItem(id); return true; }
-    if (id === "crafting_table" || id === "furnace" || id === "bedroll" || id === "campfire" || id === "land_claim" || id === "wood_barricade") { placeStationItem(id); return true; }
+    if (id === "crafting_table" || id === "furnace" || id === "bedroll" || id === "campfire" || id === "land_claim" || id === "wood_barricade" || id === "farm_plot" || id === "dew_collector" || id === "cement_mixer" || id === "barbed_wire" || id === "dart_trap") { placeStationItem(id); return true; }
     if (WEAPON_MODS[id]) { attachModToHeld(id); return true; }
     if (id === "gas_can") {
       const v = nearestVehicle(80);
@@ -8670,15 +8813,16 @@ input[type="text"], select.mc-sel {
       removeItem(id, 1);
       const t = id === "cool_smoothie" ? 50 : id === "boiled_water" ? 45 : 22;
       W.thirst = clamp(W.thirst + t, 0, 100); W.stamina = clamp(W.stamina + 15, 0, maxStamina());
-      if (id === "dirty_water" && Math.random() < 0.25) { W.infection = Math.min(100, W.infection + 10); pushToast("Murky water made you feel sick (+10% Infection)!"); }
+      if (id === "dirty_water" && Math.random() < 0.20) { if (typeof addInjury === "function") addInjury("dysentery", 120); pushToast("Murky water gave you Dysentery!"); }
+      else if (id === "dirty_water" && Math.random() < 0.25) { W.infection = Math.min(100, W.infection + 10); pushToast("Murky water made you feel sick (+10% Infection)!"); }
       else if (id === "cool_smoothie") { W.buffs.heat = 6; pushToast("Yucca Smoothie! Heat hazard blocked for 6h."); }
       else pushToast("Drank " + it.name + " (+" + t + " Thirst).");
       return true;
     }
     if (it.cat === "med") {
       removeItem(id, 1);
-      if (id === "bandage") { W.bleeding = false; W.hp = clamp(W.hp + 18, 0, W.maxHp); pushToast("Bandaged wounds (+18 HP)."); }
-      else if (id === "painkillers") { W.hp = clamp(W.hp + 35, 0, W.maxHp); W.thirst = Math.max(0, W.thirst - 10); pushToast("Painkillers (+35 HP)."); }
+      if (id === "bandage") { W.bleeding = false; W.hp = clamp(W.hp + 18, 0, W.maxHp); if (typeof treatInjuryWith === "function") treatInjuryWith("bandage"); pushToast("Bandaged wounds (+18 HP)."); }
+      else if (id === "painkillers") { W.hp = clamp(W.hp + 35, 0, W.maxHp); W.thirst = Math.max(0, W.thirst - 10); if (typeof treatInjuryWith === "function") treatInjuryWith("painkillers"); pushToast("Painkillers (+35 HP)."); }
       else if (id === "antibiotics") { W.infection = Math.max(0, W.infection - 60); W.hp = clamp(W.hp + 15, 0, W.maxHp); pushToast("Antibiotics (-60% Infection)."); }
       else if (id === "rad_smoothie") { W.buffs.rad = 6; W.hp = clamp(W.hp + 10, 0, W.maxHp); pushToast("Rad-Away Tonic! Radiation blocked for 6h."); }
       else if (id === "medkit") { W.bleeding = false; W.infection = Math.max(0, W.infection - 40); W.hp = clamp(W.hp + 80, 0, W.maxHp); pushToast("Used First Aid Kit (+80 HP)!"); }
@@ -8991,27 +9135,28 @@ input[type="text"], select.mc-sel {
     area.appendChild(hdr);
 
     const qBox = document.createElement("div"); qBox.className = "quest-card";
-    if (!W.quests.active) {
-      qBox.innerHTML = '<div style="color:#fde047;margin-bottom:6px;">"' + tr.greeting + '" — Tier ' + traderTier() + ' Jobs:</div>';
-      const qRow = document.createElement("div"); qRow.className = "row";
-      const clearBtn = document.createElement("button"); clearBtn.className = "mc-btn primary";
-      clearBtn.textContent = "Clear a POI";
-      clearBtn.onclick = () => {
-        const q = makeTraderQuest("clear");
-        if (!q) { pushToast("No nearby POI to clear. Explore the highway."); return; }
-        W.quests.active = q; W.waypoint = { x: q.x, y: q.y || GROUND_Y, label: "Quest" };
-        pushToast("Accepted Quest: " + q.title); renderPanel(); syncHud();
-      };
-      const fetchBtn = document.createElement("button"); fetchBtn.className = "mc-btn primary";
-      fetchBtn.textContent = "Fetch / Scavenge";
-      fetchBtn.onclick = () => {
-        const q = makeTraderQuest("fetch");
-        if (!q) { pushToast("No fetch target nearby."); return; }
-        W.quests.active = q; W.waypoint = { x: q.x, y: q.y || GROUND_Y, label: "Quest" };
-        pushToast("Accepted Quest: " + q.title); renderPanel(); syncHud();
-      };
-      qRow.appendChild(clearBtn); qRow.appendChild(fetchBtn);
-      const adopt = document.createElement("button"); adopt.className = "mc-btn";
+    if (W.pendingReward && W.pendingReward.options) {
+      qBox.innerHTML = '<div style="color:#fde047;">Pick 1 reward · +' + (W.pendingReward.q.reward || 80) + ' Dukes</div>';
+      const row = document.createElement("div"); row.className = "quest-offer";
+      W.pendingReward.options.forEach((opt, i) => {
+        const b = document.createElement("button"); b.className = "mc-btn primary";
+        b.textContent = itemName(opt[0]) + " ×" + opt[1];
+        b.onclick = () => finishQuestTurnIn(i);
+        row.appendChild(b);
+      });
+      qBox.appendChild(row);
+    } else if (!W.quests.active) {
+      if (typeof ensureV10 === "function") ensureV10();
+      if (!W.questOffers || !W.questOffers.length) offerTraderQuests();
+      qBox.innerHTML = '<div style="color:#fde047;margin-bottom:2px;">Tier ' + traderTier() + ' jobs · ' + (W.traderPoints || 0) + '/6 pts — pick one</div>';
+      const qRow = document.createElement("div"); qRow.className = "quest-offer";
+      for (const q of (W.questOffers || [])) {
+        const b = document.createElement("button"); b.className = "mc-btn primary";
+        b.textContent = "T" + (q.tier || 1) + " " + q.title;
+        b.onclick = () => { acceptQuestOffer(q.offerId); renderHotbar(); renderPanel(); syncHud(); };
+        qRow.appendChild(b);
+      }
+      const adopt = document.createElement("button");       adopt.className = "mc-btn quest-adopt";
       adopt.textContent = "Adopt Camp Dog";
       adopt.onclick = () => { W.dogTamed = true; W.dogX = W.px - 30; W.dogY = W.py + 10; pushToast("The trader's spare dog now follows you."); renderPanel(); };
       qRow.appendChild(adopt);
@@ -9030,12 +9175,9 @@ input[type="text"], select.mc-sel {
           qBox.appendChild(note);
         }
         const claim = document.createElement("button"); claim.className = "mc-btn primary"; claim.style.marginTop = "6px";
-        claim.textContent = "Claim Reward Crate · +" + q.reward + " Dukes";
+        claim.textContent = "Turn in · pick reward";
         claim.disabled = !nearTr;
-        claim.onclick = () => {
-          if (!nearTraderPost(160)) { pushToast("Return to Trader to turn in"); return; }
-          grantQuestReward(q); renderHotbar(); renderPanel(); syncHud();
-        };
+        claim.onclick = () => beginQuestTurnIn(q);
         qBox.appendChild(claim);
       }
     }
@@ -9112,6 +9254,7 @@ input[type="text"], select.mc-sel {
     const isNight = W.hour >= 21 || W.hour < 5.5;
     $("hudDay").textContent = "Day " + W.day;
     $("hudClock").textContent = (isNight ? "☾ " : "☀ ") + formatClock(W.hour);
+    if (typeof syncV10Hud === "function") syncV10Hud();
     const cyc = $("hudCycle");
     if (cyc) {
       cyc.textContent = isBM ? "BLOOD MOON" : isNight ? "RUNNERS" : "WALKERS";
@@ -9222,7 +9365,9 @@ input[type="text"], select.mc-sel {
     if (W.ridingVehicle) effs.push({ t:"Riding " + itemName(W.ridingVehicle) + " (F)", bad:false });
     if (W.sprinting) effs.push({ t:"SPRINT", bad:false });
     if (W.stamina < Math.max(12, maxStamina() * 0.18)) effs.push({ t:"Low Stamina", bad:true });
-    $("effects").innerHTML = effs.map((e) => '<div class="eff' + (e.bad ? " bad" : "") + '">' + e.t + '</div>').join("");
+    const shownEff = effs.slice(0, 3);
+    if (effs.length > 3) shownEff.push({ t: "+" + (effs.length - 3), bad: false });
+    $("effects").innerHTML = shownEff.map((e) => '<div class="eff' + (e.bad ? " bad" : "") + '">' + e.t + '</div>').join("");
 
     // Context Prompt
     const pr = $("promptEl");
@@ -9268,6 +9413,7 @@ input[type="text"], select.mc-sel {
         if (p) near = p.kind === "rock" ? "[Click / E] Pick up Rock" : p.kind === "stick" ? "[Click / E] Pick up Stick" : "[Click / E] Harvest Grass";
       }
     }
+    if (!near && typeof v10Prompt === "function") near = v10Prompt();
     const shown = touchifyPrompt(near);
     pr.textContent = shown; pr.style.display = shown ? "block" : "none";
     if (shown) {
@@ -9416,6 +9562,7 @@ input[type="text"], select.mc-sel {
     W.bossHunt = W.bossHunt || {};
     W.skills = Object.assign({ xp:0, level:1, points:0, fortitude:0, cardio:0, brawler:0, miner:0, packmule:0 }, W.skills || {});
     W.saveVer = 8;
+    if (typeof ensureV10 === "function") ensureV10();
   }
 
   function migrateLoadedWorld(raw) {
@@ -9469,6 +9616,7 @@ input[type="text"], select.mc-sel {
     const dmg = minePower(wep) * (1 + skillRank("miner") * 0.12) * (o.kind === "boulder" ? 1 : (pick ? 1 : 0.28));
     o.hp -= dmg;
     o.hitFlash = 0.16;
+    if (typeof addHeat === "function") addHeat(0.3);
     SFX.play("mine");
     W.swingAnim = 1; W.swingDur = 0.32;
     const dropId = o.kind === "coal" ? "coal" : o.kind === "iron" ? "iron_ore" : o.kind === "copper" ? "copper_ore" : "stone";
@@ -9675,6 +9823,7 @@ input[type="text"], select.mc-sel {
       if (p.life <= 0) W.dust.splice(i, 1);
     }
     syncDayNightZombies(isNight, isBM);
+    if (typeof updateV10 === "function") updateV10(dt, isBM, isNight);
     if (W.weather === "storm" && Math.random() < dt * 0.08) SFX.play("thunder");
     if (isBM) {
       W.bmSirenT += dt;
@@ -9719,8 +9868,13 @@ input[type="text"], select.mc-sel {
         z.screamT = (z.screamT || 0) + dt;
         if (z.screamT > 4.5) {
           z.screamT = 0;
-          for (let i = 0; i < 3; i++) W.zombies.push(makeZombie("scw_" + Date.now() + "_" + i, "walker", z.x + randInt(-40, 40), clampWalkY((z.y || GROUND_Y) + randInt(-18, 18), false)));
+          const nCall = (typeof screamerCallCount === "function") ? screamerCallCount() : 3;
+          for (let i = 0; i < nCall; i++) {
+            const kk = (gameStage() > 25 && i === 0) ? "feral" : "walker";
+            W.zombies.push(makeZombie("scw_" + Date.now() + "_" + i, kk, z.x + randInt(-40, 40), clampWalkY((z.y || GROUND_Y) + randInt(-18, 18), false)));
+          }
           addFloat(z.x, z.y - 50, "SHRIEK!", "#f87171"); SFX.play("roar");
+          pushToast("Screamer called " + nCall + " zombies. Heat drew it in.");
         }
       }
       if (z.kind === "demolisher" && z.hp > 0 && z.hp < z.maxHp * 0.35 && !z.boomed) {
@@ -9761,7 +9915,8 @@ input[type="text"], select.mc-sel {
     if (wpEl) {
       const tgt = W.droppedPack
         ? { x: W.droppedPack.x, y: W.droppedPack.y, label: "Backpack" }
-        : ((W.quests && W.quests.active && W.quests.active.x != null) ? { x: W.quests.active.x, y: W.quests.active.y || GROUND_Y, label: "Quest" } : (W.waypoint || null));
+        : ((W.quests && W.quests.active && W.quests.active.x != null) ? { x: W.quests.active.x, y: W.quests.active.y || GROUND_Y, label: "Quest" }
+        : ((W.airdrop && W.airdrop.landed && !W.airdrop.looted) ? { x: W.airdrop.x, y: W.airdrop.y, label: "Drop" } : (W.waypoint || null)));
       if (tgt) {
         const dx = tgt.x - W.px, dist = Math.round(Math.abs(dx));
         const arrow = dx >= 0 ? "→" : "←";
@@ -9828,9 +9983,9 @@ input[type="text"], select.mc-sel {
   function drawExpansionOverlay(ctx, VL, VT, VW, VH, camX, camY, now) {
     const isBM = W.settings.bloodMoonFreq > 0 && (W.day % W.settings.bloodMoonFreq === 0) && (W.hour >= 22 || W.hour < 4);
     if (isBM) {
-      ctx.fillStyle = "rgba(120,10,18,0.18)"; ctx.fillRect(VL, VT, VW, VH);
-      const vg = ctx.createRadialGradient(VL + VW / 2, VT + VH / 2, VH * 0.2, VL + VW / 2, VT + VH / 2, VH * 0.72);
-      vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(80,0,8,0.45)");
+      ctx.fillStyle = "rgba(120,10,18,0.08)"; ctx.fillRect(VL, VT, VW, VH);
+      const vg = ctx.createRadialGradient(VL + VW / 2, VT + VH / 2, VH * 0.28, VL + VW / 2, VT + VH / 2, VH * 0.78);
+      vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(80,0,8,0.22)");
       ctx.fillStyle = vg; ctx.fillRect(VL, VT, VW, VH);
     }
     drawMinimap();
@@ -9908,6 +10063,9 @@ input[type="text"], select.mc-sel {
       ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(ox + W.quests.active.x * scale, h / 2, 5, 0, Math.PI * 2); ctx.stroke();
     }
+    if (W.airdrop && W.airdrop.landed && !W.airdrop.looted) {
+      ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(ox + W.airdrop.x * scale, h / 2 - 6, 3.4, 0, Math.PI * 2); ctx.fill();
+    }
     ctx.fillStyle = "#67e8f9";
     ctx.beginPath(); ctx.arc(w / 2, h / 2, 3.2, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = "#f6d56a"; ctx.beginPath(); ctx.moveTo(w / 2, h / 2); ctx.lineTo(w / 2 + W.facing * 7, h / 2); ctx.stroke();
@@ -9945,6 +10103,12 @@ input[type="text"], select.mc-sel {
     for (const b of W.buildings) {
       ctx.fillStyle = b.kind === "trader" ? "#22c55e" : "#f59e0b";
       ctx.fillRect(ox + b.x * scale, mid - 18, 6, 10);
+      if (b.kind !== "trader" && typeof poiTierOf === "function") {
+        ctx.fillStyle = "#fca5a5"; ctx.font = "8px monospace"; ctx.fillText(String(poiTierOf(b)), ox + b.x * scale, mid - 20);
+      }
+    }
+    if (W.airdrop && W.airdrop.landed && !W.airdrop.looted) {
+      ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(ox + W.airdrop.x * scale, mid - 8, 4, 0, Math.PI * 2); ctx.fill();
     }
     for (const s of W.structures) {
       ctx.fillStyle = s.kind === "command_bunker" ? "#38bdf8" : "#94a3b8";
@@ -10008,6 +10172,7 @@ input[type="text"], select.mc-sel {
     if (st === "forge") return "Furnace";
     if (st === "campfire") return "Campfire / Furnace";
     if (st === "chem") return "Chem Station";
+    if (st === "mixer") return "Cement Mixer";
     return st;
   }
   function recipeGroup(r) {
@@ -10034,7 +10199,7 @@ input[type="text"], select.mc-sel {
     hdr.appendChild(pills);
     area.appendChild(hdr);
     let listR = RECIPES.slice();
-    if (craftStationFilter) listR = listR.filter((r) => r.station === "hand" || r.station === craftStationFilter || (craftStationFilter === "forge" && r.station === "campfire") || (craftStationFilter === "workbench" && r.station === "workbench"));
+    if (craftStationFilter) listR = listR.filter((r) => r.station === "hand" || r.station === craftStationFilter || (craftStationFilter === "forge" && r.station === "campfire") || (craftStationFilter === "workbench" && r.station === "workbench") || (craftStationFilter === "mixer" && r.station === "mixer"));
     if (craftCat === "ready") listR = listR.filter((r) => canCraftRecipe(r).ok);
     else if (craftCat === "tools") listR = listR.filter((r) => recipeGroup(r) === "tools");
     else if (craftCat === "stations") listR = listR.filter((r) => recipeGroup(r) === "stations");
@@ -10110,12 +10275,1707 @@ input[type="text"], select.mc-sel {
     document.addEventListener("keydown", () => SFX.unlock(), { once: true });
   }
 
+
+  // ===== v10 original dark-comic creature sprites (procedural, not traced) =====
+  function v10Anim(ent, now) {
+    const t = (now || 0) * 0.012;
+    const moving = !!(ent && (ent.fleeT > 0 || ent._moving || (ent.anim && Math.abs(Math.sin(ent.anim)) > 0.05)));
+    return { t, gait: Math.sin((ent && ent.anim != null ? ent.anim : t) * 5.2), bob: Math.abs(Math.sin((ent && ent.anim != null ? ent.anim : t) * 5.2)) * 1.6, moving };
+  }
+
+  function drawCopSprite(ctx, z, isNight, now) {
+    const hit = (z.hitFlash || 0) > 0;
+    const fuse = z.copFuse != null;
+    const pulse = fuse ? (1 + Math.sin((now || 0) * 0.028) * 0.08) : 1;
+    const a = v10Anim(z, now);
+    const sh = a.gait * 3.2;
+    ctx.save();
+    ctx.translate(z.x, z.y);
+    ctx.scale((z.facing < 0 ? -1 : 1) * 1.46 * pulse, 1.38 * pulse);
+    if (fuse) {
+      const g = ctx.createRadialGradient(0, -28, 6, 0, -28, 38);
+      g.addColorStop(0, "rgba(132,204,22,0.45)"); g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -28, 38, 0, Math.PI * 2); ctx.fill();
+    }
+    czShadow(ctx, 22, 6, 1.2);
+    const skin = hit ? "#fecaca" : "#6f8a58";
+    const skinLo = hit ? "#f87171" : "#4d6840";
+    const uni = hit ? "#fca5a5" : "#1c2838";
+    const uniLo = "#121a26";
+    // heavy legs
+    czPoly(ctx, [[-9 + sh, -16], [-2 + sh, -16], [-1 + sh, 0], [-10 + sh, 0]], "#1a2230", CZ_INK, 2);
+    czPoly(ctx, [[1 - sh, -16], [9 - sh, -16], [10 - sh, 0], [0 - sh, 0]], "#243044", CZ_INK, 2);
+    czPoly(ctx, [[-10 + sh, -3], [0 + sh, -3], [1 + sh, 2], [-11 + sh, 2]], "#2a241c", CZ_INK, 1.6);
+    czPoly(ctx, [[0 - sh, -3], [10 - sh, -3], [11 - sh, 2], [-1 - sh, 2]], "#2a241c", CZ_INK, 1.6);
+    // bloated torso
+    czPoly(ctx, [[-20, -44], [18, -43], [22, -17], [-21, -16]], uni, CZ_INK, 2.5);
+    czPoly(ctx, [[-14, -40], [-2, -39], [-3, -20], [-15, -19]], uniLo, null, 0);
+    // torn shirt rip + badge
+    czPoly(ctx, [[-2, -34], [8, -33], [7, -24], [-3, -25]], skinLo, CZ_INK, 1.3);
+    czRR(ctx, 4, -36, 7, 6, 1, "#c4a24a", CZ_INK, 1.3);
+    ctx.fillStyle = "#f5e6b0"; ctx.fillRect(6, -34, 3, 2);
+    // belt
+    czPoly(ctx, [[-15, -20], [16, -19], [16, -15], [-15, -16]], "#2a2418", CZ_INK, 1.5);
+    // arms
+    czPoly(ctx, [[-16, -36], [-26, -28 + sh * 0.3], [-24, -23], [-14, -30]], skinLo, CZ_INK, 1.8);
+    czPoly(ctx, [[12, -35], [26, -30 - sh * 0.3], [25, -24], [11, -29]], skin, CZ_INK, 1.9);
+    // head, swollen jaw
+    ctx.fillStyle = skin; ctx.strokeStyle = CZ_INK; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.ellipse(2, -50, 11, 10.2, 0.05, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = skinLo; ctx.beginPath(); ctx.ellipse(-3, -49, 7, 8, 0, 0, Math.PI * 2); ctx.fill();
+    // cracked riot-ish cap, original shape
+    czPoly(ctx, [[-10, -54], [-8, -62], [6, -64], [13, -56], [11, -52], [-8, -51]], "#1a2740", CZ_INK, 2);
+    czPoly(ctx, [[-11, -53], [13, -52], [12, -49], [-10, -50]], "#243656", CZ_INK, 1.4);
+    // eye + acid drool
+    ctx.fillStyle = "#1a2218"; ctx.fillRect(5, -52, 5, 3.4);
+    ctx.fillStyle = isNight ? "#d9f99d" : "#bef264"; ctx.fillRect(6.2, -51.2, 2.8, 2.2);
+    czPoly(ctx, [[4, -44], [12, -43], [11, -39], [5, -40]], "#3f1a1a", CZ_INK, 1.2);
+    const drool = 6 + Math.abs(Math.sin((now || 0) * 0.01)) * 7;
+    ctx.strokeStyle = "#84cc16"; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(8, -40); ctx.quadraticCurveTo(10, -40 + drool * 0.5, 7, -40 + drool); ctx.stroke();
+    ctx.fillStyle = "#a3e635"; ctx.beginPath(); ctx.arc(7, -39 + drool, 2.1, 0, Math.PI * 2); ctx.fill();
+    if (fuse) {
+      ctx.strokeStyle = "#bef264"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(0, -30, 20 + Math.sin((now || 0) * 0.03) * 3, 0, Math.PI * 2); ctx.stroke();
+    }
+    if ((z.spitFx || 0) > 0) {
+      ctx.fillStyle = "rgba(163,230,53,0.9)";
+      ctx.beginPath(); ctx.arc(16, -36, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    czHpBar(ctx, z.x, z.y - 78, 40, z.hp, z.maxHp, fuse ? "#ef4444" : "#84cc16");
+  }
+
+  function drawSpiderSprite(ctx, z, isNight, now) {
+    const hit = (z.hitFlash || 0) > 0;
+    const leaping = (z.leapT || 0) > 0;
+    const crouch = !leaping && (z.leapCd != null && z.leapCd < 0.55);
+    const a = v10Anim(z, now);
+    const crawl = leaping ? 0 : a.gait * 4;
+    const lift = leaping ? -22 : 6;
+    ctx.save();
+    ctx.translate(z.x, z.y + lift);
+    ctx.scale((z.facing < 0 ? -1 : 1) * 1.28, 1.22);
+    czShadow(ctx, leaping ? 16 : 26, 4.6, 1);
+    const skin = hit ? "#fecaca" : "#6d7a62";
+    const skinLo = "#4a5544";
+    // long rear limbs
+    czLine(ctx, -8, -8, -32, -1 + crawl, CZ_INK, 4.6);
+    czLine(ctx, -8, -8, -32, -1 + crawl, skinLo, 2.4);
+    czLine(ctx, -4, -7, -24, 5 - crawl, CZ_INK, 4.4);
+    czLine(ctx, -4, -7, -24, 5 - crawl, skin, 2.2);
+    // body low and gaunt
+    czPoly(ctx, [[-14, -12], [8, -13], [12, -4], [-12, -3]], hit ? "#fca5a5" : "#3f463c", CZ_INK, 2.1);
+    czPoly(ctx, [[-10, -11], [2, -11.5], [1, -6], [-9, -6]], "#2c322c", null, 0);
+    // exposed spine ticks
+    czLine(ctx, -6, -10, 4, -10.4, "#c4b49a", 1.3);
+    // front reaching arms
+    const reach = leaping ? 24 : crouch ? 10 : 20;
+    czLine(ctx, 6, -9, reach + 12, -3 + crawl * 0.4, CZ_INK, 4.6);
+    czLine(ctx, 6, -9, reach + 12, -3 + crawl * 0.4, skin, 2.4);
+    czLine(ctx, 4, -6, reach + 8, 4 - crawl * 0.4, CZ_INK, 4.2);
+    czLine(ctx, 4, -6, reach + 8, 4 - crawl * 0.4, skinLo, 2.2);
+    // small head thrust forward
+    ctx.fillStyle = skin; ctx.strokeStyle = CZ_INK; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(14, -12, 7, 6.2, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = isNight ? "#fef08a" : "#d4f07a"; ctx.fillRect(16, -14, 2.6, 2.2);
+    czPoly(ctx, [[15, -9], [20, -8.5], [19, -6], [15, -6.5]], "#4a1616", CZ_INK, 1.1);
+    if (leaping) {
+      ctx.strokeStyle = "rgba(244,114,182,0.55)"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(-18, 6); ctx.lineTo(-28, 10); ctx.stroke();
+    }
+    ctx.restore();
+    czHpBar(ctx, z.x, z.y - 32 - lift, 32, z.hp, z.maxHp, "#f59e0b");
+  }
+
+  function drawZombieDogSprite(ctx, z, now) {
+    const hit = (z.hitFlash || 0) > 0;
+    const a = v10Anim(z, now);
+    const run = a.gait * 5.2;
+    const bob = a.bob;
+    ctx.save();
+    ctx.translate(z.x, z.y);
+    ctx.scale((z.facing < 0 ? -1 : 1) * 1.28, 1.22);
+    czShadow(ctx, 18, 4.4, 1);
+    const fur = hit ? "#fecaca" : "#6f7a58";
+    const furLo = "#3d4634";
+    const rot = "#84a35a";
+    // tail stub
+    czLine(ctx, -12, -10 + bob, -20, -14 + bob + run * 0.3, CZ_INK, 4.4);
+    czLine(ctx, -12, -10 + bob, -20, -14 + bob + run * 0.3, furLo, 2.2);
+    // back legs
+    czRR(ctx, -11 + run * 0.5, -6, 3.6, 7.2, 1.2, furLo, CZ_INK, 1.6);
+    czRR(ctx, 2 - run * 0.5, -6, 3.6, 7.2, 1.2, furLo, CZ_INK, 1.6);
+    // ribby torso
+    czPoly(ctx, [[-13, -13 + bob], [9, -13.5 + bob], [11, -5 + bob], [-12, -4.5 + bob]], fur, CZ_INK, 2.1);
+    czPoly(ctx, [[-8, -12 + bob], [2, -12 + bob], [1, -8 + bob], [-7, -8 + bob]], rot, null, 0);
+    // exposed ribs
+    czLine(ctx, -4, -11 + bob, -3, -6 + bob, "#d6ccb8", 1.2);
+    czLine(ctx, -1, -11 + bob, 0, -6 + bob, "#d6ccb8", 1.2);
+    czLine(ctx, 2, -11 + bob, 3, -6.2 + bob, "#d6ccb8", 1.2);
+    // front legs
+    czRR(ctx, -7 - run * 0.6, -5.4, 3.8, 7.2, 1.2, fur, CZ_INK, 1.7);
+    czRR(ctx, 6 + run * 0.6, -5.4, 3.8, 7.2, 1.2, fur, CZ_INK, 1.7);
+    // head, torn ear
+    czPoly(ctx, [[6, -20 + bob], [16, -19 + bob], [21, -14 + bob], [19, -10 + bob], [7, -10 + bob]], fur, CZ_INK, 2);
+    czPoly(ctx, [[15, -16 + bob], [21, -14 + bob], [19.5, -11 + bob], [14, -12 + bob]], furLo, null, 0);
+    czPoly(ctx, [[9, -20 + bob], [11, -27 + bob], [14, -19 + bob]], "#4a3c30", CZ_INK, 1.6);
+    czPoly(ctx, [[13, -19 + bob], [16, -24 + bob], [17, -18 + bob]], rot, CZ_INK, 1.4);
+    ctx.fillStyle = "#fef08a"; ctx.fillRect(14, -16.5 + bob, 2.4, 2);
+    ctx.fillStyle = CZ_INK; ctx.beginPath(); ctx.arc(20, -13.5 + bob, 1.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    czHpBar(ctx, z.x, z.y - 30, 30, z.hp, z.maxHp, "#f59e0b");
+  }
+
+  function drawVultureSprite(ctx, z, isNight, now) {
+    const hit = (z.hitFlash || 0) > 0;
+    const dive = (z.swoopT || 0) > 0;
+    const fy = z.y - (dive ? 10 : 70);
+    const flap = Math.sin((now || 0) * (dive ? 0.03 : 0.016)) * (dive ? 3 : 8);
+    ctx.save();
+    ctx.translate(z.x, fy);
+    ctx.scale((z.facing < 0 ? -1 : 1) * 1.42, 1.38);
+    if (!dive) czShadow(ctx, 14, 3.4, 62);
+    const feather = hit ? "#fecaca" : "#4a433c";
+    const featherLo = "#2c2824";
+    const raw = "#7a6a58";
+    // wings
+    if (dive) {
+      czPoly(ctx, [[-6, -2], [-18, 10], [-8, 4], [0, 2]], featherLo, CZ_INK, 1.7);
+      czPoly(ctx, [[6, -2], [18, 12], [8, 4], [0, 2]], feather, CZ_INK, 1.7);
+    } else {
+      czPoly(ctx, [[-4, -2], [-30, -10 + flap], [-24, 4 + flap * 0.3], [-2, 3]], featherLo, CZ_INK, 2);
+      czPoly(ctx, [[4, -2], [30, -12 - flap], [24, 4 - flap * 0.3], [2, 3]], feather, CZ_INK, 2);
+      czLine(ctx, -18, -4 + flap, -26, 2, CZ_INK, 1.4);
+      czLine(ctx, 18, -5 - flap, 26, 1, CZ_INK, 1.4);
+    }
+    // body
+    czPoly(ctx, [[-8, -4], [8, -5], [10, 4], [-7, 5]], feather, CZ_INK, 2);
+    czPoly(ctx, [[-4, -2], [3, -2], [2, 3], [-3, 3]], raw, null, 0);
+    // neck + bald head
+    czPoly(ctx, [[6, -4], [12, -10], [16, -8], [10, -2]], raw, CZ_INK, 1.6);
+    ctx.fillStyle = hit ? "#fecaca" : "#8a7a62"; ctx.strokeStyle = CZ_INK; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.ellipse(16, -11, 5.2, 4.4, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // hooked beak
+    czPoly(ctx, [[19, -11], [26, -9], [20, -7]], "#c4a46a", CZ_INK, 1.4);
+    ctx.fillStyle = isNight ? "#fef08a" : "#f87171"; ctx.fillRect(16, -13, 2.2, 1.8);
+    // ragged tail
+    czPoly(ctx, [[-8, 1], [-16, 4], [-14, 7], [-6, 4]], featherLo, CZ_INK, 1.4);
+    ctx.restore();
+    czHpBar(ctx, z.x, fy - 20, 26, z.hp, z.maxHp, "#f59e0b");
+  }
+
+  function drawRabbitSprite(ctx, a, now) {
+    const hit = (a.hitFlash || 0) > 0;
+    const flee = (a.fleeT || 0) > 0;
+    const hop = flee ? Math.abs(Math.sin((now || 0) * 0.02 + a.x)) * 5 : Math.abs(Math.sin((now || 0) * 0.006 + a.x)) * 1.2;
+    ctx.save();
+    ctx.translate(a.x, a.y - hop);
+    ctx.scale(a.facing < 0 ? -1 : 1, 1);
+    czShadow(ctx, 9, 2.8, hop + 1);
+    const fur = hit ? "#fecaca" : "#b9a48a";
+    const furLo = "#8a7660";
+    czPoly(ctx, [[-8, -2], [-6, -9], [6, -9], [9, -3], [6, 1], [-7, 1]], fur, CZ_INK, 1.7);
+    ctx.fillStyle = fur; ctx.strokeStyle = CZ_INK; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(7, -11, 4.2, 3.6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // long ears
+    czPoly(ctx, [[5, -13], [4, -24], [7, -24], [8, -13]], fur, CZ_INK, 1.4);
+    czPoly(ctx, [[8, -13], [9, -23], [12, -22], [10, -12]], furLo, CZ_INK, 1.4);
+    ctx.fillStyle = "#e8c8b0"; ctx.fillRect(5.4, -22, 1.2, 7);
+    ctx.fillStyle = CZ_INK; ctx.fillRect(8.4, -12, 1.4, 1.4);
+    // cottontail
+    ctx.fillStyle = "#efe6d6"; ctx.beginPath(); ctx.arc(-8, -5, 2.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    if (flee) {
+      czLine(ctx, -4, 1, -7, 5, CZ_INK, 2);
+      czLine(ctx, 3, 1, 6, 5, CZ_INK, 2);
+    }
+    ctx.restore();
+  }
+
+  function drawDeerSprite(ctx, a, now) {
+    const hit = (a.hitFlash || 0) > 0;
+    const flee = (a.fleeT || 0) > 0;
+    const gait = Math.sin((now || 0) * (flee ? 0.02 : 0.008) + a.x) * (flee ? 4.5 : 1.6);
+    ctx.save();
+    ctx.translate(a.x, a.y);
+    ctx.scale(a.facing < 0 ? -1 : 1, 1);
+    czShadow(ctx, 16, 4, 1);
+    const fur = hit ? "#fecaca" : "#a67c52";
+    const furLo = "#7a5838";
+    // legs
+    czRR(ctx, -10 + gait * 0.4, -8, 3.2, 9, 1, furLo, CZ_INK, 1.5);
+    czRR(ctx, 4 - gait * 0.4, -8, 3.2, 9, 1, furLo, CZ_INK, 1.5);
+    czRR(ctx, -6 - gait * 0.4, -7, 3.2, 8.5, 1, fur, CZ_INK, 1.5);
+    czRR(ctx, 8 + gait * 0.4, -7, 3.2, 8.5, 1, fur, CZ_INK, 1.5);
+    // body
+    czPoly(ctx, [[-14, -16], [10, -17], [14, -8], [-13, -7]], fur, CZ_INK, 2);
+    czPoly(ctx, [[-10, -15], [2, -15.5], [1, -11], [-9, -11]], furLo, null, 0);
+    // neck + head
+    czPoly(ctx, [[9, -16], [14, -24], [18, -22], [13, -12]], fur, CZ_INK, 1.8);
+    ctx.fillStyle = fur; ctx.strokeStyle = CZ_INK; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.ellipse(18, -24, 5, 4, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = CZ_INK; ctx.fillRect(20, -25, 1.6, 1.6);
+    // antlers, original simple rack
+    ctx.strokeStyle = "#6b4a2a"; ctx.lineWidth = 1.7; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(16, -28); ctx.lineTo(13, -36); ctx.moveTo(14, -33); ctx.lineTo(11, -35);
+    ctx.moveTo(19, -28); ctx.lineTo(23, -36); ctx.moveTo(21, -33); ctx.lineTo(25, -34); ctx.stroke();
+    // tail
+    czPoly(ctx, [[-14, -14], [-18, -16], [-17, -12]], "#efe6d6", CZ_INK, 1.3);
+    ctx.restore();
+  }
+
+  function drawWolfSprite(ctx, a, now) {
+    const hit = (a.hitFlash || 0) > 0;
+    const gait = Math.sin((now || 0) * 0.016 + a.x) * 4.2;
+    ctx.save();
+    ctx.translate(a.x, a.y);
+    ctx.scale((a.facing < 0 ? -1 : 1) * 1.22, 1.18);
+    czShadow(ctx, 18, 4.4, 1);
+    const fur = hit ? "#fecaca" : "#8b939e";
+    const furLo = "#4b5563";
+    const cream = "#d6d3cd";
+    czLine(ctx, -12, -11, -22, -16 + gait * 0.3, CZ_INK, 5.4);
+    czLine(ctx, -12, -11, -22, -16 + gait * 0.3, furLo, 3);
+    czRR(ctx, -11 + gait * 0.5, -6, 4, 7.4, 1.3, furLo, CZ_INK, 1.6);
+    czRR(ctx, 3 - gait * 0.5, -6, 4, 7.4, 1.3, furLo, CZ_INK, 1.6);
+    czPoly(ctx, [[-13, -14], [10, -15], [13, -6], [-12, -5]], fur, CZ_INK, 2.1);
+    czPoly(ctx, [[-8, -13], [3, -13.4], [2, -9], [-7, -9]], furLo, null, 0);
+    czPoly(ctx, [[7, -12], [12, -10], [10, -6], [6, -7]], cream, null, 0);
+    czRR(ctx, -7 - gait * 0.55, -5.5, 4.2, 7.2, 1.3, fur, CZ_INK, 1.7);
+    czRR(ctx, 6 + gait * 0.55, -5.5, 4.2, 7.2, 1.3, fur, CZ_INK, 1.7);
+    czPoly(ctx, [[6, -22], [16, -21], [22, -16], [20, -12], [7, -12]], fur, CZ_INK, 2);
+    czPoly(ctx, [[16, -17], [22, -16], [20, -13], [15, -13]], furLo, null, 0);
+    czPoly(ctx, [[9, -22], [11, -29], [14, -21]], furLo, CZ_INK, 1.6);
+    czPoly(ctx, [[13, -21], [16, -28], [18, -20]], fur, CZ_INK, 1.6);
+    ctx.fillStyle = "#f8fafc"; ctx.fillRect(14, -18, 2.6, 2.2);
+    ctx.fillStyle = CZ_INK; ctx.fillRect(15.2, -17.6, 1.4, 1.6);
+    ctx.fillStyle = CZ_INK; ctx.beginPath(); ctx.arc(21, -15, 1.6, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    czHpBar(ctx, a.x, a.y - 32, 30, a.hp, a.maxHp, "#ef4444");
+  }
+
+  function drawBearSprite(ctx, a, now) {
+    const hit = (a.hitFlash || 0) > 0;
+    const gait = Math.sin((now || 0) * 0.01 + a.x) * 3;
+    ctx.save();
+    ctx.translate(a.x, a.y);
+    ctx.scale((a.facing < 0 ? -1 : 1) * 1.52, 1.48);
+    czShadow(ctx, 20, 5, 1);
+    const fur = hit ? "#fecaca" : "#6b4428";
+    const furLo = "#3f2818";
+    const muzzle = "#c4a882";
+    czRR(ctx, -14 + gait * 0.3, -8, 6, 9, 1.6, furLo, CZ_INK, 1.8);
+    czRR(ctx, 4 - gait * 0.3, -8, 6, 9, 1.6, furLo, CZ_INK, 1.8);
+    czPoly(ctx, [[-18, -20], [12, -22], [18, -8], [-16, -6]], fur, CZ_INK, 2.3);
+    czPoly(ctx, [[-12, -18], [4, -19], [3, -12], [-11, -12]], furLo, null, 0);
+    czRR(ctx, -10 - gait * 0.4, -7, 6.2, 8.5, 1.6, fur, CZ_INK, 1.8);
+    czRR(ctx, 8 + gait * 0.4, -7, 6.2, 8.5, 1.6, fur, CZ_INK, 1.8);
+    ctx.fillStyle = fur; ctx.strokeStyle = CZ_INK; ctx.lineWidth = 2.1;
+    ctx.beginPath(); ctx.ellipse(16, -18, 9, 8, 0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = furLo; ctx.beginPath(); ctx.arc(12, -26, 3.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(20, -25, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = muzzle; ctx.beginPath(); ctx.ellipse(22, -16, 5, 3.6, 0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = CZ_INK; ctx.beginPath(); ctx.arc(25, -16.5, 1.7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f8fafc"; ctx.fillRect(17, -20, 2.6, 2.2);
+    ctx.fillStyle = CZ_INK; ctx.fillRect(18, -19.6, 1.4, 1.6);
+    ctx.restore();
+    czHpBar(ctx, a.x, a.y - 42, 36, a.hp, a.maxHp, "#ef4444");
+  }
+
+  function drawCrawlerVariant(ctx, z, isNight, now) {
+    const hit = (z.hitFlash || 0) > 0;
+    const crawl = Math.sin((z.anim || 0) * 5) * 3.5;
+    ctx.save();
+    ctx.translate(z.x, z.y);
+    ctx.scale(z.facing < 0 ? -1 : 1, 1);
+    czShadow(ctx, 18, 4, 1);
+    const skin = hit ? "#fecaca" : CZ_PAL.zSkin;
+    // no legs — dragging torso only
+    czPoly(ctx, [[-16, -8], [8, -10], [11, -2], [-14, -1]], hit ? "#fca5a5" : "#4b5248", CZ_INK, 2.1);
+    czLine(ctx, -8, -6, 2, -6.4, "#d6ccb8", 1.3);
+    czPoly(ctx, [[4, -8], [20 + crawl * 0.5, -4], [19 + crawl * 0.5, -1], [3, -4]], skin, CZ_INK, 1.7);
+    ctx.fillStyle = skin; ctx.strokeStyle = CZ_INK; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(12, -12, 7.4, 6.6, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = isNight ? "#fef08a" : "#d4f07a"; ctx.fillRect(14, -14, 2.6, 2.2);
+    if (z.decap) {
+      ctx.fillStyle = "#7f1d1d"; ctx.beginPath(); ctx.arc(12, -12, 4, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    czHpBar(ctx, z.x, z.y - 26, 32, z.hp, z.maxHp, "#f59e0b");
+  }
+
+  function drawDecapWalker(ctx, z, isNight, now) {
+    ctx.save();
+    ctx.translate(z.x, z.y);
+    ctx.scale(z.facing < 0 ? -1 : 1, 1);
+    czShadow(ctx, 13, 4.4, 1);
+    const sh = Math.sin((z.anim || 0) * 4) * 3;
+    czPoly(ctx, [[-6 + sh, -16], [0 + sh, -16], [1 + sh, 0], [-7 + sh, 0]], "#31363e", CZ_INK, 1.8);
+    czPoly(ctx, [[0 - sh, -16], [6 - sh, -16], [7 - sh, 0], [-1 - sh, 0]], "#3a4048", CZ_INK, 1.8);
+    czPoly(ctx, [[-10, -38], [10, -38], [9, -16], [-9, -16]], "#545b56", CZ_INK, 2.1);
+    // stump neck
+    czPoly(ctx, [[-4, -40], [5, -40], [4, -36], [-3, -36]], "#7f1d1d", CZ_INK, 1.5);
+    ctx.fillStyle = "#991b1b"; ctx.beginPath(); ctx.arc(1, -40, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function refreshEliteOverlay(ctx, z, isNight, now) {
+    const kind = z.kind;
+    if (kind !== "soldier" && kind !== "hazmat" && kind !== "charged") return;
+    ctx.save();
+    ctx.translate(z.x, z.y);
+    ctx.scale(z.facing < 0 ? -1 : 1, 1);
+    if (kind === "soldier") {
+      // stronger helmet + vest read
+      czPoly(ctx, [[-10, -50], [-8, -60], [4, -62], [12, -54], [11, -48], [-8, -47]], "#3d4a32", CZ_INK, 2);
+      czPoly(ctx, [[-9, -49], [12, -48], [11, -45], [-8, -46]], "#2a3324", CZ_INK, 1.3);
+      czRR(ctx, -10, -36, 20, 14, 2, "#2f3828", CZ_INK, 1.8);
+      czRR(ctx, -6, -32, 5, 5, 0.8, "#4b5640", CZ_INK, 1.1);
+      czRR(ctx, 2, -32, 5, 5, 0.8, "#4b5640", CZ_INK, 1.1);
+    } else if (kind === "hazmat") {
+      czPoly(ctx, [[-11, -40], [-10, -58], [4, -60], [13, -52], [12, -38], [2, -36]], "#c9a227", CZ_INK, 2);
+      czRR(ctx, 2, -52, 10, 8, 2, "#38bdf8", CZ_INK, 1.6);
+      czLine(ctx, 4, -50, 10, -46, CZ_INK, 1.3);
+      czRR(ctx, -14, -34, 6, 14, 2, "#4b5563", CZ_INK, 1.5);
+      czRR(ctx, -8, -30, 16, 12, 2, "#b8961e", CZ_INK, 1.6);
+    } else if (kind === "charged") {
+      const sp = Math.sin((now || 0) * 0.03);
+      const g = ctx.createRadialGradient(0, -28, 4, 0, -28, 34);
+      g.addColorStop(0, "rgba(125,211,252,0.5)"); g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -28, 34, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#e0f2fe"; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(-12, -22); ctx.lineTo(-20, -30 + sp * 4); ctx.lineTo(-14, -38); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(12, -40); ctx.lineTo(20, -48 - sp * 3); ctx.lineTo(14, -54); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-6, -48); ctx.lineTo(-2, -58 + sp * 2); ctx.lineTo(6, -50); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawCorpseSprite(ctx, c, now) {
+    const t = clamp(c.t / 0.7, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = 0.35 + t * 0.65;
+    ctx.translate(c.x, c.y);
+    ctx.scale(c.facing < 0 ? -1 : 1, 1);
+    ctx.rotate((1 - t) * 0.9);
+    if (c.kind === "zdog" || c.kind === "wolf" || c.kind === "rabbit" || c.kind === "deer" || c.kind === "bear") {
+      czPoly(ctx, [[-12, -4], [12, -5], [10, 2], [-10, 2]], "#4b4338", CZ_INK, 1.6);
+    } else if (c.decap) {
+      czPoly(ctx, [[-12, -8], [10, -8], [9, 0], [-11, 0]], "#545b56", CZ_INK, 1.7);
+      ctx.fillStyle = "#7f1d1d"; ctx.beginPath(); ctx.arc(12, -10, 4, 0, Math.PI * 2); ctx.fill();
+    } else {
+      czPoly(ctx, [[-14, -6], [12, -7], [11, 1], [-13, 1]], "#4b5248", CZ_INK, 1.7);
+    }
+    ctx.restore();
+  }
+
+  function drawV10ItemIcon(g, id) {
+    const O = "#141218";
+    const oRect = (x, y, w, h, col) => { px(g, x, y, w, h, O); px(g, x + 1, y + 1, w - 2, h - 2, col); };
+    if (id === "stone_shovel") { for (let k = 0; k < 10; k++) px(g, 3 + k, 13 - k, 2, 2, "#8b5e34"); oRect(9, 1, 6, 6, "#9aa3ad"); return true; }
+    if (id === "splint") { oRect(3, 6, 10, 4, "#d6c7a1"); px(g, 4, 5, 2, 6, "#8b5e34"); px(g, 10, 5, 2, 6, "#8b5e34"); return true; }
+    if (id === "plaster_cast") { oRect(4, 2, 8, 12, "#e5e7eb"); px(g, 5, 6, 6, 2, "#cbd5e1"); return true; }
+    if (id === "aloe_cream") { oRect(4, 3, 8, 11, "#86efac"); px(g, 6, 5, 4, 3, "#f0fdf4"); return true; }
+    if (id === "goldenrod_tea") { oRect(4, 3, 8, 11, "#cfe8f5"); px(g, 5, 7, 6, 6, "#eab308"); return true; }
+    if (id === "corn" || id === "corn_seed") { oRect(5, 2, 6, 12, "#eab308"); px(g, 6, 4, 4, 2, "#fde047"); return true; }
+    if (id === "potato" || id === "potato_seed") { oRect(3, 5, 10, 7, "#a3844a"); px(g, 5, 7, 2, 2, "#6b5428"); return true; }
+    if (id === "yucca" || id === "yucca_seed") { oRect(6, 2, 4, 12, "#67e8f9"); px(g, 4, 4, 8, 2, "#22d3ee"); return true; }
+    if (id === "goldenrod" || id === "goldenrod_seed") { oRect(7, 4, 2, 10, "#4d7c3a"); px(g, 4, 2, 8, 4, "#facc15"); return true; }
+    if (id === "aloe") { oRect(5, 3, 6, 11, "#4ade80"); px(g, 6, 5, 4, 2, "#bbf7d0"); return true; }
+    if (id === "sand") { oRect(3, 8, 10, 5, "#d6c08a"); px(g, 5, 6, 6, 3, "#e8d7a8"); return true; }
+    if (id === "concrete_mix") { oRect(3, 4, 10, 10, "#9ca3af"); px(g, 5, 6, 6, 3, "#6b7280"); return true; }
+    if (id === "water_filter") { oRect(4, 2, 8, 12, "#64748b"); px(g, 6, 5, 4, 6, "#38bdf8"); return true; }
+    if (id === "meat_stew") { oRect(3, 5, 10, 8, "#b45309"); px(g, 5, 7, 6, 3, "#f97316"); return true; }
+    if (id === "cornbread") { oRect(3, 5, 10, 7, "#d97706"); px(g, 5, 6, 6, 2, "#fbbf24"); return true; }
+    if (id === "bacon_eggs") { oRect(2, 6, 12, 6, "#fef3c7"); px(g, 4, 7, 4, 3, "#f8fafc"); px(g, 9, 7, 4, 3, "#b45309"); return true; }
+    if (id === "yucca_juice") { oRect(4, 2, 8, 12, "#cfe8f5"); px(g, 5, 6, 6, 7, "#22d3ee"); return true; }
+    if (id === "farm_plot") { oRect(2, 8, 12, 5, "#5a3b22"); px(g, 4, 5, 2, 4, "#4d7c3a"); px(g, 9, 4, 2, 5, "#4d7c3a"); return true; }
+    if (id === "dew_collector") { oRect(3, 4, 10, 10, "#64748b"); px(g, 5, 7, 6, 5, "#6d8a68"); return true; }
+    if (id === "cement_mixer") { oRect(2, 6, 12, 7, "#9ca3af"); px(g, 5, 3, 6, 6, "#6b7280"); return true; }
+    if (id === "barbed_wire") { px(g, 1, 7, 14, 2, "#9ca3af"); for (let k = 2; k < 14; k += 3) px(g, k, 5, 1, 6, O); return true; }
+    if (id === "dart_trap") { oRect(3, 4, 8, 10, "#475569"); px(g, 10, 7, 5, 2, "#38bdf8"); return true; }
+    return false;
+  }
+
+  function drawSupplyDropSprite(ctx, n, now) {
+    ctx.save(); ctx.translate(n.x, n.y);
+    contactShadow(ctx, 14, 4);
+    poly(ctx, [[-13, -16], [13, -16], [13, 0], [-13, 0]], "#8c5f32", INK, 2);
+    ctx.fillStyle = "#f97316"; ctx.fillRect(-4, -10, 8, 5);
+    ctx.fillStyle = "rgba(249,115,22,0.35)";
+    ctx.beginPath(); ctx.moveTo(-6, -16); ctx.quadraticCurveTo(Math.sin((now || 0) * 0.004) * 8, -50, 4, -78); ctx.lineTo(10, -78); ctx.quadraticCurveTo(6, -50, 8, -16); ctx.fill();
+    ctx.restore();
+  }
+
+  function showCreatureLineup() {
+    if (!W) return;
+    if (W.insidePoi && typeof exitPoi === "function") exitPoi();
+    W.insidePoi = null;
+    W.hour = 10;
+    W.px = 760; W.py = GROUND_Y;
+    W.zombies = [];
+    W.wildlife = [];
+    W.chickens = [];
+    W.corpses = [];
+    const y = GROUND_Y;
+    const kinds = ["cop", "spider", "zdog", "vulture", "soldier", "hazmat", "charged", "crawler", "walker"];
+    const base = W.px - 380;
+    kinds.forEach((k, i) => {
+      const z = makeZombie("line_" + k, k === "walker" ? "walker" : k, base + i * 92, y - 8);
+      z.facing = 1; z.anim = 1.4; z.lineup = true;
+      if (k === "vulture") { z.fly = true; z.swoopT = 0; z.y = y; }
+      if (k === "cop") z.copFuse = 2.4;
+      if (k === "spider") z.leapCd = 0.25;
+      if (k === "walker") z.decap = true;
+      W.zombies.push(z);
+    });
+    const animals = ["rabbit", "deer", "wolf", "bear"];
+    animals.forEach((k, i) => {
+      const hp = k === "bear" ? 260 : k === "wolf" ? 70 : k === "deer" ? 40 : 10;
+      W.wildlife.push({ id: "line_w_" + k, kind: k, x: base + 50 + i * 180, y: y + 48, hp, maxHp: hp, facing: 1, fleeT: (k === "rabbit" || k === "deer") ? 2 : 0, atkCd: 0, hitFlash: 0, lineup: true });
+    });
+    W.lineupMode = true;
+  }
+
+
+  // ===== v10: 7DTD feel — Blood Moon, specials, heat, airdrops, quests, injuries, farm, POI tiers, wildlife, headshots, horde kit =====
+  const POI_TIER = {
+    house:1, log_cabin:1, trailer:1, colonial:1,
+    gas_station:2, diner:2, barn:2, garage:2, ranger:2,
+    pharmacy:3, hardware:3, bookstore:3, apartment:3,
+    gun_store:4, police:4, firehouse:4, warehouse:4,
+    bunker:5, trader:0
+  };
+  const CROP_DEFS = {
+    corn:      { seed:"corn_seed",      name:"Corn",      grow:2, biomes:null },
+    potato:    { seed:"potato_seed",    name:"Potato",    grow:2, biomes:null },
+    yucca:     { seed:"yucca_seed",     name:"Yucca",     grow:2, biomes:["desert"] },
+    goldenrod: { seed:"goldenrod_seed", name:"Goldenrod", grow:2, biomes:["pine_forest","burnt_forest"] }
+  };
+  const INJURY_META = {
+    sprain:     { ico:"🦵", name:"Sprain",     cure:"Splint" },
+    broken:     { ico:"🦴", name:"Break",      cure:"Cast" },
+    concussion: { ico:"💫", name:"Concuss",    cure:"Pills" },
+    abrasion:   { ico:"🩸", name:"Scrape",     cure:"Bandage" },
+    dysentery:  { ico:"🤢", name:"Dysentery",  cure:"Tea" }
+  };
+
+  function poiTierOf(b) {
+    if (!b) return 1;
+    if (b.tier) return b.tier;
+    return POI_TIER[b.kind] != null ? POI_TIER[b.kind] : 1;
+  }
+  function skullsFor(tier) {
+    const n = clamp(tier || 1, 0, 5);
+    return n ? "☠".repeat(n) : "";
+  }
+  function daysUntilBloodMoon() {
+    if (!W || !W.settings || !(W.settings.bloodMoonFreq > 0)) return null;
+    const freq = W.settings.bloodMoonFreq;
+    const mod = W.day % freq;
+    if (mod === 0) return 0;
+    return freq - mod;
+  }
+  function isBloodMoonNight() {
+    return !!(W && W.settings.bloodMoonFreq > 0 && (W.day % W.settings.bloodMoonFreq === 0) && (W.hour >= 22 || W.hour < 4));
+  }
+  function injuryChance(base) {
+    return Math.max(0.01, base * (1 - skillRank("fortitude") * 0.1));
+  }
+  function addInjury(kind, dur) {
+    if (!W) return;
+    W.injuries = W.injuries || {};
+    W.injuries[kind] = Math.max(W.injuries[kind] || 0, dur);
+    const meta = INJURY_META[kind];
+    if (meta) addFloat(W.px, W.py - 62, meta.name.toUpperCase() + "!", "#fca5a5");
+  }
+  function clearInjury(kind) {
+    if (!W || !W.injuries) return;
+    W.injuries[kind] = 0;
+  }
+  function injuryMoveMult() {
+    if (!W || !W.injuries) return 1;
+    if ((W.injuries.broken || 0) > 0) return 0.6;
+    if ((W.injuries.sprain || 0) > 0) return 0.8;
+    return 1;
+  }
+  function canSprintNow() {
+    return !(W && W.injuries && (W.injuries.broken || 0) > 0);
+  }
+  function concussionDmgMult() {
+    return (W && W.injuries && (W.injuries.concussion || 0) > 0) ? 0.85 : 1;
+  }
+  function dysenteryDrainMult() {
+    return (W && W.injuries && (W.injuries.dysentery || 0) > 0) ? 1.5 : 1;
+  }
+
+  function ensureV10() {
+    if (!W) return;
+    W.injuries = Object.assign({ sprain:0, broken:0, concussion:0, abrasion:0, dysentery:0 }, W.injuries || {});
+    W.wildlife = W.wildlife || [];
+    W.traderPoints = W.traderPoints || 0;
+    W.questOffers = Array.isArray(W.questOffers) ? W.questOffers : [];
+    W.pendingReward = W.pendingReward || null;
+    W.airdrop = W.airdrop || null;
+    W.airdropDay = W.airdropDay || 0;
+    W.hordeStage = W.hordeStage || 0;
+    W.bmDawnCrate = !!W.bmDawnCrate;
+    W.bmActive = !!W.bmActive;
+    W.gotShovel = !!W.gotShovel;
+    W.dewAcc = W.dewAcc || 0;
+    W.baconBuff = W.baconBuff || 0;
+    W.wildlifeSpawned = W.wildlifeSpawned || {};
+    W.plane = W.plane || null;
+    W.acidPuddles = W.acidPuddles || [];
+    W.decals = W.decals || [];
+    for (const b of W.buildings || []) {
+      if (b.tier == null) b.tier = POI_TIER[b.kind] != null ? POI_TIER[b.kind] : 1;
+    }
+    for (const n of W.lootNodes || []) {
+      if (n.looted && n.lootedDay == null) n.lootedDay = Math.max(1, (W.day || 1) - 1);
+    }
+  }
+
+  function resetPoiForQuest(poi) {
+    if (!poi || poi.kind === "trader") return;
+    poi.cleared = false;
+    for (const n of W.lootNodes || []) {
+      if (n.buildingId === poi.id && !n.questFetch && n.label !== "Quest Satchel" && n.label !== "Infested Cache") {
+        n.looted = false; n.lootedDay = null;
+      }
+    }
+    W.zombies = (W.zombies || []).filter((z) => z.interior !== poi.id);
+  }
+
+  function spawnQuestGenerators(poi, count) {
+    W.lootNodes = (W.lootNodes || []).filter((n) => !(n.questGen && n.buildingId === poi.id));
+    const n = count || 1;
+    for (let i = 0; i < n; i++) {
+      W.lootNodes.push({
+        id: "qgen_" + poi.id + "_" + i + "_" + Date.now(),
+        buildingId: poi.id, interior: true,
+        x: poi.x + 70 + i * 90, y: INT_MIN_Y + 10 + (i % 2) * 10,
+        label: "Backup Generator", ico: "gen", looted: false, questGen: true, genTries: 0, powered: false
+      });
+    }
+  }
+
+  function offerTraderQuests() {
+    ensureV10();
+    if (W.quests.active) return W.questOffers;
+    const tier = traderTier();
+    const pool = ["clear", "fetch", "buried"];
+    if (tier >= 2) pool.push("restore", "fetchclear");
+    if (tier >= 3) pool.push("infested");
+    const picks = [];
+    const used = {};
+    let guard = 0;
+    while (picks.length < 3 && guard++ < 24) {
+      const kind = pool[Math.floor(Math.random() * pool.length)];
+      if (used[kind] && picks.length < pool.length) continue;
+      const q = makeTraderQuest(kind);
+      if (!q) continue;
+      used[kind] = true;
+      q.offerId = "off_" + picks.length + "_" + Date.now();
+      picks.push(q);
+    }
+    while (picks.length < 3) {
+      const q = makeTraderQuest(picks.length % 2 ? "fetch" : "clear");
+      if (!q) break;
+      q.offerId = "offx_" + picks.length;
+      picks.push(q);
+    }
+    W.questOffers = picks;
+    return picks;
+  }
+
+  function acceptQuestOffer(offerId) {
+    ensureV10();
+    const q = (W.questOffers || []).find((x) => x.offerId === offerId);
+    if (!q) return;
+    if (q.kind === "buried" && !W.gotShovel) {
+      addItem("stone_shovel", 1, true);
+      W.gotShovel = true;
+      pushToast("Trader tossed you a Stone Shovel for the dig.");
+    }
+    const poi = q.poiId ? W.buildings.find((b) => b.id === q.poiId) : null;
+    if (poi) {
+      resetPoiForQuest(poi);
+      if (q.kind === "clear") populateInterior(poi, Math.max(2, 2 + (q.tier || 1)));
+      else if (q.kind === "infested") populateInterior(poi, Math.max(3, Math.round((2 + (q.tier || 1)) * 1.5)));
+      else if (q.kind === "fetch" || q.kind === "fetchclear") {
+        populateInterior(poi);
+        const spot = fetchSatchelSpot(poi);
+        W.lootNodes = W.lootNodes.filter((n) => !(n.questFetch && n.buildingId === poi.id));
+        W.lootNodes.push({ id:"qs_" + Date.now(), buildingId: poi.id, interior:true, x: spot.x, y: spot.y, label:"Quest Satchel", ico:"crate", looted:false, questFetch:true });
+        q.x = spot.x; q.y = spot.y;
+      } else if (q.kind === "restore") {
+        populateInterior(poi, 2);
+        spawnQuestGenerators(poi, (q.tier || 1) >= 4 ? 2 : 1);
+        q.goal = (q.tier || 1) >= 4 ? 2 : 1;
+      } else if (q.kind === "buried") {
+        populateInterior(poi, 1);
+      }
+      if (q.kind === "infested") {
+        W.lootNodes.push({
+          id: "icache_" + poi.id, buildingId: poi.id, interior: true,
+          x: poi.x + poi.w - 56, y: INT_MAX_Y - 6, label: "Infested Cache", ico: "crate", looted: false, infestedCache: true
+        });
+      }
+    }
+    W.quests.active = q;
+    W.questOffers = [];
+    W.waypoint = { x: q.x, y: q.y || GROUND_Y, label: "Quest" };
+    pushToast("Accepted: " + q.title);
+  }
+
+  function questRewardOptions(q) {
+    const tier = (q && q.tier) || 1;
+    const gs = gameStage();
+    const pool = [
+      ["bandage", 3], ["canned_beans", 3], ["ammo_9mm", 12], ["forged_iron", 3],
+      ["painkillers", 2], ["splint", 1], ["corn_seed", 2], ["potato_seed", 2]
+    ];
+    if (tier >= 2) pool.push(["ammo_shell", 8], ["pipe", 1], ["aloe_cream", 1]);
+    if (tier >= 3) pool.push(["pistol", 1], ["medkit", 1], ["mag_firearm", 1], ["plaster_cast", 1]);
+    if (tier >= 4) pool.push(["shotgun", 1], ["ammo_rifle", 10], ["mag_tech", 1]);
+    if (tier >= 5 || gs >= 30) pool.push(["rifle", 1], ["military_armor", 1], ["silencer_mod", 1]);
+    const opts = [];
+    const used = {};
+    let g = 0;
+    while (opts.length < 3 && g++ < 20) {
+      const it = pool[Math.floor(Math.random() * pool.length)];
+      if (used[it[0]]) continue;
+      used[it[0]] = true;
+      opts.push(it);
+    }
+    while (opts.length < 3) opts.push(["bandage", 2]);
+    return opts;
+  }
+
+  function beginQuestTurnIn(q) {
+    if (!q) return;
+    if (!nearTraderPost(160)) { pushToast("Return to Trader to turn in"); return; }
+    W.pendingReward = { q, options: questRewardOptions(q) };
+    renderPanel();
+  }
+
+  function finishQuestTurnIn(pickIdx) {
+    const pr = W.pendingReward;
+    if (!pr || !pr.q) return;
+    const q = pr.q;
+    const pick = pr.options[pickIdx] || pr.options[0];
+    W.dukes += q.reward || 80;
+    awardXp(q.xp || 60);
+    if (pick) giveItems([[pick[0], pick[1]]], W.px, W.py);
+    W.quests.completed = (W.quests.completed || 0) + 1;
+    W.traderPoints = (W.traderPoints || 0) + (q.tier || 1);
+    while (W.traderPoints >= 6 && traderTier() < 5) {
+      W.traderPoints -= 6;
+      W.traderTier = traderTier() + 1;
+      pushToast("Trader Tier up! Now Tier " + W.traderTier);
+    }
+    W.quests.active = null;
+    W.pendingReward = null;
+    W.questOffers = [];
+    pushToast("Quest complete! +" + (q.reward || 80) + " Dukes, XP, and " + itemName(pick[0]) + ". Tier pts " + W.traderPoints + "/6.");
+    renderHotbar(); renderPanel(); syncHud();
+  }
+
+  function makeBuriedQuest() {
+    const poi = nearestQuestPoi();
+    const cx = poi ? (poi.x + poi.w + 80) : (W.px + 380);
+    const cy = laneY(cx * 0.01, false);
+    const stashX = cx + randInt(-40, 40);
+    return {
+      kind:"buried", tier: traderTier(), title:"Buried Supplies near " + (poi ? poi.label : "the road"),
+      goal:1, prog:0, poiId: poi ? poi.id : null, x: cx, y: cy,
+      searchX: cx, searchY: cy, stashX, stashY: cy, radius: 220, digs: 0,
+      reward: 65 + traderTier() * 28, xp: 48 + traderTier() * 20, needReturn: true
+    };
+  }
+  function makeRestoreQuest() {
+    const poi = nearestQuestPoi();
+    if (!poi) return null;
+    return {
+      kind:"restore", tier: Math.max(2, traderTier()), title:"Restore Power at " + poi.label,
+      goal: traderTier() >= 4 ? 2 : 1, prog:0, poiId: poi.id, x: poi.x + poi.w / 2, y: GROUND_Y,
+      reward: 80 + traderTier() * 32, xp: 55 + traderTier() * 22, needReturn: true
+    };
+  }
+  function makeInfestedQuest() {
+    const poi = nearestQuestPoi();
+    if (!poi) return null;
+    return {
+      kind:"infested", tier: Math.max(3, traderTier()), title:"Infested Clear: " + poi.label,
+      goal: 3, prog:0, poiId: poi.id, x: poi.x + poi.w / 2, y: GROUND_Y,
+      reward: 110 + traderTier() * 40, xp: 80 + traderTier() * 28
+    };
+  }
+  function makeFetchClearQuest() {
+    const poi = nearestQuestPoi();
+    if (!poi) return null;
+    return {
+      kind:"fetchclear", tier: Math.max(2, traderTier()), title:"Fetch & Clear " + poi.label,
+      goal: 2, prog:0, fetched:false, cleared:false, poiId: poi.id, x: poi.x + poi.w / 2, y: GROUND_Y,
+      reward: 90 + traderTier() * 34, xp: 70 + traderTier() * 24, needReturn: true
+    };
+  }
+
+  function pickHordeKind(stage, remaining) {
+    if (remaining === 0) return "boss";
+    const r = Math.random();
+    if (stage >= 50) {
+      if (r < 0.12) return "demolisher";
+      if (r < 0.24) return "charged";
+      if (r < 0.36) return "radiated";
+      if (r < 0.48) return "cop";
+      if (r < 0.58) return "spider";
+      if (r < 0.70) return "zdog";
+      if (r < 0.82) return "feral";
+      return "walker";
+    }
+    if (stage >= 30) {
+      if (r < 0.14) return "cop";
+      if (r < 0.26) return "spider";
+      if (r < 0.40) return "zdog";
+      if (r < 0.55) return "feral";
+      if (r < 0.66) return "soldier";
+      return r < 0.82 ? "walker" : "crawler";
+    }
+    if (stage >= 15) {
+      if (r < 0.18) return "zdog";
+      if (r < 0.38) return "feral";
+      if (r < 0.50) return "crawler";
+      return "walker";
+    }
+    return r < 0.22 ? "crawler" : "walker";
+  }
+
+  function hordeFocus() {
+    if (!W) return { x: 0, y: GROUND_Y };
+    if (W.hasBedroll && Math.hypot(W.bedX - W.px, (W.bedY || GROUND_Y) - W.py) < 900) {
+      return { x: W.bedX, y: W.bedY || GROUND_Y };
+    }
+    const claimed = Object.keys(W.claimedPois || {});
+    for (const id of claimed) {
+      const b = W.buildings.find((x) => x.id === id);
+      if (b && Math.abs((b.x + b.w / 2) - W.px) < 900) return { x: b.x + b.w / 2, y: GROUND_Y };
+    }
+    return { x: W.px, y: W.py };
+  }
+
+  function dropDawnCrate() {
+    if (!W || W.bmDawnCrate) return;
+    W.bmDawnCrate = true;
+    const x = (W.hasBedroll ? W.bedX : W.px) + 48;
+    const y = clampWalkY((W.hasBedroll ? W.bedY : W.py) + 8, false);
+    W.lootNodes.push({
+      id: "dawn_" + Date.now(), x, y, label: "Horde Supply Crate", ico: "crate", looted: false, dawnCrate: true
+    });
+    const dukes = 40 + 10 * (W.bloodMoons || 1);
+    W.dukes += dukes;
+    pushToast("HORDE SURVIVED — Day " + W.day + "! Supply crate +" + dukes + " Dukes.");
+    addFloat(x, y - 30, "HORDE SURVIVED", "#fde047");
+  }
+
+  function spawnAirdrop(force) {
+    ensureV10();
+    if (!force && W.airdrop && !W.airdrop.looted) return;
+    const side = Math.random() < 0.5 ? -1 : 1;
+    const dist = 600 + Math.random() * 800;
+    const x = W.px + side * dist;
+    const y = laneY(Date.now() * 0.001, false);
+    W.plane = { x: W.px - 700, y: HORIZON_Y - 40, vx: 240, dropping: false, dropX: x };
+    W.airdrop = { x, y, landed: false, landT: 0, smoke: true, looted: false, day: W.day, wander: false, id: "air_" + Date.now() };
+    W.airdropDay = W.day;
+    pushToast("Airdrop inbound! Follow the orange smoke.");
+  }
+
+  function landAirdrop() {
+    if (!W.airdrop || W.airdrop.landed) return;
+    W.airdrop.landed = true;
+    W.airdrop.landT = 0;
+    W.lootNodes.push({
+      id: W.airdrop.id, x: W.airdrop.x, y: W.airdrop.y, label: "Supply Drop", ico: "crate",
+      looted: false, airdrop: true
+    });
+    addFloat(W.airdrop.x, W.airdrop.y - 28, "SUPPLY DROP", "#fb923c");
+  }
+
+  function tickAirdrop(dt) {
+    if (W.plane) {
+      W.plane.x += W.plane.vx * dt;
+      if (!W.plane.dropping && W.airdrop && W.plane.x >= W.airdrop.x) {
+        W.plane.dropping = true;
+        landAirdrop();
+      }
+      if (W.plane.x > W.px + 900) W.plane = null;
+    }
+    if (!W.airdrop) {
+      if (W.day % 3 === 0 && W.hour >= 12 && W.hour < 12.4 && W.airdropDay !== W.day) spawnAirdrop(false);
+      return;
+    }
+    if (W.airdrop.landed) {
+      W.airdrop.landT = (W.airdrop.landT || 0) + dt;
+      if (!W.airdrop.wander && W.airdrop.landT >= 45) {
+        W.airdrop.wander = true;
+        const n = randInt(2, 4);
+        for (let i = 0; i < n; i++) {
+          const kind = (gameStage() > 18 && Math.random() < 0.35) ? "feral" : "walker";
+          W.zombies.push(makeZombie("adz_" + Date.now() + "_" + i, kind, W.airdrop.x + randInt(-80, 80), clampWalkY(W.airdrop.y + randInt(-12, 12), false)));
+        }
+        pushToast("Zombies are wandering toward the drop.");
+      }
+      const node = (W.lootNodes || []).find((n) => n.id === W.airdrop.id);
+      if (node && node.looted) W.airdrop.looted = true;
+      if (W.day - (W.airdrop.day || W.day) >= 2) {
+        W.lootNodes = W.lootNodes.filter((n) => n.id !== W.airdrop.id);
+        W.airdrop = null;
+      }
+    }
+  }
+
+  function addHeat(n) { if (W) W.heat = (W.heat || 0) + n; }
+
+  function tickHeatSources(dt) {
+    if (!W) return;
+    for (const s of W.structures || []) {
+      if (s.kind === "forge" || s.kind === "furnace") addHeat(0.25 * dt);
+      if (s.kind === "campfire") addHeat(0.12 * dt);
+    }
+  }
+
+  function screamerCallCount() {
+    return Math.min(8, 3 + Math.floor(gameStage() / 12));
+  }
+
+  function tickInjuries(dt) {
+    if (!W || !W.injuries) return;
+    for (const k of Object.keys(W.injuries)) {
+      if (W.injuries[k] > 0) W.injuries[k] = Math.max(0, W.injuries[k] - dt);
+    }
+    if ((W.injuries.abrasion || 0) > 0) {
+      W.abrAcc = (W.abrAcc || 0) + dt;
+      if (W.abrAcc >= 6) { W.abrAcc = 0; W.hp -= 1; }
+    }
+    if (W.baconBuff > 0) W.baconBuff = Math.max(0, W.baconBuff - dt);
+  }
+
+  function rollHitInjuries(z) {
+    if (!z) return;
+    const heavy = z.kind === "tank" || z.kind === "boss" || z.kind === "juggernaut" || z.kind === "feral" || z.kind === "bear";
+    if (heavy && Math.random() < injuryChance(0.12)) addInjury("sprain", 90);
+    if ((z.kind === "boss" || z.kind === "juggernaut" || z.kind === "bear") && Math.random() < injuryChance(0.05)) addInjury("broken", 180);
+    if (heavy && Math.random() < injuryChance(0.08)) addInjury("concussion", 60);
+    if (Math.random() < injuryChance(0.15)) addInjury("abrasion", 90);
+  }
+
+  function treatInjuryWith(id) {
+    if (!W) return false;
+    if (id === "splint" && (W.injuries.sprain || 0) > 0) { clearInjury("sprain"); pushToast("Splint applied. Leg sprain eased."); return true; }
+    if (id === "plaster_cast" && (W.injuries.broken || 0) > 0) { W.injuries.broken = Math.max(8, W.injuries.broken * 0.5); pushToast("Plaster Cast set. Break time halved, sprint restored soon."); return true; }
+    if (id === "painkillers" && (W.injuries.concussion || 0) > 0) { clearInjury("concussion"); }
+    if ((id === "bandage" || id === "aloe_cream") && (W.injuries.abrasion || 0) > 0) { clearInjury("abrasion"); pushToast("Abrasion dressed."); return id === "aloe_cream"; }
+    if (id === "goldenrod_tea" && (W.injuries.dysentery || 0) > 0) { clearInjury("dysentery"); pushToast("Goldenrod Tea settled your stomach."); return true; }
+    return false;
+  }
+
+  function tickFarmAndDew(dt) {
+    const hours = dt * dayHourSpeed();
+    for (const s of W.structures || []) {
+      if (s.kind === "farm_plot" && s.crop && s.plantedDay != null) {
+        s.ripe = (nowDay() - s.plantedDay) >= (CROP_DEFS[s.crop] ? CROP_DEFS[s.crop].grow : 2);
+      }
+      if (s.kind === "dew_collector") {
+        s.dewAcc = (s.dewAcc || 0) + hours;
+        const cap = 3;
+        while (s.dewAcc >= 6 && (s.stored || 0) < cap) {
+          s.dewAcc -= 6;
+          s.stored = (s.stored || 0) + 1;
+          s.waterKind = s.filtered ? "boiled_water" : "dirty_water";
+        }
+        if ((s.stored || 0) >= cap) s.dewAcc = Math.min(s.dewAcc, 6);
+      }
+    }
+  }
+
+  function tickLootRespawn() {
+    if (!W) return;
+    for (const n of W.lootNodes || []) {
+      if (!n.looted || n.drop || n.questFetch || n.questGen || n.airdrop || n.dawnCrate || n.infestedCache) continue;
+      const b = n.buildingId ? W.buildings.find((x) => x.id === n.buildingId) : null;
+      if (b && isPoiClaimed(b)) continue;
+      if (n.lootedDay != null && (W.day - n.lootedDay) >= 7) {
+        n.looted = false; n.lootedDay = null;
+      }
+    }
+  }
+
+  function spawnChunkWildlife(cx, biomeId, baseX) {
+    ensureV10();
+    const key = chunkKey(cx);
+    if (W.wildlifeSpawned[key]) return;
+    W.wildlifeSpawned[key] = true;
+    const seed = cx * 53 + 7;
+    const add = (kind, hp, x, y) => W.wildlife.push({ id: "wl_" + key + "_" + kind + "_" + W.wildlife.length, kind, x, y, hp, maxHp: hp, facing: 1, fleeT: 0, atkCd: 0, hitFlash: 0 });
+    if (biomeId === "pine_forest" || biomeId === "burnt_forest" || biomeId === "snow") {
+      if (seeded(seed) > 0.35) add("rabbit", 10, baseX + 480 + seeded(seed + 1) * 400, laneY(seed + 2, false));
+      if (seeded(seed + 3) > 0.55) add("deer", 40, baseX + 980 + seeded(seed + 4) * 300, laneY(seed + 5, false));
+    }
+    if ((biomeId === "snow" || biomeId === "pine_forest") && seeded(seed + 6) > 0.62) {
+      add("wolf", 70, baseX + 1300, laneY(seed + 7, false));
+    }
+    if (biomeId === "snow" && seeded(seed + 8) > 0.72) add("bear", 260, baseX + 1700, laneY(seed + 9, false));
+    if ((biomeId === "desert" || biomeId === "burnt_forest" || biomeId === "wasteland") && seeded(seed + 11) > 0.5) {
+      const z = makeZombie("vul_" + key, "vulture", baseX + 860, laneY(seed + 12, false));
+      z.fly = true;
+      if (!W.zombies.some((q) => q.kind === "vulture" && Math.abs(q.x - z.x) < 400)) W.zombies.push(z);
+    }
+  }
+
+  function maybeSpawnSpecialsForChunk(cx, biomeId, baseX) {
+    const night = W && isNightHour(W.hour);
+    const seed = cx * 17 + 3;
+    if (biomeId === "wasteland" && seeded(seed) > 0.7) {
+      W.zombies.push(makeZombie("copc_" + cx, "cop", baseX + 1500, laneY(seed, false)));
+    }
+    if (night && (biomeId === "snow" || biomeId === "wasteland") && seeded(seed + 2) > 0.55) {
+      const pack = 2 + (seeded(seed + 3) > 0.5 ? 1 : 0);
+      for (let i = 0; i < pack; i++) W.zombies.push(makeZombie("dogp_" + cx + "_" + i, "zdog", baseX + 1100 + i * 36, laneY(seed + i, false)));
+    }
+    if (night && seeded(seed + 5) > 0.7) {
+      W.zombies.push(makeZombie("spd_" + cx, "spider", baseX + 740, laneY(seed + 5, false)));
+    }
+  }
+
+  function updateWildlife(dt, isNight) {
+    ensureV10();
+    for (let i = W.wildlife.length - 1; i >= 0; i--) {
+      const a = W.wildlife[i];
+      a.hitFlash = Math.max(0, (a.hitFlash || 0) - dt);
+      a.atkCd = Math.max(0, (a.atkCd || 0) - dt);
+      if (a.hp <= 0) {
+        if (a.kind === "rabbit") giveItems([["raw_meat", 1]], a.x, a.y);
+        else if (a.kind === "deer") giveItems([["raw_meat", randInt(2, 3)], ["leather", 1]], a.x, a.y);
+        else if (a.kind === "wolf") giveItems([["raw_meat", 2], ["leather", 1]], a.x, a.y);
+        else if (a.kind === "bear") giveItems([["raw_meat", 4], ["leather", 3]], a.x, a.y);
+        addFloat(a.x, a.y - 22, "HUNT", "#fde047");
+        W.wildlife.splice(i, 1);
+        continue;
+      }
+      const d = Math.hypot(a.x - W.px, a.y - W.py);
+      if (a.kind === "rabbit" || a.kind === "deer") {
+        if (d < (a.kind === "deer" ? 140 : 100) || a.fleeT > 0) {
+          a.fleeT = Math.max(0, a.fleeT - dt);
+          a.facing = a.x >= W.px ? 1 : -1;
+          const spd = a.kind === "deer" ? 150 : 128;
+          a.x += a.facing * spd * dt;
+          a.y = clampWalkY(a.y + ((W.py >= a.y ? -1 : 1) * 30 * dt), false);
+        }
+      } else if (a.kind === "wolf") {
+        const hostile = isNight || d < 90;
+        if (hostile && d < 280) {
+          a.facing = W.px >= a.x ? 1 : -1;
+          if (d > 28) { a.x += a.facing * 120 * dt; a.y += ((W.py - a.y) * 1.4 * dt); a.y = clampWalkY(a.y, false); }
+          else if (a.atkCd <= 0) {
+            const dmg = Math.max(4, Math.round(10 * (1 - armorStats().armor * 0.06)));
+            W.hp -= dmg; W.hitFlash = 0.18; a.atkCd = 1.1;
+            addFloat(W.px, W.py - 50, "-" + dmg, "#ef4444");
+            rollHitInjuries({ kind: "feral" });
+          }
+        }
+      } else if (a.kind === "bear") {
+        if (d < 120) {
+          a.facing = W.px >= a.x ? 1 : -1;
+          if (d > 32) { a.x += a.facing * 78 * dt; a.y += ((W.py - a.y) * dt); a.y = clampWalkY(a.y, false); }
+          else if (a.atkCd <= 0) {
+            const dmg = Math.max(6, Math.round(24 * (1 - armorStats().armor * 0.06)));
+            W.hp -= dmg; W.hitFlash = 0.22; a.atkCd = 1.35;
+            addFloat(W.px, W.py - 50, "-" + dmg, "#ef4444");
+            rollHitInjuries({ kind: "bear" });
+          }
+        }
+      }
+    }
+  }
+
+  function harvestAnimalBonus(a) {
+    const wep = currentWeapon();
+    if (wep.id === "bone_knife" || wep.id === "katana") {
+      giveItems([["raw_meat", 1]], a.x, a.y);
+      addFloat(a.x, a.y - 34, "+1 Meat", "#fca5a5");
+    }
+  }
+
+  function hitWildlife(dmg, range) {
+    let hit = false;
+    for (const a of W.wildlife || []) {
+      const dx = (a.x - W.px) * W.facing, dy = Math.abs(a.y - W.py);
+      if (dx > -20 && dx <= range + 20 && dy <= Y_HIT_TOL) {
+        a.hp -= dmg; a.hitFlash = 0.16; a.fleeT = 3;
+        addFloat(a.x, a.y - 24, "-" + dmg, "#fde047");
+        hit = true;
+      }
+    }
+    return hit;
+  }
+
+  function zombieHeadBand(z) {
+    if (!z) return { top: 50, bot: 34 };
+    if (z.kind === "crawler" || z.kind === "spider") return { top: 22, bot: 10 };
+    if (z.kind === "zdog") return { top: 22, bot: 10 };
+    if (z.kind === "vulture") return { top: 86, bot: 68 };
+    if (z.kind === "tank" || z.kind === "boss" || z.kind === "juggernaut") return { top: 72, bot: 50 };
+    return { top: 58, bot: 38 };
+  }
+  function isHeadHitY(z, hitY) {
+    const band = zombieHeadBand(z);
+    const local = (z.y || GROUND_Y) - hitY;
+    return local >= band.bot && local <= band.top + 8;
+  }
+  function applyZombieDamage(z, dmg, opt) {
+    if (!z) return 0;
+    opt = opt || {};
+    let out = dmg;
+    if (opt.head) out = Math.round(out * 2);
+    if (z.kind === "soldier" && (opt.bullet || opt.arrow)) out = Math.round(out * 0.6);
+    z.hp -= out; z.hitFlash = 0.16;
+    if (opt.head) addFloat(z.x, z.y - 58, "HEADSHOT! -" + out, "#fde047");
+    else addFloat(z.x, z.y - 48, (opt.tag || "") + "-" + out, opt.color || "#fde047");
+    if (!opt.head && (z.kind === "walker" || z.kind === "feral") && Math.random() < 0.08) {
+      z.crawlT = 4; z._wasKind = z.kind; z.kind = "crawler";
+      addFloat(z.x, z.y - 36, "CRAWLER!", "#fb923c");
+    }
+    if (z.hp <= 0 && opt.head) {
+      z.decap = true;
+      W.decals = W.decals || [];
+      W.decals.push({ x: z.x, y: z.y, t: 1.1, kind: "decap" });
+      addFloat(z.x, z.y - 70, "DECAP!", "#ef4444");
+    }
+    return out;
+  }
+
+  function tickCrawlRestore(z, dt) {
+    if (z.crawlT > 0) {
+      z.crawlT -= dt;
+      if (z.crawlT <= 0 && z._wasKind) { z.kind = z._wasKind; z._wasKind = null; }
+    }
+  }
+
+  function copExplode(z) {
+    if (!z || z.boomed) return;
+    z.boomed = true; z.hp = 0;
+    for (const s of W.structures) if (Math.hypot(s.x - z.x, s.y - z.y) < 80) s.hp -= 120;
+    if (Math.hypot(W.px - z.x, W.py - z.y) < 80) { W.hp -= 22; W.hitFlash = 0.3; }
+    spawnBoom(z.x, z.y, 80);
+    addFloat(z.x, z.y - 40, "COP BOOM!", "#fb923c");
+    SFX.play("gun");
+  }
+
+  function handleSpecialZombie(z, dt, isNight, isBM) {
+    if (!z) return false;
+    if (z.kind === "vulture") {
+      z.fly = true;
+      const hurt = W.hp < W.maxHp * 0.8;
+      z.swoopT = Math.max(0, (z.swoopT || 0) - dt);
+      if (!hurt) {
+        z.x += Math.sin((z.anim || 0) + z.x * 0.01) * 18 * dt;
+        z.anim = (z.anim || 0) + dt;
+        return true;
+      }
+      z.swoopCd = (z.swoopCd || 0) - dt;
+      if (z.swoopCd <= 0) { z.swoopCd = 2.5; z.swoopT = 0.7; }
+      const ty = z.swoopT > 0 ? W.py : (W.py - 70);
+      const tx = W.px;
+      const dx = tx - z.x, dy = ty - z.y, dd = Math.hypot(dx, dy) || 1;
+      z.facing = dx >= 0 ? 1 : -1;
+      z.x += (dx / dd) * 90 * dt;
+      z.y += (dy / dd) * 90 * dt;
+      if (z.swoopT > 0 && dd < 28 && z.atkCd <= 0) {
+        const dmg = Math.max(3, Math.round(6 * (1 - armorStats().armor * 0.05)));
+        W.hp -= dmg; z.atkCd = 1.1; W.hitFlash = 0.16;
+        addFloat(W.px, W.py - 50, "-" + dmg, "#ef4444");
+      }
+      return true;
+    }
+    if (z.kind === "cop") {
+      z.spitCd = (z.spitCd || 0) - dt;
+      const dist = Math.hypot(W.px - z.x, W.py - z.y);
+      if (z.hp < z.maxHp * 0.4) {
+        z.copFuse = (z.copFuse == null) ? 3 : z.copFuse - dt;
+        z.enraged = true;
+        if (z.copFuse <= 0) { copExplode(z); return true; }
+      }
+      if (dist < 260 && dist > 50 && z.spitCd <= 0) {
+        z.spitCd = 3;
+        const ang = Math.atan2((W.py - 20) - (z.y - 28), W.px - z.x);
+        W.projectiles.push({ x: z.x, y: z.y - 28, vx: Math.cos(ang) * 280, vy: Math.sin(ang) * 280, dmg: 10, life: 1.1, enemy: true, acid: true });
+        z.spitFx = 0.45;
+      }
+    }
+    if (z.kind === "spider") {
+      z.leapCd = (z.leapCd == null) ? (4 + Math.random() * 2) : z.leapCd - dt;
+      if (z.leapT > 0) {
+        z.leapT -= dt;
+        const t = 1 - Math.max(0, z.leapT) / (z.leapDur || 0.45);
+        z.x = z.leapX0 + (z.leapX1 - z.leapX0) * t;
+        z.y = z.leapY0 + (z.leapY1 - z.leapY0) * t - Math.sin(t * Math.PI) * 36;
+        if (z.leapT <= 0) { z.y = clampWalkY(z.leapY1, false); z.leapT = 0; }
+        return true;
+      }
+      const dist = Math.hypot(W.px - z.x, W.py - z.y);
+      if (z.leapCd <= 0 && dist < 240 && dist > 50) {
+        const leap = 140 + Math.random() * 60;
+        const dir = W.px >= z.x ? 1 : -1;
+        z.leapX0 = z.x; z.leapY0 = z.y;
+        z.leapX1 = z.x + dir * Math.min(leap, dist + 10);
+        z.leapY1 = W.py;
+        z.leapDur = 0.45; z.leapT = 0.45; z.leapCd = 4 + Math.random() * 2;
+        z.leapFx = 0.4;
+        return true;
+      }
+    }
+    if (z.kind === "zdog") {
+      // speed handled in main AI via zombieMoveSpeed
+    }
+    if (z.kind === "charged") {
+      z.burstT = (z.burstT || 0) + dt;
+      if (z.hp > 0 && z.hp < z.maxHp) z.hp = Math.min(z.maxHp, z.hp + dt * 2);
+    }
+    return false;
+  }
+
+  function zombieMoveSpeed(z, isNight, isBM) {
+    let spd = (z.kind === "crawler" || z.kind === "spider" ? 34 : z.kind === "feral" ? 112 : isNight || isBM ? 96 : 40);
+    if (z.kind === "zdog") spd = 150;
+    if (z.kind === "cop") spd = (z.hp < z.maxHp * 0.4) ? 130 : 70;
+    if (z.kind === "charged") {
+      const cycle = (z.burstT || 0) % 3;
+      spd = cycle < 1 ? 140 : (isNight || isBM ? 96 : 48);
+    }
+    if (z.enraged) spd *= 1.38;
+    return spd;
+  }
+
+  function hordeMoveTarget(z, isBM) {
+    if (!isBM) return { x: W.px, y: W.py };
+    const f = hordeFocus();
+    if (Math.hypot(f.x - z.x, f.y - z.y) < 70) return { x: W.px, y: W.py };
+    return f;
+  }
+
+  function tickBarbedAndDarts(dt) {
+    for (const s of W.structures || []) {
+      if (s.kind === "barbed_wire") {
+        for (const z of W.zombies) {
+          if (Math.hypot(z.x - s.x, z.y - s.y) < 26) {
+            z.hp -= dt * 6; z.slowT = 0.4; s.hp -= dt * 2;
+          }
+        }
+      }
+      if (s.kind === "dart_trap") {
+        if (!isPoweredAt(s.x, s.y)) continue;
+        s.fireCd = Math.max(0, (s.fireCd || 0) - dt);
+        if (s.fireCd <= 0) {
+          let t = null, md = 220;
+          for (const z of W.zombies) {
+            if (Math.abs((z.y || GROUND_Y) - s.y) > 36) continue;
+            const d = Math.abs(z.x - s.x);
+            if (d < md) { md = d; t = z; }
+          }
+          if (t) {
+            const dir = t.x >= s.x ? 1 : -1;
+            W.projectiles.push({ x: s.x, y: s.y - 16, vx: dir * 520, vy: 0, dmg: 18, life: 0.5, fromTurret: true, dart: true });
+            s.fireCd = 1.2;
+          }
+        }
+      }
+    }
+  }
+
+  function tryDigBuried() {
+    const q = W.quests && W.quests.active;
+    if (!q || q.kind !== "buried") return false;
+    const held = heldHotbarStack();
+    const shovel = (held && held.id === "stone_shovel") || countItem("stone_shovel") > 0;
+    if (!shovel) { pushToast("Need a Stone Shovel to dig."); return true; }
+    if (Math.hypot(W.px - q.searchX, W.py - (q.searchY || GROUND_Y)) > (q.radius || 220) + 20) return false;
+    W.searching = { node: { x: W.px, y: W.py, label: "Dirt", dig: true }, elapsed: 0, duration: 2, label: "Digging..." };
+    syncHud();
+    return true;
+  }
+
+  function completeDig() {
+    const q = W.quests && W.quests.active;
+    if (!q || q.kind !== "buried") return;
+    q.digs = (q.digs || 0) + 1;
+    q.radius = Math.max(48, (q.radius || 220) - 28);
+    q.searchX = q.searchX + (q.stashX - q.searchX) * 0.28;
+    q.searchY = q.searchY + ((q.stashY || GROUND_Y) - q.searchY) * 0.28;
+    q.x = q.searchX; q.y = q.searchY;
+    if (Math.random() < 0.25) {
+      const n = randInt(1, 2);
+      for (let i = 0; i < n; i++) W.zombies.push(makeZombie("digz_" + Date.now() + "_" + i, "walker", W.px + randInt(-70, 70), laneY(i + 2, false)));
+    }
+    if (Math.hypot(W.px - q.stashX, W.py - (q.stashY || GROUND_Y)) < 36 || q.radius <= 52) {
+      W.lootNodes.push({ id: "buried_" + Date.now(), x: q.stashX, y: q.stashY || GROUND_Y, label: "Buried Supplies", ico: "crate", looted: false, buriedCrate: true });
+      const n = randInt(2, 4);
+      for (let i = 0; i < n; i++) W.zombies.push(makeZombie("unst_" + Date.now() + "_" + i, "walker", q.stashX + randInt(-50, 50), laneY(i, false)));
+      q.prog = 1; q.ready = true;
+      pushToast("You unearthed the Buried Supplies! Return to the Trader.");
+    } else {
+      pushToast("The dirt looks disturbed... keep digging. Radius " + Math.round(q.radius) + ".");
+    }
+  }
+
+  function tryRestoreGenerator(node) {
+    if (!node || !node.questGen || node.powered) return false;
+    W.searching = { node, elapsed: 0, duration: 4, label: "Restarting generator...", gen: true };
+    syncHud();
+    return true;
+  }
+  function completeGenerator(node) {
+    if (!node) return;
+    node.genTries = (node.genTries || 0) + 1;
+    if (node.genTries < 2) {
+      pushToast("Generator sputters… something moves at the door.");
+      const b = W.buildings.find((x) => x.id === node.buildingId);
+      const dx = b ? doorWorldX(b) : W.px;
+      for (let i = 0; i < randInt(2, 3); i++) {
+        const z = makeZombie("genz_" + Date.now() + "_" + i, "walker", dx + randInt(-20, 20), laneY(i, false));
+        W.zombies.push(z);
+      }
+      return;
+    }
+    node.powered = true; node.looted = true;
+    const q = W.quests.active;
+    if (q && q.kind === "restore") {
+      q.prog = (q.prog || 0) + 1;
+      if (q.prog >= q.goal) { q.ready = true; pushToast("Power restored! Return to the Trader."); }
+      else pushToast("Generator online. Find the next one.");
+    }
+  }
+
+  function tryV10Interact() {
+    ensureV10();
+    if (tryDigBuried()) return true;
+    for (const n of W.lootNodes || []) {
+      if (n.questGen && !n.powered && W.insidePoi === n.buildingId && dist2(W.px, W.py, n.x, n.y) < 70) {
+        return tryRestoreGenerator(n);
+      }
+    }
+    for (const s of W.structures || []) {
+      if (Math.hypot(W.px - s.x, W.py - s.y) >= 68) continue;
+      if (s.kind === "farm_plot") {
+        if (s.ripe) {
+          const crop = s.crop;
+          giveItems([[crop, 2]], s.x, s.y);
+          if (Math.random() < 0.5) giveItems([[crop + "_seed", 1]], s.x, s.y);
+          s.crop = null; s.ripe = false; s.plantedDay = null;
+          pushToast("Harvested " + (CROP_DEFS[crop] ? CROP_DEFS[crop].name : crop) + ".");
+          return true;
+        }
+        const held = heldHotbarStack();
+        const seedId = held && held.id && held.id.endsWith("_seed") && held.id !== "tree_seed" ? held.id : null;
+        const crop = seedId ? seedId.replace("_seed", "") : null;
+        if (crop && CROP_DEFS[crop] && !s.crop) {
+          removeItem(seedId, 1);
+          s.crop = crop; s.plantedDay = nowDay(); s.ripe = false;
+          pushToast("Planted " + CROP_DEFS[crop].name + ". Ready in 2 days.");
+          return true;
+        }
+        pushToast(s.crop ? (s.ripe ? "Harvest" : "Growing…") : "Hold a crop seed, then Use the plot.");
+        return true;
+      }
+      if (s.kind === "dew_collector") {
+        const held = heldHotbarStack();
+        if (held && held.id === "water_filter" && !s.filtered) {
+          removeItem("water_filter", 1); s.filtered = true;
+          pushToast("Water Filter installed. Dew Collector now makes clean water.");
+          return true;
+        }
+        if ((s.stored || 0) > 0) {
+          const id = s.filtered ? "boiled_water" : "dirty_water";
+          const n = s.stored; s.stored = 0;
+          giveItems([[id, n]], s.x, s.y);
+          pushToast("Collected " + n + " " + itemName(id) + ".");
+          return true;
+        }
+        pushToast("Dew Collector is empty (" + Math.round((s.dewAcc || 0) * 10) / 10 + "/6h).");
+        return true;
+      }
+      if (s.kind === "cement_mixer") {
+        craftStationFilter = "mixer"; craftCat = "all"; togglePanel("craft");
+        pushToast("Cement Mixer ready."); return true;
+      }
+    }
+    const held = heldHotbarStack();
+    if (held && held.id && held.id.endsWith("_seed") && held.id !== "tree_seed") {
+      const plot = (W.structures || []).find((s) => s.kind === "farm_plot" && Math.hypot(W.px - s.x, W.py - s.y) < 70);
+      if (plot) { /* handled above */ }
+    }
+    return false;
+  }
+
+  function v10Prompt() {
+    const q = W.quests && W.quests.active;
+    if (q && q.kind === "buried" && Math.hypot(W.px - q.searchX, W.py - (q.searchY || GROUND_Y)) < (q.radius || 220) + 16) {
+      return "[E] Dig for Buried Supplies";
+    }
+    for (const n of W.lootNodes || []) {
+      if (n.questGen && !n.powered && W.insidePoi === n.buildingId && dist2(W.px, W.py, n.x, n.y) < 70) return "[E] Restart Generator";
+    }
+    for (const s of W.structures || []) {
+      if (Math.hypot(W.px - s.x, W.py - s.y) >= 68) continue;
+      if (s.kind === "farm_plot") return s.ripe ? "[E] Harvest crop" : s.crop ? "[E] Growing crop" : "[E] Plant seed";
+      if (s.kind === "dew_collector") return (s.stored || 0) > 0 ? "[E] Collect water" : "[E] Dew Collector";
+      if (s.kind === "cement_mixer") return "[E] Cement Mixer";
+    }
+    return "";
+  }
+
+  function updateV10(dt, isBM, isNight) {
+    ensureV10();
+    tickInjuries(dt);
+    tickHeatSources(dt);
+    tickFarmAndDew(dt);
+    tickLootRespawn();
+    tickAirdrop(dt);
+    if (!W.lineupMode) updateWildlife(dt, isNight);
+    tickBarbedAndDarts(dt);
+    const cx = Math.floor(W.px / CHUNK_W);
+    for (let dx = -1; dx <= 1; dx++) {
+      const id = cx + dx;
+      spawnChunkWildlife(id, biomeIdForChunk(id), id * CHUNK_W);
+    }
+    if (isBM) {
+      W.bmActive = true;
+      W.bmDawnCrate = false;
+    } else if (W.bmActive && W.hour >= 4 && W.hour < 6) {
+      dropDawnCrate();
+      W.bmActive = false;
+    }
+    for (const z of W.zombies) {
+      tickCrawlRestore(z, dt);
+      if (z.spitFx > 0) z.spitFx -= dt;
+      if (z.leapFx > 0) z.leapFx -= dt;
+      if (z.kind === "cop" && z.hp <= 0 && !z.boomed && z.copFuse != null) copExplode(z);
+    }
+    if (W.decals) for (let i = W.decals.length - 1; i >= 0; i--) { W.decals[i].t -= dt; if (W.decals[i].t <= 0) W.decals.splice(i, 1); }
+    tickCorpses(dt);
+    if (W.searching && W.searching.node && W.searching.node.dig && W.searching.elapsed >= W.searching.duration) {
+      W.searching = null; completeDig();
+    }
+    if (W.searching && W.searching.gen && W.searching.elapsed >= W.searching.duration) {
+      const node = W.searching.node; W.searching = null; completeGenerator(node);
+    }
+  }
+
+  function drawWildlife(ctx, a, now) {
+    if (a.kind === "rabbit") return drawRabbitSprite(ctx, a, now);
+    if (a.kind === "deer") return drawDeerSprite(ctx, a, now);
+    if (a.kind === "wolf") return drawWolfSprite(ctx, a, now);
+    if (a.kind === "bear") return drawBearSprite(ctx, a, now);
+  }
+
+  function drawV10Zombie(ctx, z, isNight, now) {
+    if (z.kind === "zdog") { drawZombieDogSprite(ctx, z, now); return true; }
+    if (z.kind === "vulture") { drawVultureSprite(ctx, z, isNight, now); return true; }
+    if (z.kind === "spider") { drawSpiderSprite(ctx, z, isNight, now); return true; }
+    if (z.kind === "cop") { drawCopSprite(ctx, z, isNight, now); return true; }
+    if (z.kind === "crawler") { drawCrawlerVariant(ctx, z, isNight, now); return true; }
+    if (z.decap) { drawDecapWalker(ctx, z, isNight, now); return true; }
+    return false;
+  }
+
+  function drawV10World(ctx, camX, camY, isNight, now) {
+    if (W.plane) {
+      ctx.save(); ctx.translate(W.plane.x, W.plane.y);
+      poly(ctx, [[-28, 0], [22, -4], [30, 0], [22, 4], [-28, 3]], "#4b5563", INK, 1.6);
+      ctx.fillStyle = "#94a3b8"; ctx.fillRect(-6, -10, 10, 8);
+      ctx.restore();
+    }
+    if (W.airdrop && W.airdrop.landed && !W.airdrop.looted) {
+      const x = W.airdrop.x, y = W.airdrop.y;
+      ctx.fillStyle = "rgba(249,115,22,0.28)";
+      ctx.beginPath(); ctx.moveTo(x - 8, y); ctx.quadraticCurveTo(x + Math.sin((now || 0) * 0.004) * 10, y - 70, x + 6, y - 130); ctx.lineTo(x + 14, y - 130); ctx.quadraticCurveTo(x + 8, y - 70, x + 10, y); ctx.fill();
+    }
+    for (const s of W.structures || []) {
+      if (s.kind === "farm_plot") {
+        ctx.save(); ctx.translate(s.x, s.y);
+        poly(ctx, [[-16, 8], [-16, -4], [16, -4], [16, 8]], "#5a3b22", INK, 1.6);
+        if (s.crop) {
+          const ripe = !!s.ripe;
+          const col = s.crop === "corn" ? "#eab308" : s.crop === "potato" ? "#a3a36b" : s.crop === "yucca" ? "#67e8f9" : "#facc15";
+          ctx.fillStyle = ripe ? col : "#4d7c3a";
+          ctx.fillRect(-8, ripe ? -18 : -12, 4, ripe ? 16 : 10);
+          ctx.fillRect(2, ripe ? -20 : -13, 4, ripe ? 18 : 11);
+        }
+        ctx.restore();
+      }
+      if (s.kind === "dew_collector") {
+        ctx.save(); ctx.translate(s.x, s.y);
+        poly(ctx, [[-12, 8], [-10, -10], [10, -10], [12, 8]], "#64748b", INK, 1.8);
+        ctx.fillStyle = s.filtered ? "#38bdf8" : "#6d8a68";
+        ctx.fillRect(-6, -4, 12, 8);
+        ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 8px monospace"; ctx.textAlign = "center";
+        ctx.fillText(String(s.stored || 0), 0, 4);
+        ctx.restore();
+      }
+      if (s.kind === "barbed_wire") {
+        ctx.save(); ctx.translate(s.x, s.y);
+        ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(-16, -6); ctx.lineTo(16, -6); ctx.moveTo(-16, 2); ctx.lineTo(16, 2); ctx.stroke();
+        ctx.strokeStyle = INK;
+        for (let i = -12; i <= 12; i += 8) { ctx.beginPath(); ctx.moveTo(i, -10); ctx.lineTo(i + 3, 6); ctx.stroke(); }
+        ctx.restore();
+      }
+      if (s.kind === "dart_trap") {
+        ctx.save(); ctx.translate(s.x, s.y);
+        poly(ctx, [[-10, 8], [-8, -14], [8, -14], [10, 8]], isPoweredAt(s.x, s.y) ? "#38bdf8" : "#475569", INK, 1.8);
+        ctx.fillStyle = "#1f2937"; ctx.fillRect(6, -10, 12, 3);
+        ctx.restore();
+      }
+      if (s.kind === "cement_mixer") {
+        ctx.save(); ctx.translate(s.x, s.y);
+        poly(ctx, [[-14, 10], [-12, -8], [8, -12], [14, 8]], "#9ca3af", INK, 2);
+        ctx.fillStyle = "#6b7280"; ctx.beginPath(); ctx.arc(0, -4, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+    }
+    if (W.quests && W.quests.active && W.quests.active.kind === "buried") {
+      const q = W.quests.active;
+      ctx.strokeStyle = "rgba(250,204,21,0.7)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(q.searchX, q.searchY || GROUND_Y, q.radius || 220, 18, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    if (W.lineupMode) {
+      ctx.font = "bold 9px monospace"; ctx.textAlign = "center"; ctx.fillStyle = "#f6d56a";
+      for (const z of W.zombies) ctx.fillText(z.decap ? "decap" : z.kind, z.x, z.y + 14);
+      for (const a of W.wildlife || []) ctx.fillText(a.kind, a.x, a.y + 14);
+    }
+    if (W.decals) for (const d of W.decals) {
+      ctx.globalAlpha = clamp(d.t, 0, 1);
+      ctx.fillStyle = "#7f1d1d";
+      ctx.beginPath(); ctx.arc(d.x + 10, d.y - 28, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#111"; ctx.fillRect(d.x - 8, d.y - 4, 16, 3);
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function promptIsShowing() {
+    const pr = $("promptEl");
+    return !!(pr && pr.style.display !== "none" && pr.textContent);
+  }
+  function shouldShowWorldLabel(x, y) {
+    if (!W || W.lineupMode) return false;
+    if (promptIsShowing()) return false;
+    if (mouse.on && !isTouchUI()) {
+      const cam = worldCam();
+      const mx = mouse.x + cam.x, my = mouse.y + cam.y;
+      return Math.hypot(mx - x, my - y) < 36;
+    }
+    return false;
+  }
+  function drawNearestWorldLabel(ctx, camX, camY) {
+    if (!W || promptIsShowing()) return;
+    if (!(mouse.on && !isTouchUI())) return;
+    let best = null, bd = 36;
+    const consider = (x, y, label) => {
+      const cam = worldCam();
+      const d = Math.hypot((mouse.x + cam.x) - x, (mouse.y + cam.y) - y);
+      if (d < bd) { bd = d; best = { x, y, label }; }
+    };
+    for (const s of W.structures || []) {
+      const def = STRUCTURES[s.kind];
+      if (def) consider(s.x, s.y, def.name);
+    }
+    if (!best) return;
+    ctx.save();
+    ctx.font = "bold 11px monospace";
+    ctx.textAlign = "center";
+    ctx.strokeStyle = "#000"; ctx.lineWidth = 3;
+    ctx.fillStyle = "#fde68a";
+    ctx.strokeText(best.label, best.x, best.y - 28);
+    ctx.fillText(best.label, best.x, best.y - 28);
+    ctx.restore();
+  }
+  function drawPlayerRim(ctx, camX, camY) {
+    if (!W) return;
+    const night = W.hour >= 21 || W.hour < 5.5;
+    const bm = W.settings.bloodMoonFreq > 0 && (W.day % W.settings.bloodMoonFreq === 0) && (W.hour >= 22 || W.hour < 4);
+    if (!night && !bm) return;
+    const x = W.px - camX, y = W.py - camY;
+    ctx.save();
+    const g = ctx.createRadialGradient(x, y - 24, 8, x, y - 24, 46);
+    g.addColorStop(0, "rgba(255,236,190,0.28)");
+    g.addColorStop(1, "rgba(255,236,190,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y - 24, 46, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255, 244, 214, 0.9)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(x, y - 22, 15, 27, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPoiSkulls(ctx, b) {
+    const tier = poiTierOf(b);
+    if (!tier || b.kind === "trader") return;
+    const marks = skullsFor(tier);
+    ctx.save();
+    ctx.font = "bold 11px monospace";
+    const tw = ctx.measureText(b.label || "").width;
+    const x = b.x + 16 + Math.min(tw + 8, 168);
+    const y = b.y + 5;
+    ctx.fillStyle = "rgba(20,16,18,0.88)";
+    ctx.fillRect(x, y, Math.max(16, marks.length * 11 + 6), 14);
+    ctx.strokeStyle = "#7f1d1d"; ctx.lineWidth = 1;
+    ctx.strokeRect(x, y, Math.max(16, marks.length * 11 + 6), 14);
+    ctx.fillStyle = "#fca5a5";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(marks, x + 3, y + 8);
+    ctx.restore();
+  }
+
+  function syncV10Hud() {
+    const bm = $("hudBM");
+    if (bm) {
+      const n = daysUntilBloodMoon();
+      if (n == null) { bm.textContent = ""; bm.className = "bm-count hidden"; }
+      else if (isBloodMoonNight()) { bm.textContent = "BLOOD MOON"; bm.className = "bm-count tonight"; }
+      else if (n === 0) { bm.textContent = "BM tonight"; bm.className = "bm-count tonight"; }
+      else { bm.textContent = "BM " + n + "d"; bm.className = "bm-count"; }
+    }
+    const heat = $("heatPip");
+    if (heat) {
+      if ((W.heat || 0) > 4) { heat.classList.remove("hidden"); heat.textContent = "HEAT"; }
+      else heat.classList.add("hidden");
+    }
+    const inj = $("injIcons");
+    if (inj) {
+      const list = [];
+      for (const k of Object.keys(INJURY_META)) if ((W.injuries[k] || 0) > 0) list.push(k);
+      const show = list.slice(0, 3);
+      let html = show.map((k) => '<span class="inj-ico" title="' + INJURY_META[k].name + " · " + INJURY_META[k].cure + '">' + INJURY_META[k].ico + "</span>").join("");
+      if (list.length > 3) html += '<span class="inj-ico">+' + (list.length - 3) + "</span>";
+      inj.innerHTML = html;
+    }
+  }
+
+  function rollLootV10(label, node) {
+    const rolled = rollLoot(label);
+    const b = node && node.buildingId ? W.buildings.find((x) => x.id === node.buildingId) : null;
+    const tier = b ? poiTierOf(b) : 1;
+    const bonus = Math.max(0, tier - 1) + (gameStage() > 20 ? 1 : 0);
+    for (let i = 0; i < bonus; i++) {
+      const extra = rollLoot(label);
+      if (extra[0]) rolled.push(extra[0]);
+    }
+    if (label === "Supply Drop") {
+      rolled.push(["ammo_9mm", randInt(8, 16), 1]);
+      rolled.push(["mag_firearm", 1, 1]);
+      if (Math.random() < 0.5) rolled.push(["mag_med", 1, 1]);
+      if (Math.random() < 0.15) rolled.push([["silencer_mod","ext_mag_mod","red_dot_mod"][randInt(0, 2)], 1, 1]);
+      W.dukes += randInt(30, 80);
+    }
+    if (label === "Horde Supply Crate") {
+      rolled.push(["ammo_9mm", 10, 1]);
+      rolled.push(["mag_melee", 1, 1]);
+      if (Math.random() < 0.35) rolled.push([["silencer_mod","spiked_mod","red_dot_mod"][randInt(0, 2)], 1, 1]);
+    }
+    if (label === "Infested Cache") {
+      rolled.push(["ammo_9mm", 16, 1]);
+      rolled.push(["ammo_rifle", 8, 1]);
+      rolled.push(["pistol", 1, Math.max(3, 1 + Math.floor(gameStage() / 10))]);
+      if (Math.random() < 0.1) rolled.push(["silencer_mod", 1, 1]);
+    }
+    if (label === "Buried Supplies") {
+      rolled.push(["canned_beans", 2, 1]);
+      rolled.push(["bandage", 2, 1]);
+      rolled.push(["scrap", 4, 1]);
+    }
+    return rolled;
+  }
+
+  function populateInteriorV10(b, forceN) {
+    if (!b || b.kind === "trader" || isPoiClaimed(b)) return;
+    if (b.cleared && !forceN) return;
+    if (interiorZombieCount(b.id) > 0) return;
+    const tier = poiTierOf(b);
+    const caps = [0, 3, 4, 5, 6, 7];
+    const n = forceN || clamp((caps[tier] || 3) + Math.floor(gameStage() / 16), 2, 8);
+    for (let i = 0; i < n; i++) {
+      let kind = pickZombieKind(biomeIdAtWorld(b.x, GROUND_Y), seeded((b.x + i * 17) * 0.13));
+      if (b.kind === "police" && i === 0) kind = "cop";
+      if (forceN && b._infested && i < Math.ceil(n * 0.3)) kind = i % 2 ? "feral" : "radiated";
+      const z = makeZombie("iz_" + b.id + "_" + i + "_" + Date.now(), kind, b.x + 36 + i * 36, laneY((b.x + i * 17) * 0.21, true));
+      z.interior = b.id;
+      W.zombies.push(z);
+    }
+  }
+
+  function v10UseItem(id) {
+    if (id === "stone_shovel") { pushToast("Equip the shovel on the hotbar, stand in the search circle, then Use to dig."); return true; }
+    if (id === "splint" || id === "plaster_cast" || id === "aloe_cream" || id === "goldenrod_tea") {
+      if (id === "goldenrod_tea") {
+        removeItem(id, 1);
+        W.thirst = clamp(W.thirst + 20, 0, 100);
+        treatInjuryWith(id);
+        pushToast("Drank Goldenrod Tea.");
+        return true;
+      }
+      removeItem(id, 1);
+      treatInjuryWith(id);
+      if (id === "aloe_cream") W.hp = clamp(W.hp + 8, 0, W.maxHp);
+      return true;
+    }
+    if (id === "meat_stew" || id === "cornbread" || id === "bacon_eggs" || id === "yucca_juice") {
+      removeItem(id, 1);
+      if (id === "meat_stew") { W.hunger = clamp(W.hunger + 60, 0, 100); W.thirst = clamp(W.thirst + 20, 0, 100); W.hp = clamp(W.hp + 20, 0, W.maxHp); }
+      if (id === "cornbread") { W.hunger = clamp(W.hunger + 35, 0, 100); }
+      if (id === "bacon_eggs") { W.hunger = clamp(W.hunger + 45, 0, 100); W.baconBuff = 300; W.maxStamina = (W.maxStamina || 100); }
+      if (id === "yucca_juice") { W.thirst = clamp(W.thirst + 40, 0, 100); }
+      pushToast("Ate " + itemName(id) + ".");
+      return true;
+    }
+    if (id && id.endsWith("_seed") && id !== "tree_seed") {
+      const plot = (W.structures || []).find((s) => s.kind === "farm_plot" && !s.crop && Math.hypot(W.px - s.x, W.py - s.y) < 80);
+      if (!plot) { pushToast("Stand by an empty Farm Plot to plant."); return true; }
+      const crop = id.replace("_seed", "");
+      removeItem(id, 1);
+      plot.crop = crop; plot.plantedDay = nowDay(); plot.ripe = false;
+      pushToast("Planted " + (CROP_DEFS[crop] ? CROP_DEFS[crop].name : crop) + ".");
+      return true;
+    }
+    if (id === "farm_plot" || id === "dew_collector" || id === "cement_mixer" || id === "barbed_wire" || id === "dart_trap") {
+      placeStationItem(id); return true;
+    }
+    return false;
+  }
+
+  function debugSpawnKind(kind, dx) {
+    const z = makeZombie("dbg_" + kind + "_" + Date.now(), kind, W.px + (dx || 80), W.py);
+    if (kind === "vulture") z.fly = true;
+    W.zombies.push(z);
+    return z;
+  }
+
+  function tickCorpses(dt) {
+    if (!W || !W.corpses) return;
+    for (let i = W.corpses.length - 1; i >= 0; i--) {
+      W.corpses[i].t -= dt;
+      if (W.corpses[i].t <= 0) W.corpses.splice(i, 1);
+    }
+  }
+
   window.__2DZ = {
     get W() { return W; },
     get phase() { return phase; },
     startGame, streamChunks2D, toggleWorldMap, toggleRide, tryMineOre, SFX, awardXp, makeTraderQuest, grantQuestReward, respawnPlayer, showDeath, tryClaimAt, populateInterior, togglePanel, closePanel, saveWorld, addItem, tryPlaceStructure,
     biomeIdAtWorld, chunkKey, spendStamina, nearbyZombieCount, enterPoi, exitPoi, performInteract, performAttack, craftRecipe,
     nearestLootNode, claimPoi, nearTraderPost, bagSlotCount, totalInvSlots, stackMax, ensureInvSize, makeZombie,
+    spawnAirdrop, debugSpawnKind, showCreatureLineup, offerTraderQuests, acceptQuestOffer, addInjury, ensureV10,
     GROUND_Y, PLAY_MIN_Y, PLAY_MAX_Y, INT_MIN_Y, INT_MAX_Y,
     get sprintToggle() { return sprintToggle; },
     setSprintToggle(v) { sprintToggle = !!v; },
@@ -10155,7 +12015,9 @@ input[type="text"], select.mc-sel {
       const isBM = W.settings.bloodMoonFreq > 0 && (W.day % W.settings.bloodMoonFreq === 0) && (W.hour >= 22 || W.hour < 4);
       const isNight = W.hour >= 21 || W.hour < 5.5;
       if (isBM && !W.bloodMoonNotified) {
-        W.bloodMoonNotified = true; W.hordeRemaining = 8 + W.day * 2 + (W.skills.level || 1) * 2 + (W.bloodMoons || 0) * 3; W.bloodMoons++;
+        W.bloodMoonNotified = true; W.hordeStage = gameStage();
+        W.hordeRemaining = 8 + W.day * 2 + (W.skills.level || 1) * 2 + (W.bloodMoons || 0) * 3; W.bloodMoons++;
+        W.bmActive = true; W.bmDawnCrate = false;
         pushToast("BLOOD MOON HORDE! Hold your walls until 04:00!");
       }
 
@@ -10173,14 +12035,14 @@ input[type="text"], select.mc-sel {
       const len = Math.hypot(mx, my);
       const rideNow = currentRide();
       const vehMult = rideNow && ITEMS[rideNow.kind] ? ITEMS[rideNow.kind].speed : (W.ridingVehicle && ITEMS[W.ridingVehicle] ? ITEMS[W.ridingVehicle].speed : 1);
-      const wantSprint = !W.sneaking && !rideNow && W.stamina > 0 && (keys.shift || sprintHeld || sprintToggle);
+      const wantSprint = !W.sneaking && !rideNow && W.stamina > 0 && (typeof canSprintNow !== "function" || canSprintNow()) && (keys.shift || sprintHeld || sprintToggle);
       W.sprinting = !!(wantSprint && len > 0.05);
       if (W.sprinting) {
         W.stamina = Math.max(0, W.stamina - dt * 17.5 * (1 - skillRank("cardio") * 0.08));
         if (W.stamina <= 0) { W.sprinting = false; sprintToggle = false; addFloat(W.px, W.py - 56, "Low Stamina", "#fbbf24"); }
       }
       const baseSpd = W.sneaking ? SNEAK_SPD : (W.sprinting ? WALK_SPD * SPRINT_MULT : WALK_SPD);
-      const spd = baseSpd * vehMult * (1 + skillRank("cardio") * 0.03);
+      const spd = baseSpd * vehMult * (1 + skillRank("cardio") * 0.03) * ((typeof injuryMoveMult === "function") ? injuryMoveMult() : 1);
       if (len > 0.05) {
         if (mx !== 0) W.facing = mx > 0 ? 1 : -1;
         const inv = len > 1 ? 1 / len : 1;
@@ -10220,10 +12082,10 @@ input[type="text"], select.mc-sel {
 
       const fort = skillRank("fortitude");
       if (!W.sprinting) W.stamina = clamp(W.stamina + dt * staminaRegenRate(), 0, maxStamina());
-      W.hunger = Math.max(0, W.hunger - dt * 0.15);
+      W.hunger = Math.max(0, W.hunger - dt * 0.15 * ((typeof dysenteryDrainMult === "function") ? dysenteryDrainMult() : 1));
       const b = currentBiome(), aSt = armorStats();
       const thirstDrain = (b.hazard === "heat" && aSt.heatRes < 70) ? 0.62 : 0.21;
-      W.thirst = Math.max(0, W.thirst - dt * thirstDrain);
+      W.thirst = Math.max(0, W.thirst - dt * thirstDrain * ((typeof dysenteryDrainMult === "function") ? dysenteryDrainMult() : 1));
       if (W.hunger <= 0 || W.thirst <= 0) W.hp -= dt * 1.4;
       if (W.bleeding) W.hp -= dt * 2.2;
       if (W.infection > 0) { W.infection = Math.min(100, W.infection + dt * (0.16 * (1 - fort * 0.1))); W.hp -= dt * 0.45; }
@@ -10302,9 +12164,10 @@ input[type="text"], select.mc-sel {
           W.hordeTimer = 2.6; W.hordeRemaining--;
           const side = Math.random() < 0.5 ? -1 : 1;
           const bm = W.bloodMoons || 1, lv = W.skills.level || 1;
-          let k = W.hordeRemaining === 0 ? "juggernaut" : Math.random() < (0.10 + bm * 0.02 + lv * 0.004) ? "demolisher" : Math.random() < (0.08 + bm * 0.015) ? "screamer" : Math.random() < 0.25 ? "feral" : Math.random() < 0.18 ? "tank" : Math.random() < 0.14 ? "soldier" : Math.random() < 0.1 ? "hazmat" : "walker";
-          if (k === "juggernaut") k = "boss";
-          W.zombies.push(makeZombie("bm_" + Date.now() + "_" + W.hordeRemaining, k, W.px + side * 480, laneY(Date.now() * 0.002 + W.hordeRemaining, false)));
+          let k = (typeof pickHordeKind === "function") ? pickHordeKind(W.hordeStage || gameStage(), W.hordeRemaining) : (W.hordeRemaining === 0 ? "boss" : "walker");
+          if (W.hordeRemaining === 0) k = "boss";
+          const focus = (typeof hordeFocus === "function") ? hordeFocus() : { x: W.px, y: W.py };
+          W.zombies.push(makeZombie("bm_" + Date.now() + "_" + W.hordeRemaining, k, focus.x + side * 480, laneY(Date.now() * 0.002 + W.hordeRemaining, false)));
         }
       }
 
@@ -10318,14 +12181,19 @@ input[type="text"], select.mc-sel {
             const dmg = Math.max(4, Math.round(pr.dmg * (1 - aSt.armor * 0.06)));
             W.hp -= dmg; W.hitFlash = 0.2; cancelSearch("Hit!");
             addFloat(W.px, W.py - 54, "-" + dmg, "#ef4444"); hit = true;
+            if (pr.acid && Math.random() < 0.2) W.infection = Math.min(100, W.infection + 6);
           }
         } else {
           for (const z of W.zombies) {
             if (z.interior && W.insidePoi !== z.interior) continue;
             if (!z.interior && W.insidePoi) continue;
-            if (Math.hypot(pr.x - z.x, pr.y - (z.y - 26)) < 28) {
-              z.hp -= pr.dmg; z.hitFlash = 0.16;
-              addFloat(z.x, z.y - 48, (pr.sneak ? "SNEAK " : "") + "-" + pr.dmg, pr.sneak ? "#38bdf8" : "#fde047");
+            const zHitY = z.kind === "vulture" ? (z.y - ((z.swoopT || 0) > 0 ? 10 : 70)) : (z.y - 26);
+            const zRad = z.kind === "vulture" ? 22 : 28;
+            if (Math.hypot(pr.x - z.x, pr.y - zHitY) < zRad) {
+              if (z.kind === "vulture" && (z.swoopT || 0) <= 0 && pr.y > z.y - 40) { /* flying high: still hittable by ranged */ }
+              const head = (typeof isHeadHitY === "function") ? isHeadHitY(z, pr.y) : false;
+              if (typeof applyZombieDamage === "function") applyZombieDamage(z, pr.dmg, { head, bullet: !pr.arrow, arrow: !!pr.arrow, tag: pr.sneak ? "SNEAK " : "" });
+              else { z.hp -= pr.dmg; z.hitFlash = 0.16; addFloat(z.x, z.y - 48, (pr.sneak ? "SNEAK " : "") + "-" + pr.dmg, pr.sneak ? "#38bdf8" : "#fde047"); }
               hit = true; break;
             }
           }
@@ -10334,6 +12202,9 @@ input[type="text"], select.mc-sel {
           }
           if (!hit) for (const ch of W.chickens) {
             if (Math.hypot(pr.x - ch.x, pr.y - (ch.y - 10)) < 16) { ch.hp -= pr.dmg; hit = true; break; }
+          }
+          if (!hit) for (const a of (W.wildlife || [])) {
+            if (Math.hypot(pr.x - a.x, pr.y - (a.y - 12)) < 18) { a.hp -= pr.dmg; a.hitFlash = 0.16; a.fleeT = 3; hit = true; break; }
           }
         }
         // Solid non-shoot-through structures stop projectiles
@@ -10371,11 +12242,16 @@ input[type="text"], select.mc-sel {
           }
           tickQuestProgress();
           if (Math.random() < 0.35) W.lootNodes.push({ id:"zdrop_" + Date.now() + "_" + i, x:z.x, y:z.y, label:"Supply Crate", looted:false });
-          addFloat(z.x, z.y - 44, "KILL!", "#4ade80");
+          addFloat(z.x, z.y - 44, z.decap ? "DECAP!" : "KILL!", "#4ade80");
+          W.corpses = W.corpses || [];
+          W.corpses.push({ kind: z.kind, x: z.x, y: z.y, facing: z.facing || 1, t: 0.7, decap: !!z.decap });
+          if (z.kind === "cop" && typeof copExplode === "function" && z.copFuse != null) copExplode(z);
           W.zombies.splice(i, 1); continue;
         }
         if (!z.enraged && z.hp <= z.maxHp * ENRAGE_AT) { z.enraged = true; addFloat(z.x, z.y - 56, "ENRAGED!", "#ef4444"); }
         if (z.stunT > 0) continue;
+        if (W.lineupMode) continue;
+        if (typeof handleSpecialZombie === "function" && handleSpecialZombie(z, dt, isNight, isBM)) continue;
 
         if (z.interior && W.insidePoi !== z.interior) continue;
         if (!z.interior && W.insidePoi) {
@@ -10398,8 +12274,9 @@ input[type="text"], select.mc-sel {
         const detRange = (isBM ? 900 : (W.sneaking ? (130 - skillRank("cardio") * 8) : 340)) * (weaponHasMod("silencer_mod") ? 0.72 : 1);
         if (dist < closestDet) closestDet = dist;
         if (dist < detRange || z.enraged) {
-          const zSpd = (z.kind === "crawler" ? 34 : z.kind === "feral" ? 112 : isNight || isBM ? 96 : 40) * (z.enraged ? 1.38 : 1);
-          z.facing = W.px >= z.x ? 1 : -1;
+          const zSpd = (typeof zombieMoveSpeed === "function") ? zombieMoveSpeed(z, isNight, isBM) : ((z.kind === "crawler" ? 34 : z.kind === "feral" ? 112 : isNight || isBM ? 96 : 40) * (z.enraged ? 1.38 : 1));
+          const tgt = (typeof hordeMoveTarget === "function") ? hordeMoveTarget(z, isBM) : { x: W.px, y: W.py };
+          z.facing = tgt.x >= z.x ? 1 : -1;
           z.anim += dt * (zSpd / 50);
 
           // Check if blocked by a player wall/closed door or building closed door -> bash it!
@@ -10408,7 +12285,7 @@ input[type="text"], select.mc-sel {
             const s = W.structures[j], def = STRUCTURES[s.kind];
             if (!def) continue;
             const sd = Math.hypot(z.x - s.x, z.y - s.y);
-            if ((s.kind === "wood_spikes" || s.kind === "iron_spikes") && sd < 24) {
+            if ((s.kind === "wood_spikes" || s.kind === "iron_spikes") && sd < 24 && !(z.kind === "spider" && (z.leapT || 0) > 0)) {
               z.hp -= dt * (s.kind === "iron_spikes" ? 32 : 16); s.hp -= dt * 8;
             }
             if (def.mil && !def.solid && ["command_bunker", "guard_tower", "pillbox_turret", "razor_sandbags"].includes(s.kind)) {
@@ -10432,7 +12309,7 @@ input[type="text"], select.mc-sel {
           else if (!bashed) {
             const spdMul = (z.slowT || 0) > 0 ? 0.5 : 1;
             z.slowT = Math.max(0, (z.slowT || 0) - dt);
-            const ddx = W.px - z.x, ddy = W.py - z.y, dd = Math.hypot(ddx, ddy) || 1;
+            const ddx = tgt.x - z.x, ddy = tgt.y - z.y, dd = Math.hypot(ddx, ddy) || 1;
             const next = resolveEntityMove(z.x + (ddx / dd) * zSpd * spdMul * dt, z.y + (ddy / dd) * zSpd * spdMul * dt, 11, true);
             z.x = next.x; z.y = next.y;
           }
@@ -10442,7 +12319,10 @@ input[type="text"], select.mc-sel {
             W.hp -= dmg; W.hitFlash = 0.22; z.atkCd = z.enraged ? 0.8 : 1.15;
             cancelSearch("Interrupted!");
             if (Math.random() < 0.22 * (1 - skillRank("fortitude") * 0.1)) W.bleeding = true;
-            if (Math.random() < 0.14 * (1 - skillRank("fortitude") * 0.1)) W.infection = Math.min(100, W.infection + 8);
+            const infAdd = z.kind === "hazmat" ? 12 : 8;
+            if (Math.random() < 0.14 * (1 - skillRank("fortitude") * 0.1)) W.infection = Math.min(100, W.infection + infAdd);
+            if (z.kind === "zdog" && Math.random() < 0.15) W.bleeding = true;
+            if (typeof rollHitInjuries === "function") rollHitInjuries(z);
             addFloat(W.px, W.py - 56, "-" + dmg, "#ef4444");
           }
         }
@@ -10494,13 +12374,14 @@ input[type="text"], select.mc-sel {
 
     const drawList = [];
     const inView = (x, y, pad) => x > camX + VL - pad && x < camX + VL + VW + pad;
-    if (!inside) {
+    if (!inside && !W.lineupMode) {
       for (const g of W.grass) if (!g.harvested && inView(g.x, g.y, 40)) drawList.push({ y: g.y - 0.5, draw: () => drawGrass(ctx, g, now) });
       for (const r of W.rocks) if (!r.taken && inView(r.x, r.y, 40)) drawList.push({ y: r.y - 0.4, draw: () => drawRock(ctx, r) });
       for (const k of W.sticks) if (!k.taken && inView(k.x, k.y, 40)) drawList.push({ y: k.y - 0.3, draw: () => drawStick(ctx, k) });
       for (const t of W.trees) if (inView(t.x, t.y, 80)) drawList.push({ y: t.y, draw: () => drawTree(ctx, t, Math.abs(W.px - t.x) < 110) });
     }
     for (const n of W.lootNodes) {
+      if (W.lineupMode) continue;
       if (!inView(n.x, n.y, 80)) continue;
       if (n.interior) {
         if (!inside || inside.id !== n.buildingId) continue;
@@ -10508,26 +12389,29 @@ input[type="text"], select.mc-sel {
       drawList.push({ y: n.y, draw: () => drawLootNode(ctx, n) });
     }
     if (!inside) {
-      for (const s of W.structures) if (STRUCTURES[s.kind] && !STRUCTURES[s.kind].isFloor && inView(s.x, s.y, 110)) drawList.push({ y: (STRUCTURES[s.kind].mil ? mbGroundY(s) : s.y), draw: () => drawStructure(ctx, s, now, isNight) });
-      for (const ch of W.chickens) drawList.push({ y: ch.y, draw: () => drawChicken(ctx, ch, now) });
+      if (!W.lineupMode) for (const s of W.structures) if (STRUCTURES[s.kind] && !STRUCTURES[s.kind].isFloor && inView(s.x, s.y, 110)) drawList.push({ y: (STRUCTURES[s.kind].mil ? mbGroundY(s) : s.y), draw: () => drawStructure(ctx, s, now, isNight) });
+      if (!W.lineupMode) for (const ch of W.chickens) drawList.push({ y: ch.y, draw: () => drawChicken(ctx, ch, now) });
+      for (const a of (W.wildlife || [])) if (inView(a.x, a.y, 80)) drawList.push({ y: a.y, draw: () => drawWildlife(ctx, a, now) });
+      for (const c of (W.corpses || [])) drawList.push({ y: c.y, draw: () => drawCorpseSprite(ctx, c, now) });
       for (const bn of W.bandits) drawList.push({ y: bn.y, draw: () => drawBandit(ctx, bn) });
       for (const z of W.zombies) if (!z.interior && inView(z.x, z.y, 80)) drawList.push({ y: z.y, draw: () => drawZombie(ctx, z, isNight, now) });
-      if (W.dogTamed) drawList.push({ y: W.dogY, draw: () => drawDog(ctx, now) });
-      for (const o of W.oreNodes || []) if (!o.mined && inView(o.x, o.y, 50)) drawList.push({ y: o.y, draw: () => drawOreNode(ctx, o) });
-      for (const v of W.vehicles || []) if (W.ridingVehicleId !== v.id && inView(v.x, v.y, 80)) drawList.push({ y: v.y, draw: () => drawVehicleSprite(ctx, v, now, isNight, false) });
-      if (!W.dogTamed) for (const d of W.strayDogs || []) drawList.push({ y: d.y, draw: () => drawDogAt(ctx, d.x, d.y, 1, now, false) });
+      if (W.dogTamed && !W.lineupMode) drawList.push({ y: W.dogY, draw: () => drawDog(ctx, now) });
+      if (!W.lineupMode) for (const o of W.oreNodes || []) if (!o.mined && inView(o.x, o.y, 50)) drawList.push({ y: o.y, draw: () => drawOreNode(ctx, o) });
+      if (!W.lineupMode) for (const v of W.vehicles || []) if (W.ridingVehicleId !== v.id && inView(v.x, v.y, 80)) drawList.push({ y: v.y, draw: () => drawVehicleSprite(ctx, v, now, isNight, false) });
+      if (!W.dogTamed && !W.lineupMode) for (const d of W.strayDogs || []) drawList.push({ y: d.y, draw: () => drawDogAt(ctx, d.x, d.y, 1, now, false) });
       drawExpansionWorld(ctx, camX, camY, isNight, now);
+      if (typeof drawV10World === "function") drawV10World(ctx, camX, camY, isNight, now);
     }
     if (inside) {
       for (const z of W.zombies) if (z.interior === inside.id) drawList.push({ y: z.y, draw: () => drawZombie(ctx, z, isNight, now) });
     }
     if (W.droppedPack && !inside) drawList.push({ y: W.droppedPack.y, draw: () => drawDroppedPack(ctx, W.droppedPack) });
-    drawList.push({ y: W.py, draw: () => drawSurvivor(ctx, W.px, W.py, W.facing, W.appearance, W.inv, W.swingAnim, W.ridingVehicle, W.hitFlash, walkPhase, currentWeapon().id, W.sneaking) });
+    if (!W.lineupMode) drawList.push({ y: W.py, draw: () => drawSurvivor(ctx, W.px, W.py, W.facing, W.appearance, W.inv, W.swingAnim, W.ridingVehicle, W.hitFlash, walkPhase, currentWeapon().id, W.sneaking) });
     drawList.sort((a, b) => a.y - b.y);
     for (const d of drawList) d.draw();
 
     // 4. Building Exterior Roofs / Facades (cut away smoothly when inside!)
-    if (!inside) for (const b of W.buildings) {
+    if (!inside && !W.lineupMode) for (const b of W.buildings) {
       if (b.x + b.w < camX + VL - 60 || b.x > camX + VL + VW + 60) continue;
       drawBuildingExterior(ctx, b, isNight);
     }
@@ -10544,10 +12428,17 @@ input[type="text"], select.mc-sel {
       ctx.beginPath(); ctx.moveTo(pr.x, pr.y); ctx.lineTo(pr.x - pr.vx * 0.03, pr.y - pr.vy * 0.03); ctx.stroke();
     }
     ctx.font = "bold 12px monospace"; ctx.textAlign = "center";
+    const placed = [];
     for (const f of W.floats) {
+      if (/^(SPIT!?|LEAP!?|BUILD|RESET)$/i.test(f.text || "")) continue;
+      let fy = f.y;
+      for (const p of placed) {
+        if (Math.abs(p.x - f.x) < 54 && Math.abs(p.y - fy) < 14) fy = p.y - 14;
+      }
+      placed.push({ x: f.x, y: fy });
       ctx.globalAlpha = clamp(f.life, 0, 1);
-      ctx.strokeStyle = "#000"; ctx.lineWidth = 3; ctx.strokeText(f.text, f.x, f.y);
-      ctx.fillStyle = f.color || "#fff"; ctx.fillText(f.text, f.x, f.y);
+      ctx.strokeStyle = "#000"; ctx.lineWidth = 3; ctx.strokeText(f.text, f.x, fy);
+      ctx.fillStyle = f.color || "#fff"; ctx.fillText(f.text, f.x, fy);
     }
     ctx.globalAlpha = 1;
     ctx.restore();
@@ -10555,7 +12446,8 @@ input[type="text"], select.mc-sel {
     // 7. Dynamic Weather Particles & Night / Torch Lighting
     drawWeatherOverlay(ctx, VL, VT, VW, VH, now);
     if (isNight) {
-      ctx.fillStyle = "rgba(6,10,22,0.44)"; ctx.fillRect(VL, VT, VW, VH);
+      const bmNow = W.settings.bloodMoonFreq > 0 && (W.day % W.settings.bloodMoonFreq === 0) && (W.hour >= 22 || W.hour < 4);
+      ctx.fillStyle = bmNow ? "rgba(28,8,12,0.28)" : "rgba(6,10,22,0.44)"; ctx.fillRect(VL, VT, VW, VH);
       const pxS = W.px - camX, pyS = W.py - camY;
       const g = ctx.createRadialGradient(pxS, pyS - 24, 18, pxS, pyS - 24, 190);
       g.addColorStop(0, "rgba(255,220,160,0.22)"); g.addColorStop(1, "rgba(0,0,0,0)");
@@ -10567,7 +12459,9 @@ input[type="text"], select.mc-sel {
         ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(sx, sy - 12, 130, 0, Math.PI * 2); ctx.fill();
       }
     }
-    drawOverheadBars(ctx, camX, camY);
+    if (!W.lineupMode) drawOverheadBars(ctx, camX, camY);
+    if (!W.lineupMode && typeof drawPlayerRim === "function") drawPlayerRim(ctx, camX, camY);
+    if (!W.lineupMode && typeof drawNearestWorldLabel === "function") drawNearestWorldLabel(ctx, camX, camY);
     if (W.dust) for (const p of W.dust) {
       ctx.globalAlpha = clamp(p.life * 2, 0, 0.45);
       ctx.fillStyle = "#d6c7a1";
