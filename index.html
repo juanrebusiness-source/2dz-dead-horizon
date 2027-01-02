@@ -2430,8 +2430,9 @@ input[type="text"], select.mc-sel {
   const ROAD_TOP = 454, ROAD_BOT = 530;
   const MEDIAN_TOP = ROAD_BOT, MEDIAN_BOT = 574;
   const LOWER_WALK_TOP = 574, LOWER_SIDEWALK = 584, LOWER_ROAD_TOP = 594, LOWER_ROAD_BOT = 670;
-  const LOWER_CURB = 678, LOWER_GROUND_Y = 686;
-  const PLAY_MIN_Y = LOT_TOP, PLAY_MAX_Y = LOWER_GROUND_Y + 26;
+  const LOWER_CURB = 678, LOWER_FAR_SIDEWALK = 686, LOWER_GROUND_Y = 702;
+  const LOWER_LOT_BOT = 828;
+  const PLAY_MIN_Y = LOT_TOP, PLAY_MAX_Y = LOWER_LOT_BOT + 18;
   const INT_MIN_Y = GROUND_Y - 34, INT_MAX_Y = GROUND_Y + 16;
   const PLAYER_R = 11;
   const Y_HIT_TOL = 58;
@@ -2896,7 +2897,7 @@ input[type="text"], select.mc-sel {
       const nearB = (W.buildings || []).find((b) => W.px > b.x - 40 && W.px < b.x + b.w + 40 && Math.abs(W.py - poiGroundY(b)) < 70);
       if (nearB) {
         const G = poiGroundY(nearB);
-        lookY = Math.min(W.py, G) - 42;
+        lookY = nearB.farSide ? (G + 28) : (Math.min(W.py, G) - 42);
       } else if (W.py < ROAD_TOP + 8) {
         lookY = W.py - 28;
       }
@@ -2977,6 +2978,10 @@ input[type="text"], select.mc-sel {
     if (b.y != null && b.h != null) return b.y + b.h;
     return GROUND_Y;
   }
+  function poiStreetY(b) {
+    const G = poiGroundY(b);
+    return (b && b.farSide) ? (G - 26) : (G + 26);
+  }
   function dist2(ax, ay, bx, by) { return Math.hypot(ax - bx, (ay == null ? GROUND_Y : ay) - (by == null ? GROUND_Y : by)); }
   function near2(ax, ay, bx, by, range, yTol) {
     const dx = Math.abs(ax - bx), dy = Math.abs((ay == null ? GROUND_Y : ay) - (by == null ? GROUND_Y : by));
@@ -3001,6 +3006,7 @@ input[type="text"], select.mc-sel {
     if (!b) return false;
     const G = poiGroundY(b);
     const half = ((b.doorW || 52) / 2) + (pad == null ? 8 : pad);
+    if (b.farSide) return Math.abs(x - doorWorldX(b)) <= half && y >= G - 26 && y <= G + 18;
     return Math.abs(x - doorWorldX(b)) <= half && y >= G - 18 && y <= Math.max(G + 26, SIDEWALK_BOT + 4);
   }
   function snapWorldToGround() {
@@ -3019,10 +3025,15 @@ input[type="text"], select.mc-sel {
     }
     for (const b of W.buildings || []) {
       const def = POI_DEFS[b.kind] || POI_DEFS.house;
-      b.h = b.farSide ? Math.min(def.h || 130, 108) : (def.h || 130);
+      b.h = b.farSide ? Math.min(def.h || 130, 92) : (def.h || 130);
       if (b.farSide) b.groundY = LOWER_GROUND_Y;
       else if (b.groundY == null) b.groundY = GROUND_Y;
       b.y = b.groundY - b.h;
+      if (b.farSide) {
+        for (const n of W.lootNodes || []) {
+          if (n.id === b.id + "_mb") n.y = LOWER_FAR_SIDEWALK - 2;
+        }
+      }
     }
     if (W.droppedPack) W.droppedPack.y = clampWalkY(W.droppedPack.y, false);
     if (W.waypoint) W.waypoint.y = clampWalkY(W.waypoint.y, false);
@@ -3031,7 +3042,7 @@ input[type="text"], select.mc-sel {
     if (!b || !W) return;
     if (!b.doorOpen) { b.doorOpen = true; }
     W.outX = doorWorldX(b);
-    W.outY = clampWalkY(poiGroundY(b) + 26, false);
+    W.outY = clampWalkY(poiStreetY(b), false);
     W.insidePoi = b.id;
     W.px = clamp(doorWorldX(b), b.x + 22, b.x + b.w - 22);
     W.py = GROUND_Y;
@@ -3047,9 +3058,9 @@ input[type="text"], select.mc-sel {
     const G = b ? poiGroundY(b) : GROUND_Y;
     W.px = (W.outX != null) ? W.outX : (b ? doorWorldX(b) : W.px);
     W.insidePoi = null;
-    W.py = clampWalkY(W.outY != null ? W.outY : (G + 26), false);
+    W.py = clampWalkY(W.outY != null ? W.outY : poiStreetY(b), false);
     W.doorLockT = 0.7;
-    addFloat(W.px, G - 48, "EXIT", "#fde047");
+    addFloat(W.px, (b && b.farSide) ? (G + 28) : (G - 48), "EXIT", "#fde047");
     syncHud();
   }
   function heldWeaponMods() {
@@ -3493,19 +3504,31 @@ input[type="text"], select.mc-sel {
     const G = poiGroundY(b);
     const depth = b.farSide ? 34 : 46;
     const front = 11;
+    if (b.farSide) return { x: b.x + 1, y: G - front, w: Math.max(24, b.w - 2), h: depth + front, G };
     return { x: b.x + 1, y: G - depth, w: Math.max(24, b.w - 2), h: depth + front, G };
   }
   function getBuildingWallRects(b, isZombie) {
     const fp = buildingFootprint(b);
     const doorX = doorWorldX(b);
     const halfD = ((b.doorW || 52) / 2) + 2;
+    const closed = isZombie || (!b.doorOpen && (b.doorHp || 0) > 0);
+    if (b.farSide) {
+      const doorH = 16;
+      const rects = [
+        { x: fp.x, y: fp.y + doorH, w: fp.w, h: Math.max(10, fp.h - doorH) },
+        { x: fp.x, y: fp.y, w: Math.max(0, (doorX - halfD) - fp.x), h: doorH },
+        { x: doorX + halfD, y: fp.y, w: Math.max(0, (fp.x + fp.w) - (doorX + halfD)), h: doorH }
+      ];
+      if (closed) rects.push({ x: doorX - halfD, y: fp.y - 2, w: halfD * 2, h: doorH + 4, isDoor: true, b });
+      return rects;
+    }
     const bodyH = Math.max(10, fp.h - 16);
     const rects = [
       { x: fp.x, y: fp.y, w: fp.w, h: bodyH },
       { x: fp.x, y: fp.y + bodyH, w: Math.max(0, (doorX - halfD) - fp.x), h: fp.h - bodyH },
       { x: doorX + halfD, y: fp.y + bodyH, w: Math.max(0, (fp.x + fp.w) - (doorX + halfD)), h: fp.h - bodyH }
     ];
-    if (isZombie || (!b.doorOpen && (b.doorHp || 0) > 0)) {
+    if (closed) {
       rects.push({ x: doorX - halfD, y: fp.y + bodyH - 2, w: halfD * 2, h: fp.h - bodyH + 4, isDoor: true, b });
     }
     return rects;
@@ -3775,7 +3798,7 @@ input[type="text"], select.mc-sel {
     const def = POI_DEFS[kind] || POI_DEFS.house;
     const farSide = y != null && y >= LOWER_GROUND_Y - 8;
     const groundY = farSide ? LOWER_GROUND_Y : GROUND_Y;
-    const h = farSide ? Math.min(def.h || 130, 108) : def.h;
+    const h = farSide ? Math.min(def.h || 130, 92) : def.h;
     const w = farSide ? Math.min(def.w, 210) : def.w;
     const yy = groundY - h;
     const doorOff = Math.round(w * 0.5);
@@ -3803,7 +3826,7 @@ input[type="text"], select.mc-sel {
       n.x = clamp(n.x, x + 28, x + w - 28);
     }
     if (kind === "house" || kind === "apartment" || kind === "colonial" || kind === "log_cabin") {
-      W.lootNodes.push({ id: id + "_mb", x: x + w + 22, y: farSide ? (LOWER_ROAD_BOT - 10) : laneY(x * 0.17, false), label: "Mailbox", ico: "mailbox", looted: false });
+      W.lootNodes.push({ id: id + "_mb", x: x + w + 22, y: farSide ? (LOWER_FAR_SIDEWALK - 2) : laneY(x * 0.17, false), label: "Mailbox", ico: "mailbox", looted: false });
     }
     return b;
   }
@@ -4419,30 +4442,50 @@ input[type="text"], select.mc-sel {
     if (a.elapsed >= a.duration) completeSearch();
   }
 
-  function drawActionRing(ctx) {
+  function actionRingLabel(a) {
+    const left = Math.max(0, a.duration - a.elapsed).toFixed(1);
+    if (a.kind === "prop" || a.kind === "drop") return "Picking up  " + left + "s";
+    if (a.kind === "door") return (a.doorMode === "exit" ? "Leaving  " : "Opening  ") + left + "s";
+    if (a.kind === "pack") return "Recovering  " + left + "s";
+    if (a.kind === "crop") return "Harvesting  " + left + "s";
+    if (a.kind === "dew") return "Collecting  " + left + "s";
+    if (a.kind === "dig") return "Digging  " + left + "s";
+    return "Searching…  " + left + "s";
+  }
+  function drawActionRing(ctx, camX, camY) {
     if (!W || !W.searching) return;
     const a = W.searching;
     const pct = clamp(a.elapsed / Math.max(0.001, a.duration), 0, 1);
-    const x = (a.x != null ? a.x : W.px);
-    const y = (a.y != null ? a.y : W.py) - 54;
+    const wx = (a.x != null ? a.x : W.px);
+    const wy = (a.y != null ? a.y : W.py);
+    const x = wx - (camX || 0);
+    const y = wy - (camY || 0) - 38;
     const r = 15;
     ctx.save();
+    ctx.fillStyle = "rgba(6,8,12,0.92)";
+    ctx.beginPath(); ctx.arc(x, y, r + 5, 0, Math.PI * 2); ctx.fill();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = "#1a1f27";
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "#ffe566";
     ctx.lineWidth = 5;
-    ctx.strokeStyle = "rgba(8,10,14,0.88)";
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
-    ctx.lineWidth = 3.2;
-    ctx.strokeStyle = "#2a3038";
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = "#f5b335";
     ctx.lineCap = "round";
-    ctx.beginPath(); ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = "rgba(10,12,16,0.72)";
-    ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#fef08a";
-    ctx.font = "bold 8px monospace";
+    ctx.beginPath(); ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.max(0.04, pct) * Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "#fff7c2";
+    ctx.font = "bold 11px monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(Math.max(0, a.duration - a.elapsed).toFixed(1), x, y + 0.5);
+    const label = actionRingLabel(a);
+    ctx.font = "bold 11px monospace";
+    const tw = ctx.measureText(label).width;
+    const lx = x, ly = y + r + 14;
+    ctx.fillStyle = "rgba(6,8,12,0.9)";
+    ctx.fillRect(lx - tw / 2 - 6, ly - 9, tw + 12, 16);
+    ctx.strokeStyle = "#f5b335"; ctx.lineWidth = 1.4;
+    ctx.strokeRect(lx - tw / 2 - 6, ly - 9, tw + 12, 16);
+    ctx.fillStyle = "#fff4b0";
+    ctx.fillText(label, lx, ly);
     ctx.restore();
   }
 
@@ -5401,7 +5444,10 @@ input[type="text"], select.mc-sel {
       ctx.fillRect(rx - camX, (LOWER_ROAD_TOP + LOWER_ROAD_BOT) / 2 - 2, 40, 4);
     }
     ctx.fillStyle = "#5b5a55"; ctx.fillRect(VL, LOWER_CURB, VW, 6);
-    ctx.fillStyle = shade(b.ground, -0.1); ctx.fillRect(VL, LOWER_CURB + 6, VW, 48);
+    ctx.fillStyle = "#7a756c"; ctx.fillRect(VL, LOWER_FAR_SIDEWALK - 8, VW, 10);
+    ctx.fillStyle = "#8a8478"; ctx.fillRect(VL, LOWER_FAR_SIDEWALK - 8, VW, 3);
+    ctx.fillStyle = shade(b.ground, 0.04); ctx.fillRect(VL, LOWER_FAR_SIDEWALK + 2, VW, LOWER_LOT_BOT - LOWER_FAR_SIDEWALK);
+    ctx.fillStyle = shade(b.ground, -0.1); ctx.fillRect(VL, LOWER_LOT_BOT, VW, 36);
     ctx.restore();
 
     let tint = null;
@@ -8628,7 +8674,30 @@ input[type="text"], select.mc-sel {
     return top;
   }
 
+  let farFlipDraw = false;
   function drawBuildingExterior(ctx, b, isNight) {
+    if (!b || !b.farSide) return drawBuildingExteriorFront(ctx, b, isNight);
+    const G = poiGroundY(b);
+    ctx.save();
+    ctx.translate(0, G);
+    ctx.scale(1, -1);
+    ctx.translate(0, -G);
+    farFlipDraw = true;
+    drawBuildingExteriorFront(ctx, b, isNight);
+    farFlipDraw = false;
+    ctx.restore();
+    ctx.save();
+    ctx.font = "bold 10px monospace";
+    const tw = ctx.measureText(b.label || "").width;
+    hsRect(ctx, b.x + 10, G - 22, tw + 12, 15, "rgba(24,22,26,0.88)", 1.5);
+    ctx.fillStyle = "#e7e2d6"; ctx.textAlign = "left"; ctx.fillText(b.label, b.x + 16, G - 11);
+    if (b.doorOpen) {
+      ctx.fillStyle = "#86efac"; ctx.font = "bold 9px monospace"; ctx.textAlign = "center";
+      ctx.fillText("ENTER", doorWorldX(b), G - 28);
+    }
+    ctx.restore();
+  }
+  function drawBuildingExteriorFront(ctx, b, isNight) {
     if (W && W.insidePoi === b.id) return;
     const def = POI_DEFS[b.kind] || POI_DEFS.house;
     const st = poiStyle(b);
@@ -8717,7 +8786,7 @@ input[type="text"], select.mc-sel {
     if (b.doorOpen) {
       ctx.fillStyle = "#100e14"; ctx.fillRect(dx - dw / 2, dTop, dw, 48);
       ctx.fillStyle = "rgba(120,90,50,0.35)"; ctx.fillRect(dx - dw / 2, G - 8, dw, 8);
-      ctx.fillStyle = "#86efac"; ctx.font = "bold 9px monospace"; ctx.textAlign = "center"; ctx.fillText("ENTER", dx, G - 19);
+      if (!farFlipDraw) { ctx.fillStyle = "#86efac"; ctx.font = "bold 9px monospace"; ctx.textAlign = "center"; ctx.fillText("ENTER", dx, G - 19); }
     } else if (b.kind === "barn") {
       hsRect(ctx, dx - dw / 2, dTop, dw, 48, "#7c3228", 2);
       ctx.strokeStyle = "#e6e0d2"; ctx.lineWidth = 3;
@@ -8766,7 +8835,9 @@ input[type="text"], select.mc-sel {
 
     // signage
     const label = st.sign || b.label;
-    if (st.roofSign) {
+    if (farFlipDraw) {
+      // Far-side labels are redrawn unflipped after the mirror pass.
+    } else if (st.roofSign) {
       hsSign(ctx, "DINER", b.x + b.w / 2, roofTop - 24, "#b91c1c", isNight, 90);
       ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(b.x + b.w / 2 - 30, roofTop - 4); ctx.lineTo(b.x + b.w / 2 - 30, roofTop); ctx.moveTo(b.x + b.w / 2 + 30, roofTop - 4); ctx.lineTo(b.x + b.w / 2 + 30, roofTop); ctx.stroke();
       // neon trim
@@ -8804,7 +8875,7 @@ input[type="text"], select.mc-sel {
     else if (b.kind === "log_cabin") { // stacked firewood
       for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - r; i++) { ctx.fillStyle = "#9a6a3c"; ctx.beginPath(); ctx.arc(b.x + 14 + i * 8 + r * 4, G - 4 - r * 7, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.3; ctx.stroke(); }
     } else if (b.kind === "trailer") { hsCrate(ctx, b.x + 8, G, 16); }
-    if (typeof drawPoiSkulls === "function") drawPoiSkulls(ctx, b);
+    if (!farFlipDraw && typeof drawPoiSkulls === "function") drawPoiSkulls(ctx, b);
     ctx.restore();
   }
 
@@ -10209,7 +10280,15 @@ input[type="text"], select.mc-sel {
       ensureLowerStreetChunk(cx + dx);
     }
     for (const t of W.trees || []) {
-      if (t && onRoad(t.x, t.y)) t.y = t.y < MEDIAN_BOT ? (PLAY_MIN_Y + 18) : (LOWER_CURB + 16);
+      if (t && onRoad(t.x, t.y)) t.y = t.y < MEDIAN_BOT ? (PLAY_MIN_Y + 18) : (LOWER_LOT_BOT - 18);
+      if (t && t.y > LOWER_ROAD_BOT && t.y < LOWER_GROUND_Y + 8) t.y = LOWER_LOT_BOT - 18;
+      for (const b of W.buildings || []) {
+        if (!b.farSide || !t) continue;
+        if (t.x > b.x - 28 && t.x < b.x + b.w + 28 && t.y > b.groundY - 20 && t.y < b.groundY + b.h + 90) {
+          t.x = b.x - 70;
+          t.y = b.groundY + 36;
+        }
+      }
     }
     for (const o of W.oreNodes || []) {
       if (o && !o.mined && onRoad(o.x, o.y)) o.y = o.y < MEDIAN_BOT ? (MEDIAN_TOP + 18) : (LOWER_CURB + 16);
@@ -11761,7 +11840,7 @@ input[type="text"], select.mc-sel {
     const claimed = Object.keys(W.claimedPois || {});
     for (const id of claimed) {
       const b = W.buildings.find((x) => x.id === id);
-      if (b && Math.abs((b.x + b.w / 2) - W.px) < 900) return { x: doorWorldX(b), y: poiGroundY(b) + 16 };
+      if (b && Math.abs((b.x + b.w / 2) - W.px) < 900) return { x: doorWorldX(b), y: poiStreetY(b) };
     }
     return { x: W.px, y: W.py };
   }
@@ -12682,6 +12761,7 @@ input[type="text"], select.mc-sel {
     startGame, streamChunks2D, toggleWorldMap, toggleRide, tryMineOre, SFX, awardXp, makeTraderQuest, grantQuestReward, respawnPlayer, showDeath, tryClaimAt, populateInterior, togglePanel, closePanel, saveWorld, addItem, tryPlaceStructure,
     biomeIdAtWorld, chunkKey, spendStamina, nearbyZombieCount, enterPoi, exitPoi, performInteract, performAttack, craftRecipe,
     nearestLootNode, claimPoi, nearTraderPost, bagSlotCount, totalInvSlots, stackMax, ensureInvSize, makeZombie,
+    poiStreetY, syncHud,
     ACTION_CFG, lootSpeedBonus, applyActionSpeed, searchBaseFor, searchDurationFor, startSearch, startAction, cancelSearch, interruptAction, startPropPickup, startPackRecover, startDoorAction, nearestProp, takeProp, updateTimedAction,
     spawnAirdrop, debugSpawnKind, showCreatureLineup, offerTraderQuests, acceptQuestOffer, addInjury, ensureV10,
     GROUND_Y, PLAY_MIN_Y, PLAY_MAX_Y, INT_MIN_Y, INT_MAX_Y, LOWER_ROAD_TOP, LOWER_ROAD_BOT, LOWER_GROUND_Y,
@@ -13084,7 +13164,7 @@ input[type="text"], select.mc-sel {
       for (const p of W.streetProps || []) if (inView(p.x, p.y, 40)) drawList.push({ y: p.y, draw: () => drawStreetProp(ctx, p) });
       for (const b of W.buildings) {
         if (b.x + b.w < camX + VL - 60 || b.x > camX + VL + VW + 60) continue;
-        drawList.push({ y: poiGroundY(b), draw: () => drawBuildingExterior(ctx, b, isNight) });
+        drawList.push({ y: b.farSide ? (poiGroundY(b) - 18) : poiGroundY(b), draw: () => drawBuildingExterior(ctx, b, isNight) });
       }
     }
     for (const n of W.lootNodes) {
@@ -13116,7 +13196,6 @@ input[type="text"], select.mc-sel {
     if (!W.lineupMode) drawList.push({ y: W.py, draw: () => drawSurvivor(ctx, W.px, W.py, W.facing, W.appearance, W.inv, W.swingAnim, W.ridingVehicle, W.hitFlash, walkPhase, currentWeapon().id, W.sneaking) });
     drawList.sort((a, b) => a.y - b.y);
     for (const d of drawList) d.draw();
-    drawActionRing(ctx);
 
     // 5. Live Grid-Snapped Build Highlight Ghost Preview!
     drawBooms(ctx);
@@ -13162,6 +13241,7 @@ input[type="text"], select.mc-sel {
       }
     }
     if (!W.lineupMode) drawOverheadBars(ctx, camX, camY);
+    if (!W.lineupMode) drawActionRing(ctx, camX, camY);
     if (!W.lineupMode && typeof drawPlayerRim === "function") drawPlayerRim(ctx, camX, camY);
     if (!W.lineupMode && typeof drawNearestWorldLabel === "function") drawNearestWorldLabel(ctx, camX, camY);
     if (W.dust) for (const p of W.dust) {
@@ -13173,7 +13253,8 @@ input[type="text"], select.mc-sel {
     drawExpansionOverlay(ctx, VL, VT, VW, VH, camX, camY, now);
 
     hudAccum += rawDt;
-    if (hudAccum >= 0.1) { hudAccum = 0; syncHud(); renderChat(false); }
+    syncHud();
+    if (hudAccum >= 0.1) { hudAccum = 0; renderChat(false); }
     requestAnimationFrame(gameLoop);
   }
 
