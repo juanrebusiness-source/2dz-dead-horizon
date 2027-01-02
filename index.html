@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>2DZ: Dead Horizon v10.2</title>
+<title>2DZ: Dead Horizon v11</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="./favicon.svg" />
 <link rel="manifest" href="./manifest.json" />
@@ -1492,7 +1492,7 @@ input[type="text"], select.mc-sel {
   cursor: pointer;
 }
 #mmSideBtns {
-  position: absolute; left: 122px; top: 6px; display: flex; flex-direction: column; gap: 6px; pointer-events: auto;
+  position: absolute; left: 122px; top: 6px; display: flex; flex-direction: column; gap: 8px; pointer-events: auto;
 }
 .mm-round, .rm-btn, .mm-tile, .rad-btn {
   pointer-events: auto; border: 0; cursor: pointer; color: #f8f1d8;
@@ -1547,7 +1547,7 @@ input[type="text"], select.mc-sel {
 #rightMenu {
   position: fixed; z-index: 16; pointer-events: auto;
   top: calc(78px + var(--safe-t)); right: calc(8px + var(--safe-r));
-  display: flex; flex-direction: column; gap: 6px;
+  display: flex; flex-direction: column; gap: 8px;
 }
 .rm-btn {
   position: relative;
@@ -1662,7 +1662,7 @@ input[type="text"], select.mc-sel {
 @media (orientation: landscape) and (max-height: 480px) {
   #mmCluster { width: 92px; gap: 3px; top: calc(3px + var(--safe-t)); left: calc(3px + var(--safe-l)); }
   #minimap { width: 78px; height: 78px; border-radius: 12px; }
-  #mmSideBtns { left: 82px; top: 2px; gap: 4px; }
+  #mmSideBtns { left: 82px; top: 2px; gap: 8px; }
   .mm-round, .mm-tile { width: 22px; height: 22px; font-size: 11px; line-height: 22px; }
   #dukeChip { height: 22px; min-width: 44px; font-size: 10px; padding: 0 5px; }
   #statusStrip { right: calc(40px + var(--safe-r)); max-width: calc(var(--vvw) - 180px); gap: 2px; }
@@ -1670,7 +1670,7 @@ input[type="text"], select.mc-sel {
   #statusStrip .st-sub { font-size: 9px; }
   #hudEnv { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .surv-pill { min-width: 58px; height: 13px; font-size: 8px; }
-  #rightMenu { top: calc(52px + var(--safe-t)); gap: 4px; }
+  #rightMenu { top: calc(52px + var(--safe-t)); gap: 8px; }
   .rm-btn { width: 26px; height: 26px; font-size: 12px; }
   #hud .hud-bottom {
     width: calc(var(--vvw) - var(--safe-l) - var(--safe-r) - 390px);
@@ -1893,7 +1893,7 @@ input[type="text"], select.mc-sel {
   #questTrack { top: calc(86px + var(--safe-t)); left: calc(78px + var(--safe-l)); max-width: min(220px, calc(var(--vvw) - 280px)); }
   #mmCluster { width: auto; max-width: 168px; }
   #minimap { width: 70px; height: 70px; border-radius: 12px; }
-  #mmSideBtns { left: 74px; top: 1px; gap: 4px; }
+  #mmSideBtns { left: 74px; top: 1px; gap: 8px; }
   .mm-round { width: 22px; height: 22px; font-size: 11px; line-height: 22px; }
   .mm-pill { height: 20px; font-size: 10px; padding: 0 7px; }
   #dukeChip { height: 20px; min-width: 40px; font-size: 10px; }
@@ -2075,7 +2075,7 @@ input[type="text"], select.mc-sel {
     top: calc(4px + var(--safe-t)); left: calc(4px + var(--safe-l));
   }
   #minimap { width: 64px; height: 64px; }
-  #mmSideBtns { left: 70px; top: 0; gap: 5px; }
+  #mmSideBtns { left: 70px; top: 0; gap: 8px; }
   #mmUnder { gap: 4px; flex-wrap: nowrap; }
   #mmCluster { max-width: 196px; }
   .mm-round, .rm-btn { width: 22px !important; height: 22px !important; font-size: 11px !important; line-height: 22px !important; }
@@ -2165,9 +2165,12 @@ input[type="text"], select.mc-sel {
   .quest-card .panel-header, .more-body > .panel-header { display: none; }
   .quest-adopt { display: none !important; }
 }
+body.inside-cutaway #minimap { width: 84px; height: 84px; }
 @media (orientation: landscape) and (max-height: 280px) {
   #minimap { width: 56px; height: 56px; }
-  #mmSideBtns { left: 62px; top: 0; gap: 4px; }
+  body.inside-cutaway #minimap { width: 72px; height: 72px; }
+  #mmSideBtns { left: 62px; top: 0; gap: 8px; }
+  body.inside-cutaway #mmSideBtns { left: 80px; }
   #mmCluster { max-width: 188px; }
   #creatorScreen .doll-window { max-height: 36px !important; }
   #creatorScreen .sandbox-grid { grid-template-columns: repeat(4, 1fr); }
@@ -2224,8 +2227,8 @@ input[type="text"], select.mc-sel {
   <canvas id="titleBg" width="900" height="760"></canvas>
   <div class="title-box">
     <div class="title-banner">
-      <div class="mc-logo">2DZ: <span>DEAD HORIZON</span> <span class="ver-chip">v10.2</span></div>
-      <div class="mc-sub">Open 2D Survival · Blood Moon Hordes · Traders · Farming · Wildlife</div>
+      <div class="mc-logo">2DZ: <span>DEAD HORIZON</span> <span class="ver-chip">v11</span></div>
+      <div class="mc-sub">Open 2D Survival · Cutaway Homes · Blood Moon Hordes · Traders · Farming</div>
     </div>
     <div class="creator-grid">
       <div class="mc-panel creator-left">
@@ -2599,7 +2602,9 @@ input[type="text"], select.mc-sel {
     dew_collector:{ name:"Dew Collector", short:"Dew",       cat:"station", stack:5,  color:"#64748b", desc:"Use to place. Collects Murky Water over time." },
     cement_mixer: { name:"Cement Mixer",  short:"Mixer",     cat:"station", stack:5,  color:"#9ca3af", desc:"Use to place. Mixes Concrete Mix for concrete upgrades." },
     barbed_wire:  { name:"Barbed Wire",   short:"Barbed",    cat:"station", stack:20, color:"#9ca3af", desc:"Use to place. Slows zombies and deals damage." },
-    dart_trap:    { name:"Dart Trap",     short:"Dart",      cat:"station", stack:10, color:"#38bdf8", desc:"Use to place. Powered trap that fires darts down its lane." }
+    dart_trap:    { name:"Dart Trap",     short:"Dart",      cat:"station", stack:10, color:"#38bdf8", desc:"Use to place. Powered trap that fires darts down its lane." },
+    hand_torch:   { name:"Hand Torch",    short:"Torch",     cat:"gear",    stack:5,  color:"#f59e0b", desc:"Hold on the hotbar to throw a warm cone of light through dark interiors." },
+    house_key:    { name:"House Key",     short:"Key",       cat:"resource",stack:10, color:"#d6c27a", desc:"Opens a matching locked interior door without bashing it." }
   };
   const WEAPON_MODS = {
     silencer_mod: { guns:true, melee:false },
@@ -2612,6 +2617,7 @@ input[type="text"], select.mc-sel {
 
   const RECIPES = [
     { id:"r_bedroll", out:"bedroll", qty:1, cat:"stations", station:"hand", cost:[["plant_fiber",6],["wood",2]], mag:null, minLevel:1, desc:"Early respawn bedroll. Plant Fiber + Wood. Place it to set your Bedroll." },
+    { id:"r_hand_torch", out:"hand_torch", qty:1, cat:"tools", station:"hand", cost:[["wood",2],["cloth",1],["plant_fiber",2]], mag:null, minLevel:1, desc:"Craft a Hand Torch. Hold it to light dark rooms and upstairs halls." },
     { id:"r_campfire", out:"campfire", qty:1, cat:"stations", station:"hand", cost:[["stone",6],["wood",4]], mag:null, minLevel:1, desc:"Primitive campfire for cooking and boiling water." },
     { id:"r_barricade", out:"wood_barricade", qty:1, cat:"stations", station:"hand", cost:[["wood",4]], mag:null, minLevel:1, desc:"Cheap Wood Barricade for early doorways and choke points." },
     { id:"r_claim", out:"land_claim", qty:1, cat:"stations", station:"hand", cost:[["stone",5],["wood",4]], mag:null, minLevel:1, desc:"Land Claim Block. Place inside or beside a POI to claim it as your Safe Home." },
@@ -2829,7 +2835,21 @@ input[type="text"], select.mc-sel {
     "Supply Drop":         [["ammo_9mm",8,16,0.8],["bandage",1,3,0.6],["medkit",1,1,0.35],["mag_firearm",1,1,0.55],["ammo_rifle",4,8,0.4]],
     "Horde Supply Crate":  [["ammo_9mm",8,14,0.8],["bandage",2,3,0.7],["canned_beans",2,3,0.6],["mag_melee",1,1,0.5]],
     "Infested Cache":      [["ammo_9mm",12,20,0.9],["ammo_rifle",6,12,0.7],["pistol",1,1,0.45],["medkit",1,1,0.4]],
-    "Buried Supplies":     [["canned_beans",2,3,0.8],["bandage",1,2,0.7],["scrap",3,6,0.6],["cloth",2,4,0.5]]
+    "Buried Supplies":     [["canned_beans",2,3,0.8],["bandage",1,2,0.7],["scrap",3,6,0.6],["cloth",2,4,0.5]],
+    "Oven":                [["canned_beans",1,2,0.45],["raw_meat",1,2,0.4],["cooked_meat",1,1,0.22],["coal",1,2,0.3]],
+    "Toilet Tank":         [["cloth",1,2,0.5],["dirty_water",1,2,0.55],["bandage",1,1,0.28],["scrap",1,2,0.25]],
+    "Bathtub":             [["dirty_water",1,2,0.6],["cloth",1,3,0.45],["bandage",1,1,0.22]],
+    "Nightstand":          [["cloth",1,3,0.5],["painkillers",1,1,0.28],["mag_med",1,1,0.18],["house_key",1,1,0.12]],
+    "Closet":              [["cloth",2,4,0.6],["leather",1,3,0.4],["winter_coat",1,1,0.16],["bat",1,1,0.14],["cap",1,1,0.18]],
+    "Under Bed":           [["cloth",1,3,0.45],["ammo_9mm",3,7,0.22],["house_key",1,1,0.1],["bandage",1,1,0.25]],
+    "Couch Cushions":      [["cloth",1,3,0.55],["canned_beans",1,1,0.3],["scrap",1,3,0.28],["ammo_9mm",2,5,0.16]],
+    "TV Stand":            [["scrap",2,4,0.5],["battery",1,1,0.22],["cloth",1,2,0.35],["mag_tech",1,1,0.2]],
+    "Workbench":           [["nails",4,9,0.7],["scrap",3,6,0.65],["forged_iron",1,2,0.32],["pipe",1,1,0.16]],
+    "Freezer":             [["raw_meat",1,3,0.6],["canned_beans",1,2,0.4],["egg",1,2,0.3],["dirty_water",1,2,0.35]],
+    "Storage Boxes":       [["wood",3,7,0.6],["cloth",2,4,0.5],["canned_beans",1,2,0.35],["tree_seed",1,2,0.28]],
+    "Old Trunk":           [["cloth",2,5,0.55],["leather",1,3,0.4],["ammo_shell",3,7,0.28],["pistol",1,1,0.12],["mag_firearm",1,1,0.22]],
+    "Filing Cabinet":      [["mag_tech",1,1,0.35],["mag_forge",1,1,0.28],["cloth",1,3,0.4],["house_key",1,1,0.16]],
+    "Stove":               [["coal",1,3,0.45],["cooked_meat",1,1,0.2],["wood",2,4,0.4]]
   };
 
   const charCfg = {
@@ -2871,7 +2891,8 @@ input[type="text"], select.mc-sel {
     return biomeIdAtWorld(cx * CHUNK_W + CHUNK_W / 2, GROUND_Y);
   }
   const biomeForChunk = (cx, cy) => BIOMES[biomeIdForChunk(cx, cy)];
-  const currentBiome = () => W ? BIOMES[biomeIdAtWorld(W.px, GROUND_Y)] : BIOMES.pine_forest;
+  const outdoorPx = () => (W && W.insidePoi && W.outX != null) ? W.outX : (W ? W.px : 0);
+  const currentBiome = () => W ? BIOMES[biomeIdAtWorld(outdoorPx(), GROUND_Y)] : BIOMES.pine_forest;
   function worldCam() {
     if (!W) return { x: 0, y: 0 };
     const m = viewportMetrics();
@@ -3076,7 +3097,7 @@ input[type="text"], select.mc-sel {
   function gameStage() {
     if (!W) return 1;
     const b = currentBiome();
-    const dist = Math.min(2.4, Math.abs(W.px) / (CHUNK_W * 8));
+    const dist = Math.min(2.4, Math.abs(outdoorPx()) / (CHUNK_W * 8));
     return Math.max(1, Math.floor((W.skills.level + W.day * 1.5 + dist * 2) * b.mult * (W.settings.diff || 1)));
   }
 
@@ -3095,7 +3116,7 @@ input[type="text"], select.mc-sel {
     wasteland:    { id:"waste_titan",    name:"Wasteland Dread Titan",       kind:"boss",       chunk:30, hp:1400 }
   };
   const RECIPE_LEVEL = {
-    stone_axe:1, stone_pickaxe:1, club:1, bone_knife:1, stone_spear:1, bow:1, arrow:1, bandage:1, stick:1, nails:1,
+    stone_axe:1, stone_pickaxe:1, club:1, bone_knife:1, stone_spear:1, bow:1, arrow:1, bandage:1, stick:1, nails:1, hand_torch:1,
     campfire:1, bedroll:1, wood_barricade:1, land_claim:1, leather_vest:1, boiled_water:1, cooked_meat:1,
     crafting_table:4, furnace:4, forged_iron:4, iron_pickaxe:4, fire_axe:4, iron_armor:4, bicycle:4, pipe:4, bat:4, copper_ingot:4,
     steel_pickaxe:8, pistol:8, shotgun:8, rifle:8, ammo_9mm:8, ammo_shell:8, ammo_rifle:8, gunpowder:8,
@@ -3260,7 +3281,7 @@ input[type="text"], select.mc-sel {
     if (poi) {
       populateInterior(poi);
       const spot = fetchSatchelSpot(poi);
-      W.lootNodes.push({ id:"qs_" + Date.now(), buildingId: poi.id, interior:true, x: spot.x, y: spot.y, label:"Quest Satchel", ico:"crate", looted:false, questFetch:true });
+      W.lootNodes.push({ id:"qs_" + Date.now(), buildingId: poi.id, interior:true, floor: spot.floor, x: spot.x, y: spot.y, label:"Quest Satchel", ico:"crate", looted:false, questFetch:true });
       return { kind:"fetch", tier, title:"Fetch satchel from " + poi.label, goal:1, prog:0, poiId: poi.id, x: spot.x, y: spot.y, reward: 60 + tier * 30, xp: 45 + tier * 22, needReturn:true };
     }
     const ore = (W.oreNodes || []).find((o) => !o.mined);
@@ -4091,6 +4112,7 @@ input[type="text"], select.mc-sel {
     if (!W) {
       W = newWorld();
       if (typeof ensureV10 === "function") ensureV10();
+      if (typeof ensureV11 === "function") ensureV11();
       streamChunks2D();
       snapWorldToGround();
       unstickWorldActors();
@@ -4107,6 +4129,7 @@ input[type="text"], select.mc-sel {
       W.weatherParticles = []; W.searching = null; W.actionPartial = {}; W.actT = 0;
       ensureWorldArrays();
       if (typeof ensureV10 === "function") ensureV10();
+      if (typeof ensureV11 === "function") ensureV11();
       streamChunks2D();
       snapWorldToGround();
       unstickWorldActors();
@@ -4238,6 +4261,9 @@ input[type="text"], select.mc-sel {
       door: 0.8,
       doorExit: 0.6,
       doorBoarded: 2.0,
+      stairs: 0.8,
+      intDoor: 0.6,
+      intBash: 2.0,
       deathPack: 2.0,
       dig: 5.5,
       generator: 4.0
@@ -4251,11 +4277,13 @@ input[type="text"], select.mc-sel {
   };
   const SMALL_SEARCH = {
     "Mailbox": 1, "Wall Cabinets": 1, "Medicine Cabinet": 1, "Quest Satchel": 1,
-    "Toolbox": 1, "Snack Shelf": 1, "Pantry Shelf": 1, "Trash Can": 1, "Bag": 1, "Satchel": 1
+    "Toolbox": 1, "Snack Shelf": 1, "Pantry Shelf": 1, "Trash Can": 1, "Bag": 1, "Satchel": 1,
+    "Nightstand": 1, "Couch Cushions": 1, "Toilet Tank": 1, "Under Bed": 1, "Oven": 1, "TV Stand": 1
   };
   const LARGE_SEARCH = {
     "Destroyed Car": 1, "Abandoned Car": 1, "Wrecked Sedan": 1, "Supply Drop": 1,
-    "Gun Safe": 1, "Military Footlocker": 1, "Buried Supplies": 1, "Infested Cache": 1
+    "Gun Safe": 1, "Military Footlocker": 1, "Buried Supplies": 1, "Infested Cache": 1,
+    "Old Trunk": 1, "Freezer": 1, "Closet": 1
   };
 
   function lootSpeedBonus() {
@@ -4420,7 +4448,7 @@ input[type="text"], select.mc-sel {
     if (!W.searching) return;
     const a = W.searching;
     const n = a.node;
-    if (!n || (n.looted && a.kind !== "door" && a.kind !== "pack" && a.kind !== "dig" && a.kind !== "gen" && a.kind !== "crop" && a.kind !== "dew" && a.kind !== "prop")) {
+    if (!n || (n.looted && a.kind !== "door" && a.kind !== "pack" && a.kind !== "dig" && a.kind !== "gen" && a.kind !== "crop" && a.kind !== "dew" && a.kind !== "prop" && a.kind !== "stairs" && a.kind !== "intdoor")) {
       cancelSearch("Moved away");
       return;
     }
@@ -4446,6 +4474,8 @@ input[type="text"], select.mc-sel {
     const left = Math.max(0, a.duration - a.elapsed).toFixed(1);
     if (a.kind === "prop" || a.kind === "drop") return "Picking up  " + left + "s";
     if (a.kind === "door") return (a.doorMode === "exit" ? "Leaving  " : "Opening  ") + left + "s";
+    if (a.kind === "stairs") return "Climbing  " + left + "s";
+    if (a.kind === "intdoor") return "Door  " + left + "s";
     if (a.kind === "pack") return "Recovering  " + left + "s";
     if (a.kind === "crop") return "Harvesting  " + left + "s";
     if (a.kind === "dew") return "Collecting  " + left + "s";
@@ -4459,7 +4489,7 @@ input[type="text"], select.mc-sel {
     const wx = (a.x != null ? a.x : W.px);
     const wy = (a.y != null ? a.y : W.py);
     const x = wx - (camX || 0);
-    const y = wy - (camY || 0) - 38;
+    const y = wy - (camY || 0) - 58;
     const r = 15;
     ctx.save();
     ctx.fillStyle = "rgba(6,8,12,0.92)";
@@ -4491,7 +4521,7 @@ input[type="text"], select.mc-sel {
 
   function rollLoot(label) {
     const tbl = LOOT_TABLES[label] || LOOT_TABLES["Supply Crate"];
-    const distBoost = 1 + Math.min(0.55, Math.abs(W.px) / (CHUNK_W * 18));
+    const distBoost = 1 + Math.min(0.55, Math.abs(outdoorPx()) / (CHUNK_W * 18));
     const lvBoost = 1 + Math.min(0.45, ((W.skills.level || 1) - 1) * 0.04);
     const mult = (W.settings.lootMult || 1) * distBoost * lvBoost * (1 + skillRank("packmule") * 0.08 + (W.appearance.perk === "scavenger" ? 0.2 : 0));
     const gs = gameStage();
@@ -4568,6 +4598,7 @@ input[type="text"], select.mc-sel {
     }
     if (a.kind === "pack") { W.searching = null; finishPackRecover(); return; }
     if (a.kind === "door") { W.searching = null; finishDoorAction(a); return; }
+    if (a.kind === "stairs" || a.kind === "intdoor") { W.searching = null; if (typeof finishInteriorAction === "function") finishInteriorAction(a); return; }
     if (a.kind === "crop") {
       const s = a.target;
       W.searching = null;
@@ -4628,6 +4659,7 @@ input[type="text"], select.mc-sel {
     pushToast(got.length ? ("Looted " + n.label + ": " + got.join(", ")) : "Inventory full (30/30) — loot dropped!");
     SFX.play(got.length ? "chime" : "loot");
     awardXp(18);
+    if (typeof wakeNearbySleepers === "function") wakeNearbySleepers(n.x, n.y, 240);
     addFloat(n.x, n.y - 26, "+LOOT", "#7ee081");
     renderHotbar(); syncHud();
   }
@@ -4687,7 +4719,7 @@ input[type="text"], select.mc-sel {
 
   // ---------- Live Grid-Snapped Building, Upgrade & Repair ----------
   function gridSnap(wx, wy) {
-    return { x: Math.round(wx / TILE) * TILE, y: clampWalkY(Math.round((wy == null ? GROUND_Y : wy) / TILE) * TILE, false) };
+    return { x: Math.round(wx / TILE) * TILE, y: clampWalkY(Math.round((wy == null ? GROUND_Y : wy) / TILE) * TILE, !!(W && W.insidePoi)) };
   }
   function enterBuildMode(kind, upgradeMode) {
     closePanel();
@@ -4706,6 +4738,11 @@ input[type="text"], select.mc-sel {
     // distance checked below
     const claimish = kind === "bedroll" || kind === "land_claim";
     if (W.insidePoi && !claimish) return { ok: false, reason: "Leave the building first" };
+    if (W.insidePoi && claimish) {
+      const layout = typeof currentLayout === "function" ? currentLayout() : null;
+      if (layout && (gx < layout.ox + 16 || gx > layout.ox + layout.w - 16)) return { ok: false, reason: "Outside the rooms" };
+      return { ok: true, reason: "Ready" };
+    }
     // Block placing inside world POI footprints, except Bedroll / Land Claim used to take a home
     if (!claimish) {
       for (const b of W.buildings) {
@@ -4765,8 +4802,9 @@ input[type="text"], select.mc-sel {
     const obj = { id: "st_" + Date.now() + "_" + Math.floor(Math.random() * 999), kind, x: g.x, y: g.y, hp: maxHp, maxHp, fireCd: 0, open: false };
     if (def.isChest) obj.chest = new Array(CHEST_SIZE).fill(null);
     W.structures.push(obj);
-    if (kind === "bedroll") { W.bedX = g.x; W.bedY = g.y; W.hasBedroll = true; tryClaimAt(g.x); }
-    if (kind === "land_claim") tryClaimAt(g.x);
+    if (W.insidePoi) { obj.interior = W.insidePoi; obj.floor = W.intFloor; }
+    if (kind === "bedroll") { W.bedX = g.x; W.bedY = g.y; W.hasBedroll = true; W.bedInterior = W.insidePoi || null; if (W.insidePoi) claimPoi(currentInterior(), "Claimed"); else tryClaimAt(g.x); }
+    if (kind === "land_claim") { if (W.insidePoi) claimPoi(currentInterior(), "Claimed"); else tryClaimAt(g.x); }
     if (kind === "perimeter_wall") obj.tier = 1;
     if (kind === "command_bunker") { obj.open = false; obj.cutaway = 0; }
     awardXp(14);
@@ -4961,6 +4999,7 @@ input[type="text"], select.mc-sel {
   function performInteract() {
     if (!W) return;
     if (W.searching) { cancelSearch("Canceled"); return; }
+    if (typeof tryInteriorInteract === "function" && tryInteriorInteract()) return;
     // 1. Dropped pack
     if (W.droppedPack && Math.hypot(W.px - W.droppedPack.x, W.py - W.droppedPack.y) < 75) {
       startPackRecover(); return;
@@ -5007,8 +5046,8 @@ input[type="text"], select.mc-sel {
       }
       if (s.kind === "land_claim") { tryClaimAt(s.x); return syncHud(); }
     }
-    const claimB = poiNear(W.px, 70);
-    if (claimB && isPoiClaimed(claimB) && (nearDoor(claimB, 64) || Math.abs(W.px - (claimB.x + 46)) < 36 || Math.abs(W.px - (claimB.x + claimB.w - 46)) < 36)) {
+    const claimB = W.insidePoi ? currentInterior() : poiNear(W.px, 70);
+    if (claimB && isPoiClaimed(claimB) && (nearDoor(claimB, 64) || (!W.insidePoi && (Math.abs(W.px - (claimB.x + 46)) < 36 || Math.abs(W.px - (claimB.x + claimB.w - 46)) < 36)))) {
       const iron = countItem("forged_iron") >= 2;
       const woodOk = countItem("wood") >= 4;
       if (!iron && !woodOk) { pushToast("Need 4 Wood or 2 Forged Iron to board up this home."); return; }
@@ -5021,7 +5060,11 @@ input[type="text"], select.mc-sel {
     }
     // 3. Trader counter inside Trader Compound
     const curB = buildingAt(W.px, W.py);
-    if (curB && curB.kind === "trader" && Math.abs(W.px - (curB.x + curB.w / 2)) < 70) { togglePanel("trader"); return; }
+    if (curB && curB.kind === "trader") {
+      const layout = typeof ensureInteriorLayout === "function" ? ensureInteriorLayout(curB) : null;
+      const tx = layout ? (layout.entry.x + 80) : (curB.x + curB.w / 2);
+      if (Math.abs(W.px - tx) < 80) { togglePanel("trader"); return; }
+    }
     // 4. Lootable containers & cars (starts timed search!)
     if (nearestLoot) {
       startSearch(nearestLoot); return;
@@ -5281,14 +5324,7 @@ input[type="text"], select.mc-sel {
     const isNight = hr >= 21 || hr < 5.5;
 
     if (W.insidePoi) {
-      const inn = currentInterior();
-      ctx.fillStyle = "#1a1410"; ctx.fillRect(VL, VT, VW, VH);
-      if (inn) {
-        const def = POI_DEFS[inn.kind] || POI_DEFS.house;
-        ctx.fillStyle = shade(def.wall, -0.28); ctx.fillRect(VL, VT, VW, INT_MIN_Y - 18 - (camY || 0));
-        ctx.fillStyle = def.floor === "tile" ? "#6b7280" : def.floor === "hay" ? "#6b5428" : "#5a3d28";
-        ctx.fillRect(VL, INT_MIN_Y - 18, VW, VT + VH - (INT_MIN_Y - 18));
-      }
+      ctx.fillStyle = "#120e0c"; ctx.fillRect(VL, VT, VW, VH);
       return;
     }
 
@@ -5738,8 +5774,7 @@ input[type="text"], select.mc-sel {
     } else {
       poly(ctx, [[-13, -18], [13, -18], [13, 0], [-13, 0]], "#8c5f32", INK, 2);
       ctx.fillStyle = "#fbbf24"; ctx.fillRect(-3, -10, 6, 4);
-      ctx.fillStyle = "#fef08a"; ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
-      ctx.fillText(isTouchUI() ? "·" : "E", 0, -22);
+      ctx.fillStyle = "#f6d56a"; ctx.beginPath(); ctx.arc(0, -6, 2.1, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }
@@ -9092,7 +9127,8 @@ input[type="text"], select.mc-sel {
       ctx.fillStyle = "#d1b27a"; ctx.fillRect(-12, -5, 2, 2); ctx.fillRect(8, -5, 2, 2);
       R(-6, -22, 12, 7, "#e7e2d6", 1.2); // papers
     } else if (ico === "locker") {
-      R(-12, -30, 24, 34, open ? "#475569" : "#64748b", 2.2);
+      const lockerCol = ["#64748b", "#6b5344", "#4d5c52", "#5c4a62"][Math.floor(Math.abs(n.x || 0) / 40) % 4];
+      R(-12, -30, 24, 34, open ? "#475569" : lockerCol, 2.2);
       ctx.fillStyle = "#7b8794"; ctx.fillRect(-10, -28, 4, 30);
       ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
       for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(-6, -25 + k * 3); ctx.lineTo(7, -25 + k * 3); ctx.stroke(); }
@@ -9117,11 +9153,8 @@ input[type="text"], select.mc-sel {
       if (open) { ctx.fillStyle = "#2a1c10"; ctx.fillRect(-11, -16, 22, 6); }
     }
     if (!open) {
-      ctx.fillStyle = "#fef08a"; ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
-      ctx.strokeStyle = "#000"; ctx.lineWidth = 2.5;
-      const ly = ico === "fridge" || ico === "locker" ? -38 : ico === "shelf" || ico === "safe" || ico === "medcab" || ico === "cabinet" ? -33 : -26;
-      const mark = isTouchUI() ? "·" : "E";
-      ctx.strokeText(mark, 0, ly); ctx.fillText(mark, 0, ly);
+      ctx.fillStyle = "#f6d56a";
+      ctx.beginPath(); ctx.arc(0, -8, 2.1, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }
@@ -9247,9 +9280,13 @@ input[type="text"], select.mc-sel {
     c.style.height = vh + "px";
     const portrait = vh > vw;
     viewScale = portrait ? Math.max(vw / 620, vh / 1220) : Math.max(vw / CANVAS_W, vh / CANVAS_H);
+    if (W && W.insidePoi && typeof interiorViewScale === "function") {
+      const iz = interiorViewScale(vw, vh);
+      if (iz) viewScale = iz;
+    }
     const visW = vw / viewScale, visH = vh / viewScale;
     viewOX = (CANVAS_W - visW) / 2;
-    viewOY = (CANVAS_H - visH) / 2 + (portrait ? -36 : (vh < 480 ? 18 : 12));
+    viewOY = (W && W.insidePoi) ? 0 : ((CANVAS_H - visH) / 2 + (portrait ? -36 : (vh < 480 ? 18 : 12)));
   }
   let rotateLock = false;
   function isMobilePlayDevice() {
@@ -9466,6 +9503,7 @@ input[type="text"], select.mc-sel {
       return true;
     }
     if (typeof v10UseItem === "function" && v10UseItem(id)) return true;
+    if (id === "hand_torch") { pushToast("Hold the Hand Torch on the hotbar to light dark rooms."); return true; }
     if (it.cat === "seed") { plantSeed(); return true; }
     if (it.cat === "armor") {
       W.inv[it.slot] = it.val;
@@ -9930,6 +9968,7 @@ input[type="text"], select.mc-sel {
   // ---------- HUD Sync ----------
   function syncHud() {
     if (!W) return;
+    document.body.classList.toggle("inside-cutaway", !!W.insidePoi);
     const b = currentBiome();
     const isBM = W.settings.bloodMoonFreq > 0 && (W.day % W.settings.bloodMoonFreq === 0) && (W.hour >= 22 || W.hour < 4);
     const isNight = W.hour >= 21 || W.hour < 5.5;
@@ -10069,7 +10108,11 @@ input[type="text"], select.mc-sel {
       if (!near) {
         if (W.insidePoi) {
           const inn = currentInterior();
-          if (inn && nearDoor(inn, 32)) near = promptWithTime("[E / Use] Exit " + inn.label, ACTION_CFG.times.doorExit);
+          const stair = typeof nearestInteriorStair === "function" ? nearestInteriorStair() : null;
+          const idoor = typeof nearestInteriorDoor === "function" ? nearestInteriorDoor() : null;
+          if (stair && Math.abs(W.px - stair.x) < 34) near = promptWithTime("[E / Use] " + (stair.kind === "ladder" ? "Climb ladder" : "Take stairs"), ACTION_CFG.times.stairs);
+          else if (idoor && Math.abs(W.px - idoor.x) < 30) near = promptWithTime("[E / Use] " + (idoor.locked || idoor.barricaded ? "Force " : (idoor.open ? "Close " : "Open ")) + (idoor.closet ? "closet" : "door"), (idoor.locked || idoor.barricaded) ? ACTION_CFG.times.intBash : ACTION_CFG.times.intDoor);
+          else if (inn && nearDoor(inn, 32)) near = promptWithTime("[E / Use] Exit " + inn.label, ACTION_CFG.times.doorExit);
         } else {
           for (const bld of W.buildings) {
             if (nearDoor(bld, 58)) {
@@ -10082,9 +10125,13 @@ input[type="text"], select.mc-sel {
           }
         }
       }
-      if (!near && curB && curB.kind === "trader" && Math.abs(W.px - (curB.x + curB.w / 2)) < 70) near = "[E] Talk to " + TRADERS[curB.traderId].name;
+      if (!near && curB && curB.kind === "trader") {
+        const layout = typeof ensureInteriorLayout === "function" ? ensureInteriorLayout(curB) : null;
+        const tx = layout ? (layout.entry.x + 80) : (curB.x + curB.w / 2);
+        if (Math.abs(W.px - tx) < 80) near = "[E] Talk to " + TRADERS[curB.traderId].name;
+      }
       if (!near) {
-        const cb = poiNear(W.px, 70);
+        const cb = W.insidePoi ? currentInterior() : poiNear(W.px, 70);
         if (cb && isPoiClaimed(cb) && nearDoor(cb, 70)) near = "[E] Board up " + cb.label;
       }
       if (!near && lootNear) near = promptWithTime("[E / Click] " + (lootNear.drop ? "Pick up " : "Search ") + lootNear.label, searchBaseFor(lootNear));
@@ -10099,7 +10146,7 @@ input[type="text"], select.mc-sel {
     if (shown) {
       const cam = worldCam();
       const sx = (W.px - cam.x - viewOX) * viewScale;
-      const sy = (W.py - 86 - cam.y - viewOY) * viewScale;
+      const sy = (W.py - (W.insidePoi ? 108 : 86) - cam.y - viewOY) * viewScale;
       const m = viewportMetrics();
       const wp = $("waypointHud");
       const wpBottom = (wp && wp.style.display !== "none" && wp.getBoundingClientRect().height) ? wp.getBoundingClientRect().bottom : 0;
@@ -10132,12 +10179,24 @@ input[type="text"], select.mc-sel {
   }
   function respawnPlayer(atBed) {
     const kept = W.slots.filter(Boolean);
-    if (kept.length) W.droppedPack = { x: W.px, y: clampWalkY(W.py, false), slots: kept.map((s) => ({ id: s.id, qty: s.qty, q: s.q || 1 })) };
+    const diedInside = !!W.insidePoi;
+    const inn = diedInside ? currentInterior() : null;
+    if (kept.length) W.droppedPack = { x: diedInside && inn ? doorWorldX(inn) : W.px, y: diedInside && inn ? poiStreetY(inn) : clampWalkY(W.py, false), slots: kept.map((s) => ({ id: s.id, qty: s.qty, q: s.q || 1 })) };
     W.slots = new Array(totalInvSlots()).fill(null);
     W.inv = { helmet:"none", vest:"none", vehicle:"none", mods:{ spiked:false } };
     W.ridingVehicle = null; W.ridingVehicleId = null; W.searching = null; W.insidePoi = null;
     const useBed = atBed && W.hasBedroll;
-    W.px = useBed ? W.bedX : (W.spawnX || 360); W.py = clampWalkY(useBed ? W.bedY : (W.spawnY || GROUND_Y), false);
+    if (useBed && W.bedInterior) {
+      const hb = (W.buildings || []).find((b) => b.id === W.bedInterior);
+      W.insidePoi = W.bedInterior;
+      if (hb && typeof ensureInteriorLayout === "function") {
+        const layout = ensureInteriorLayout(hb);
+        W.outX = doorWorldX(hb); W.outY = poiStreetY(hb);
+        W.px = layout.entry.x; W.py = layout.entry.y;
+      } else { W.px = W.bedX; W.py = W.bedY; }
+    } else {
+      W.px = useBed ? W.bedX : (W.spawnX || 360); W.py = clampWalkY(useBed ? W.bedY : (W.spawnY || GROUND_Y), false);
+    }
     W.hp = W.maxHp; W.hunger = 80; W.thirst = 80; W.stamina = maxStamina();
     W.bleeding = false; W.infection = 0;
     phase = "play"; $("deathScreen").classList.add("hidden");
@@ -10412,14 +10471,15 @@ input[type="text"], select.mc-sel {
     const kind = STRUCTURES[id] ? id : (id === "crafting_table" ? "crafting_table" : id === "furnace" ? "furnace" : null);
     if (!kind) return false;
     const x = Math.round((W.px + W.facing * 40) / TILE) * TILE;
-    const y = clampWalkY(W.py, false);
+    const y = clampWalkY(W.py, !!(W && W.insidePoi));
     const chk = canPlaceAt(kind, x, y);
     if (!chk.ok) { pushToast("Can't place: " + chk.reason); return true; }
     removeItem(id, 1);
     const def = STRUCTURES[kind];
     W.structures.push({ id: "st_" + Date.now(), kind, x, y, hp: def.hp, maxHp: def.hp, fireCd: 0, open: false });
-    if (kind === "bedroll") { W.bedX = x; W.bedY = y; W.hasBedroll = true; tryClaimAt(x); }
-    if (kind === "land_claim") tryClaimAt(x);
+    if (W.insidePoi) { const last = W.structures[W.structures.length - 1]; if (last) { last.interior = W.insidePoi; last.floor = W.intFloor; } }
+    if (kind === "bedroll") { W.bedX = x; W.bedY = y; W.hasBedroll = true; W.bedInterior = W.insidePoi || null; if (W.insidePoi) claimPoi(currentInterior(), "Claimed"); else tryClaimAt(x); }
+    if (kind === "land_claim") { if (W.insidePoi) claimPoi(currentInterior(), "Claimed"); else tryClaimAt(x); }
     SFX.play("craft");
     pushToast("Placed " + def.name + ". Press E to use.");
     renderHotbar(); syncHud();
@@ -10685,7 +10745,12 @@ input[type="text"], select.mc-sel {
         : ((W.quests && W.quests.active && W.quests.active.x != null) ? { x: W.quests.active.x, y: W.quests.active.y || GROUND_Y, label: "Quest" }
         : ((W.airdrop && W.airdrop.landed && !W.airdrop.looted) ? { x: W.airdrop.x, y: W.airdrop.y, label: "Drop" } : (W.waypoint || null)));
       if (tgt) {
-        const dx = tgt.x - W.px, dist = Math.round(Math.abs(dx));
+        let tx = tgt.x, ty = tgt.y;
+        if (!W.insidePoi && W.quests && W.quests.active && W.quests.active.poiId && tgt.label === "Quest") {
+          const qb = (W.buildings || []).find((bb) => bb.id === W.quests.active.poiId);
+          if (qb) { tx = doorWorldX(qb); ty = poiGroundY(qb); }
+        }
+        const dx = tx - W.px, dist = Math.round(Math.abs(dx));
         const arrow = dx >= 0 ? "→" : "←";
         wpEl.style.display = "block";
         wpEl.textContent = arrow + " " + (tgt.label || "Waypoint") + " · " + dist + "m";
@@ -11687,7 +11752,7 @@ input[type="text"], select.mc-sel {
         populateInterior(poi);
         const spot = fetchSatchelSpot(poi);
         W.lootNodes = W.lootNodes.filter((n) => !(n.questFetch && n.buildingId === poi.id));
-        W.lootNodes.push({ id:"qs_" + Date.now(), buildingId: poi.id, interior:true, x: spot.x, y: spot.y, label:"Quest Satchel", ico:"crate", looted:false, questFetch:true });
+        W.lootNodes.push({ id:"qs_" + Date.now(), buildingId: poi.id, interior:true, floor: spot.floor, x: spot.x, y: spot.y, label:"Quest Satchel", ico:"crate", looted:false, questFetch:true });
         q.x = spot.x; q.y = spot.y;
       } else if (q.kind === "restore") {
         populateInterior(poi, 2);
@@ -11699,7 +11764,7 @@ input[type="text"], select.mc-sel {
       if (q.kind === "infested") {
         W.lootNodes.push({
           id: "icache_" + poi.id, buildingId: poi.id, interior: true,
-          x: poi.x + poi.w - 56, y: INT_MAX_Y - 6, label: "Infested Cache", ico: "crate", looted: false, infestedCache: true
+          x: (typeof deepQuestSpot === "function" ? deepQuestSpot(poi).x : poi.x + poi.w - 56), y: (typeof deepQuestSpot === "function" ? deepQuestSpot(poi).y : INT_MAX_Y - 6), floor: (typeof deepQuestSpot === "function" ? deepQuestSpot(poi).floor : null), label: "Infested Cache", ico: "crate", looted: false, infestedCache: true
         });
       }
     }
@@ -12590,7 +12655,7 @@ input[type="text"], select.mc-sel {
     if (!W) return;
     const night = W.hour >= 21 || W.hour < 5.5;
     const bm = W.settings.bloodMoonFreq > 0 && (W.day % W.settings.bloodMoonFreq === 0) && (W.hour >= 22 || W.hour < 4);
-    if (!night && !bm) return;
+    if (!night && !bm && !W.insidePoi) return;
     const x = W.px - camX, y = W.py - camY;
     ctx.save();
     const g = ctx.createRadialGradient(x, y - 24, 8, x, y - 24, 46);
@@ -12755,6 +12820,1285 @@ input[type="text"], select.mc-sel {
     }
   }
 
+
+  // ===== v11: multi-room, multi-floor cutaway interiors =====
+  const INT_FLOOR_H = 126;
+  const INT_WALK_H = 34;
+  const INT_ROOM_W = 348;
+  const INT_OX = 80;
+
+  const ROOM_LOOT = {
+    entry:    [["Closet","closet","locker"],["Storage Boxes","boxes","crate"],["Coat Pegs","pegs","cabinet"]],
+    living:   [["Couch Cushions","couch","crate"],["Bookshelf","shelf","shelf"],["TV Stand","tv","cabinet"],["Storage Boxes","boxes","crate"]],
+    kitchen:  [["Kitchen Fridge","fridge","fridge"],["Wall Cabinets","cabs","cabinet"],["Oven","oven","cabinet"],["Pantry Shelf","pantry","shelf"]],
+    bath:     [["Medicine Cabinet","med","medcab"],["Toilet Tank","toilet","crate"],["Bathtub","tub","crate"]],
+    hall:     [["Closet","closet","locker"],["Storage Boxes","boxes","crate"],["Wall Cabinets","cabs","cabinet"]],
+    bedroom:  [["Dresser","dresser","cabinet"],["Nightstand","night","desk"],["Closet","closet","cabinet"],["Under Bed","under","crate"],["Desk","desk","desk"]],
+    basement: [["Toolbox","tools","toolbox"],["Workbench","bench","desk"],["Supply Crate","crate","crate"],["Freezer","freezer","fridge"]],
+    attic:    [["Storage Boxes","boxes","crate"],["Old Trunk","trunk","footlocker"],["Storage Boxes","boxes2","crate"]],
+    shop:     [["Cash Register","reg","register"],["Snack Shelf","snack","shelf"],["Drink Cooler","cool","fridge"],["Supply Crate","crate","crate"]],
+    storage:  [["Supply Crate","crate","crate"],["Toolbox","tools","toolbox"],["Pantry Shelf","pantry","shelf"],["Locker","lock","locker"]],
+    office:   [["Desk","desk","desk"],["Filing Cabinet","file","locker"],["Bookshelf","shelf","shelf"],["Gun Safe","safe","safe"]],
+    clinic:   [["Medicine Cabinet","med","medcab"],["Desk","desk","desk"],["Supply Crate","crate","crate"],["Bookshelf","shelf","shelf"]],
+    armory:   [["Gun Safe","safe","safe"],["Ammo Crate","ammo","crate"],["Locker","lock","locker"],["Military Footlocker","foot","footlocker"]],
+    bunk:     [["Locker","lock","locker"],["Footlocker","foot","footlocker"],["Nightstand","night","desk"],["Dresser","dresser","locker"]],
+    bay:      [["Toolbox","tools","toolbox"],["Workbench","bench","desk"],["Supply Crate","crate","crate"],["Locker","lock","locker"]],
+    loft:     [["Storage Boxes","boxes","crate"],["Old Trunk","trunk","footlocker"],["Seed Crate","seed","crate"]],
+    cell:     [["Locker","lock","locker"],["Storage Boxes","boxes","crate"],["Toilet Tank","toilet","crate"]],
+    stacks:   [["Bookstore Shelf","s1","shelf"],["Bookstore Shelf","s2","shelf"],["Bookstore Shelf","s3","shelf"],["Cash Register","reg","register"]],
+    diner:    [["Cash Register","reg","register"],["Kitchen Fridge","fridge","fridge"],["Pantry Shelf","pantry","shelf"],["Wall Cabinets","cabs","cabinet"]],
+    trade:    [["Supply Crate","crate","crate"],["Bookshelf","shelf","shelf"],["Desk","desk","desk"]]
+  };
+
+  const ROOM_WALL = {
+    entry:"#4a4036", living:"#4d4338", kitchen:"#4a463c", bath:"#3d4a4e", hall:"#433c36",
+    bedroom:"#463c48", basement:"#2e3236", attic:"#3a3228", shop:"#3e4448", storage:"#3a3e42",
+    office:"#3c4048", clinic:"#3a4a50", armory:"#343a34", bunk:"#3c3834", bay:"#3a403c",
+    loft:"#4a3428", cell:"#32363c", stacks:"#463830", diner:"#4a4440", trade:"#364038"
+  };
+  const ROOM_FLOOR = {
+    entry:"#6e4f34", living:"#6a4a30", kitchen:"#7a7468", bath:"#6d7a80", hall:"#654830",
+    bedroom:"#62462e", basement:"#4a4e52", attic:"#5a4634", shop:"#5c6168", storage:"#555a60",
+    office:"#5a5348", clinic:"#6a787e", armory:"#4a5248", bunk:"#5c4a38", bay:"#4e5450",
+    loft:"#6a4e32", cell:"#4a5058", stacks:"#5c4634", diner:"#6a6660", trade:"#4e584c"
+  };
+
+  function hashId(s) {
+    let h = 2166136261;
+    const str = String(s || "");
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0) / 4294967296;
+  }
+  function poiSeed(b, salt) {
+    return hashId((b && b.id) || "x") * 97.13 + (b && b.x ? b.x * 0.017 : 0) + (salt || 0);
+  }
+
+  function layoutPlanFor(kind, seed) {
+    const v = seeded(seed);
+    const v2 = seeded(seed + 3.1);
+    const plans = {
+      house: {
+        floors: [
+          { id:"ground", name:"Ground", rooms: v > 0.5 ? ["entry","living","kitchen","bath"] : ["entry","kitchen","living","bath"] },
+          { id:"up", name:"Upstairs", rooms: v2 > 0.45 ? ["hall","bedroom","bedroom","bath"] : ["hall","bedroom","bedroom","bedroom"] }
+        ],
+        basement: v > 0.62, attic: v2 > 0.72
+      },
+      colonial: {
+        floors: [
+          { id:"ground", name:"Ground", rooms: ["entry","living","kitchen","bath"] },
+          { id:"up", name:"Upstairs", rooms: ["hall","bedroom","bedroom","bath"] }
+        ],
+        basement: true, attic: v > 0.55
+      },
+      apartment: {
+        floors: [
+          { id:"ground", name:"Ground", rooms: ["entry","living","kitchen","bath"] },
+          { id:"up", name:"Upstairs", rooms: ["hall","bedroom","bedroom","storage"] }
+        ],
+        basement: v > 0.4, attic: false
+      },
+      log_cabin: {
+        floors: [
+          { id:"ground", name:"Ground", rooms: ["entry","living","kitchen"] },
+          { id:"up", name:"Loft", rooms: ["hall","bedroom","bedroom"] }
+        ],
+        basement: v > 0.7, attic: false
+      },
+      trailer: {
+        floors: [
+          { id:"ground", name:"Main", rooms: ["entry","living","kitchen","bath"] },
+          { id:"up", name:"Loft", rooms: ["hall","bedroom"] }
+        ],
+        basement: false, attic: false
+      },
+      diner: {
+        floors: [
+          { id:"ground", name:"Shop", rooms: ["diner","kitchen","storage"] },
+          { id:"up", name:"Office", rooms: ["office","storage"] }
+        ],
+        basement: false, attic: false
+      },
+      gas_station: {
+        floors: [
+          { id:"ground", name:"Shop", rooms: ["shop","storage","bay"] },
+          { id:"up", name:"Office", rooms: ["office","storage"] }
+        ],
+        basement: false, attic: false
+      },
+      gun_store: {
+        floors: [
+          { id:"ground", name:"Shop", rooms: ["shop","armory","storage"] },
+          { id:"up", name:"Office", rooms: ["office","armory"] }
+        ],
+        basement: v > 0.5, attic: false
+      },
+      pharmacy: {
+        floors: [
+          { id:"ground", name:"Clinic", rooms: ["entry","clinic","clinic","storage"] },
+          { id:"up", name:"Office", rooms: ["office","clinic","bath"] }
+        ],
+        basement: false, attic: false
+      },
+      hardware: {
+        floors: [
+          { id:"ground", name:"Shop", rooms: ["shop","storage","bay"] },
+          { id:"up", name:"Office", rooms: ["office","storage"] }
+        ],
+        basement: false, attic: false
+      },
+      police: {
+        floors: [
+          { id:"ground", name:"Station", rooms: ["entry","office","cell","armory"] },
+          { id:"up", name:"Offices", rooms: ["hall","office","bunk"] }
+        ],
+        basement: true, attic: false
+      },
+      firehouse: {
+        floors: [
+          { id:"ground", name:"Bay", rooms: ["bay","storage","clinic"] },
+          { id:"up", name:"Bunks", rooms: ["hall","bunk","bunk","bath"] }
+        ],
+        basement: false, attic: false
+      },
+      barn: {
+        floors: [
+          { id:"ground", name:"Barn", rooms: ["bay","storage","storage"] },
+          { id:"up", name:"Loft", rooms: ["loft","loft"] }
+        ],
+        basement: false, attic: false
+      },
+      warehouse: {
+        floors: [
+          { id:"ground", name:"Floor", rooms: ["storage","storage","bay","storage"] },
+          { id:"up", name:"Office", rooms: ["office","storage"] }
+        ],
+        basement: v > 0.45, attic: false
+      },
+      bunker: {
+        floors: [
+          { id:"ground", name:"Entry", rooms: ["entry","armory","bunk"] },
+          { id:"base", name:"Lower", rooms: ["storage","clinic","armory"] }
+        ],
+        basement: true, attic: false
+      },
+      bookstore: {
+        floors: [
+          { id:"ground", name:"Shop", rooms: ["stacks","stacks","storage"] },
+          { id:"up", name:"Office", rooms: ["office","stacks"] }
+        ],
+        basement: false, attic: false
+      },
+      garage: {
+        floors: [
+          { id:"ground", name:"Bay", rooms: ["bay","storage","office"] },
+          { id:"up", name:"Office", rooms: ["office","storage"] }
+        ],
+        basement: false, attic: false
+      },
+      ranger: {
+        floors: [
+          { id:"ground", name:"Post", rooms: ["entry","office","storage"] },
+          { id:"up", name:"Lookout", rooms: ["bunk","storage"] }
+        ],
+        basement: false, attic: v > 0.6
+      },
+      trader: {
+        floors: [
+          { id:"ground", name:"Shop", rooms: ["trade","storage","office","storage"] }
+        ],
+        basement: false, attic: false
+      }
+    };
+    return plans[kind] || plans.house;
+  }
+
+  function roomTitle(type, idx) {
+    const names = {
+      entry:"Entry Hall", living:"Living Room", kitchen:"Kitchen", bath:"Bathroom", hall:"Hallway",
+      bedroom:"Bedroom", basement:"Basement", attic:"Attic", shop:"Shop Floor", storage:"Storage",
+      office:"Office", clinic:"Exam Room", armory:"Armory", bunk:"Bunk Room", bay:"Work Bay",
+      loft:"Hay Loft", cell:"Holding Cell", stacks:"Stacks", diner:"Dining Floor", trade:"Trade Floor"
+    };
+    const base = names[type] || "Room";
+    return type === "bedroom" || type === "clinic" || type === "storage" || type === "stacks" || type === "loft" || type === "bunk"
+      ? (base + (idx ? " " + (idx + 1) : "")) : base;
+  }
+
+  function ensureInteriorLayout(b) {
+    if (!b) return null;
+    if (b.layout && b.layout.ver === 11) return b.layout;
+    const seed = poiSeed(b, 1.7);
+    const plan = layoutPlanFor(b.kind, seed);
+    const floors = [];
+    const rooms = [];
+    const doors = [];
+    const stairs = [];
+    const floorSpecs = [];
+    if (plan.attic) floorSpecs.push({ id:"attic", name:"Attic", rooms: seeded(seed + 8) > 0.5 ? ["attic","storage"] : ["attic"] });
+    for (let i = plan.floors.length - 1; i >= 0; i--) {
+      if (plan.floors[i].id !== "ground" && plan.floors[i].id !== "base") floorSpecs.push(plan.floors[i]);
+    }
+    const ground = plan.floors.find((f) => f.id === "ground" || f.id === "base") || plan.floors[0];
+    floorSpecs.push(ground);
+    if (plan.basement) floorSpecs.push({ id:"basement", name:"Basement", rooms: seeded(seed + 9) > 0.5 ? ["basement","storage"] : ["basement","storage","bath"] });
+
+    let y = 28;
+    floorSpecs.forEach((fs, fi) => {
+      const fl = {
+        id: fs.id, name: fs.name, idx: fi,
+        top: y, bot: y + INT_FLOOR_H,
+        walkMin: y + INT_FLOOR_H - 12 - INT_WALK_H,
+        walkMax: y + INT_FLOOR_H - 12,
+        y: y + INT_FLOOR_H - 12 - INT_WALK_H / 2
+      };
+      floors.push(fl);
+      let x = INT_OX;
+      const typeCount = {};
+      fs.rooms.forEach((type, ri) => {
+        const w = INT_ROOM_W + Math.round((seeded(seed + fi * 11 + ri) - 0.5) * 28);
+        const n = typeCount[type] || 0; typeCount[type] = n + 1;
+        const room = {
+          id: b.id + "_" + fs.id + "_" + ri, type, name: roomTitle(type, n),
+          floor: fl.id, floorIdx: fi, x, w, explored: false
+        };
+        rooms.push(room);
+        if (ri > 0) {
+          const lockRoll = seeded(seed + fi * 19 + ri * 3);
+          const locked = (fs.id === "up" || fs.id === "basement" || fs.id === "attic") && lockRoll > 0.78 && b.kind !== "trader";
+          const barricaded = !locked && lockRoll > 0.9 && b.kind !== "trader";
+          const doorway = !locked && !barricaded && lockRoll < 0.42;
+          doors.push({
+            id: room.id + "_door", x: x, floor: fl.id, floorIdx: fi,
+            open: doorway, doorway, locked, barricaded, closet: false,
+            hp: locked || barricaded ? 90 : 40
+          });
+        }
+        x += w;
+      });
+      fl.left = INT_OX;
+      fl.right = x;
+      fl.w = x - INT_OX;
+      y += INT_FLOOR_H + 10;
+    });
+
+    const groundFl = floors.find((f) => f.id === "ground" || f.id === "base") || floors[floors.length - 1];
+    const entryRoom = rooms.find((r) => r.floor === groundFl.id) || rooms[0];
+    const stairXFor = (flId) => {
+      const rs = rooms.filter((r) => r.floor === flId);
+      const host = rs.find((r) => r.type === "entry" || r.type === "hall" || r.type === "shop" || r.type === "office" || r.type === "bay" || r.type === "trade") || rs[0];
+      return host ? (host.x + 36) : INT_OX + 40;
+    };
+    for (let i = 0; i < floors.length - 1; i++) {
+      const a = floors[i], c = floors[i + 1];
+      const kind = (a.id === "attic" || c.id === "attic") ? "ladder" : "stairs";
+      const x = Math.min(stairXFor(a.id), stairXFor(c.id));
+      stairs.push({ id: b.id + "_st_" + i, x, from: a.id, to: c.id, fromIdx: a.idx, toIdx: c.idx, kind });
+    }
+
+    const layout = {
+      ver: 11, ox: INT_OX, w: Math.max.apply(null, floors.map((f) => f.w)),
+      top: floors[0].top - 16, bot: floors[floors.length - 1].bot + 18,
+      floors, rooms, doors, stairs,
+      entry: { x: entryRoom.x + 48, y: groundFl.y, floor: groundFl.id },
+      exit: { x: entryRoom.x + 28, y: groundFl.y, floor: groundFl.id },
+      groundId: groundFl.id
+    };
+    b.layout = layout;
+    return layout;
+  }
+
+  function interiorFloor(layout, idOrY) {
+    if (!layout) return null;
+    if (typeof idOrY === "string") return layout.floors.find((f) => f.id === idOrY) || layout.floors[0];
+    const y = idOrY;
+    let best = layout.floors[0], bd = 1e9;
+    for (const f of layout.floors) {
+      const d = Math.abs(y - f.y);
+      if (d < bd) { bd = d; best = f; }
+    }
+    return best;
+  }
+  function interiorRoomAt(layout, x, y) {
+    if (!layout) return null;
+    const fl = interiorFloor(layout, y);
+    return layout.rooms.find((r) => r.floor === fl.id && x >= r.x && x < r.x + r.w) || layout.rooms.find((r) => r.floor === fl.id) || null;
+  }
+  function currentLayout() {
+    const b = currentInterior();
+    return b ? ensureInteriorLayout(b) : null;
+  }
+
+  function rebuildInteriorLoot(b, resetLoot) {
+    if (!b || !W) return;
+    const layout = ensureInteriorLayout(b);
+    const keepQuest = (W.lootNodes || []).filter((n) => n.buildingId === b.id && n.interior && (n.questFetch || n.questGen || n.infestedCache));
+    const oldLooted = {};
+    if (!resetLoot) {
+      for (const n of W.lootNodes || []) if (n.buildingId === b.id && n.interior && n.looted) oldLooted[n.id] = true;
+    }
+    W.lootNodes = (W.lootNodes || []).filter((n) => !(n.buildingId === b.id && n.interior && !n.questFetch && !n.questGen && !n.infestedCache));
+    const seed = poiSeed(b, 4.4);
+    let pi = 0;
+    for (const room of layout.rooms) {
+      const fl = interiorFloor(layout, room.floor);
+      const list = ROOM_LOOT[room.type] || ROOM_LOOT.storage;
+      const count = clamp(3 + Math.floor(seeded(seed + pi) * 4), 3, Math.min(8, list.length + 2));
+      for (let i = 0; i < count; i++) {
+        const spec = list[i % list.length];
+        const id = b.id + "_rm_" + room.id + "_" + i;
+        const px = room.x + 28 + ((i + 0.5) / count) * (room.w - 56);
+        const py = fl.y + ((i % 2) ? 6 : -4);
+        const rare = (room.floor !== layout.groundId) || room.type === "basement" || room.type === "attic" || room.type === "armory";
+        W.lootNodes.push({
+          id, buildingId: b.id, interior: true, roomId: room.id, floor: room.floor,
+          x: px, y: py, label: spec[0], ico: spec[2], looted: !!oldLooted[id], rareFloor: rare
+        });
+        pi++;
+      }
+      if (seeded(seed + pi + 2) > 0.62 && b.kind !== "trader") {
+        layout.doors.push({
+          id: room.id + "_closet", x: room.x + room.w - 22, floor: room.floor, floorIdx: room.floorIdx,
+          open: false, doorway: false, locked: false, barricaded: false, closet: true, hp: 30,
+          sleeper: seeded(seed + pi + 5) > 0.55
+        });
+      }
+    }
+    for (const q of keepQuest) {
+      const spot = deepQuestSpot(b);
+      q.x = spot.x; q.y = spot.y; q.floor = spot.floor;
+      W.lootNodes.push(q);
+    }
+  }
+
+  function deepQuestSpot(b) {
+    const layout = ensureInteriorLayout(b);
+    const deep = layout.rooms.filter((r) => r.floor !== layout.groundId || r.x > layout.entry.x + 180);
+    const room = deep[Math.floor(seeded(poiSeed(b, 12)) * Math.max(1, deep.length))] || layout.rooms[layout.rooms.length - 1];
+    const fl = interiorFloor(layout, room.floor);
+    return { x: room.x + room.w * 0.62, y: fl.y, floor: room.floor, roomId: room.id };
+  }
+
+  function ensureV11() {
+    if (!W) return;
+    W.intVer = 11;
+    W.exploredRooms = W.exploredRooms || {};
+    for (const b of W.buildings || []) {
+      ensureInteriorLayout(b);
+      const hasNew = (W.lootNodes || []).some((n) => n.buildingId === b.id && n.interior && n.roomId);
+      if (!hasNew) rebuildInteriorLoot(b, true);
+    }
+    if (W.insidePoi) {
+      const b = W.buildings.find((x) => x.id === W.insidePoi);
+      if (b) {
+        const layout = ensureInteriorLayout(b);
+        if (W.outX == null) W.outX = doorWorldX(b);
+        if (W.outY == null) W.outY = poiStreetY(b);
+        W.px = layout.entry.x;
+        W.py = layout.entry.y;
+        W.intFloor = layout.entry.floor;
+      } else W.insidePoi = null;
+    }
+    if (W.hasBedroll && W.bedInterior) {
+      const hb = W.buildings.find((x) => x.id === W.bedInterior);
+      if (hb) {
+        const layout = ensureInteriorLayout(hb);
+        W.bedX = layout.entry.x; W.bedY = layout.entry.y;
+      }
+    }
+  }
+
+  function spawnPOI(id, kind, x, biomeId, y) {
+    const def = POI_DEFS[kind] || POI_DEFS.house;
+    const farSide = y != null && y >= LOWER_GROUND_Y - 8;
+    const groundY = farSide ? LOWER_GROUND_Y : GROUND_Y;
+    const h = farSide ? Math.min(def.h || 130, 92) : def.h;
+    const w = farSide ? Math.min(def.w, 210) : def.w;
+    const yy = groundY - h;
+    const doorOff = Math.round(w * 0.5);
+    const traderId = kind === "trader" ? (BIOMES[biomeId] ? BIOMES[biomeId].trader : "rekt") : null;
+    const b = {
+      id, kind, x, y: yy, w, h, groundY, farSide: !!farSide,
+      doorOff, doorW: farSide ? 48 : 52, doorOpen: true, doorHp: 180, doorMaxHp: 180,
+      interiorFade: 0, traderId,
+      label: traderId ? TRADERS[traderId].name + "'s Outpost" : def.name,
+      tier: (kind === "trader" ? 0 : ({ house:1, log_cabin:1, trailer:1, colonial:1, gas_station:2, diner:2, barn:2, garage:2, ranger:2, pharmacy:3, hardware:3, bookstore:3, apartment:3, gun_store:4, police:4, firehouse:4, warehouse:4, bunker:5 }[kind] || 1))
+    };
+    W.buildings.push(b);
+    rebuildInteriorLoot(b, true);
+    if (kind === "house" || kind === "apartment" || kind === "colonial" || kind === "log_cabin") {
+      W.lootNodes.push({ id: id + "_mb", x: x + w + 22, y: farSide ? (LOWER_FAR_SIDEWALK - 2) : laneY(x * 0.17, false), label: "Mailbox", ico: "mailbox", looted: false });
+    }
+    return b;
+  }
+
+  function walkMinY() {
+    const layout = currentLayout();
+    if (layout) return interiorFloor(layout, W.py).walkMin;
+    return PLAY_MIN_Y;
+  }
+  function walkMaxY() {
+    const layout = currentLayout();
+    if (layout) return interiorFloor(layout, W.py).walkMax;
+    return PLAY_MAX_Y;
+  }
+  function clampWalkY(y, interior) {
+    const yy = (y == null || !isFinite(y)) ? GROUND_Y : y;
+    const useInt = interior === true || (interior !== false && W && W.insidePoi);
+    if (useInt) {
+      const layout = currentLayout() || (W && W.insidePoi && W.buildings ? ensureInteriorLayout(W.buildings.find((b) => b.id === W.insidePoi)) : null);
+      if (layout) {
+        const fl = interiorFloor(layout, yy);
+        return clamp(yy, fl.walkMin, fl.walkMax);
+      }
+    }
+    return clamp(yy, PLAY_MIN_Y, PLAY_MAX_Y);
+  }
+  function laneY(seed, interior) {
+    const r = seeded(seed);
+    if (interior) {
+      const layout = currentLayout();
+      if (layout) {
+        const fl = layout.floors[Math.floor(r * layout.floors.length) % layout.floors.length];
+        return fl.walkMin + 4 + seeded(seed + 2) * (fl.walkMax - fl.walkMin - 8);
+      }
+    }
+    if (r > 0.62) return LOWER_ROAD_TOP + 8 + seeded(seed + 3.3) * (LOWER_ROAD_BOT - LOWER_ROAD_TOP - 16);
+    if (r > 0.48) return MEDIAN_TOP + 8 + seeded(seed + 1.7) * (MEDIAN_BOT - MEDIAN_TOP - 12);
+    return PLAY_MIN_Y + 10 + r * (ROAD_BOT + 18 - PLAY_MIN_Y);
+  }
+
+  function worldCam() {
+    if (!W) return { x: 0, y: 0 };
+    const m = viewportMetrics();
+    const visH = m.h / Math.max(0.001, viewScale);
+    const visW = m.w / Math.max(0.001, viewScale);
+    const followY = (py, top, bot) => {
+      const bandH = bot - top;
+      if (bandH <= visH + 1) return (top + bot) / 2 - viewOY - visH / 2;
+      const target = py - viewOY - visH * 0.58;
+      return clamp(target, top - viewOY, bot - viewOY - visH);
+    };
+    if (W.insidePoi) {
+      const layout = currentLayout();
+      if (layout) {
+        const minX = layout.ox - 28;
+        const maxX = layout.ox + layout.w - visW + 28;
+        const x = maxX > minX ? clamp(W.px - visW / 2, minX, maxX) : layout.ox + layout.w / 2 - visW / 2;
+        const fl = interiorFloor(layout, W.py);
+        const short = m.h < 400;
+        if (short && fl) {
+          const topHud = 52 / Math.max(0.001, viewScale);
+          const botHud = 58 / Math.max(0.001, viewScale);
+          const usable = Math.max(80, visH - topHud - botHud);
+          const floorMid = (fl.top + fl.bot) / 2;
+          const y = floorMid - viewOY - topHud - usable * 0.52;
+          return { x, y };
+        }
+        const houseH = layout.bot - layout.top;
+        if (houseH <= visH - 24) {
+          return { x, y: (layout.top + layout.bot) / 2 - viewOY - visH / 2 };
+        }
+        return { x, y: followY(W.py, layout.top, layout.bot) };
+      }
+    }
+    const hudPadTop = (m.h < 360 ? 58 : 36) / Math.max(0.001, viewScale);
+    const hudPadBot = (m.h < 360 ? 68 : 48) / Math.max(0.001, viewScale);
+    let lookY = W.py + (W.py > MEDIAN_BOT ? 36 : 0);
+    if (m.h < 360 && !W.insidePoi) {
+      const nearB = (W.buildings || []).find((b) => W.px > b.x - 40 && W.px < b.x + b.w + 40 && Math.abs(W.py - poiGroundY(b)) < 70);
+      if (nearB) {
+        const G = poiGroundY(nearB);
+        lookY = nearB.farSide ? (G + 28) : (Math.min(W.py, G) - 42);
+      } else if (W.py < ROAD_TOP + 8) lookY = W.py - 28;
+    }
+    return { x: W.px - CANVAS_W / 2, y: followY(lookY, PLAY_MIN_Y - 120 - hudPadTop, PLAY_MAX_Y + 78 + hudPadBot) };
+  }
+
+  function nearDoor(b, range) {
+    if (!b || !W) return false;
+    if (W.insidePoi === b.id) {
+      const layout = ensureInteriorLayout(b);
+      const fl = interiorFloor(layout, W.py);
+      if (fl.id !== layout.groundId) return false;
+      const dx = Math.abs(W.px - layout.exit.x);
+      const dy = Math.abs(W.py - layout.exit.y);
+      const mobile = typeof isTouchUI === "function" && isTouchUI();
+      return dx < (range || (mobile ? 74 : 62)) && dy < (mobile ? 40 : 34);
+    }
+    const dx = Math.abs(W.px - doorWorldX(b));
+    const plane = poiGroundY(b);
+    const dy = Math.abs((W.py == null ? GROUND_Y : W.py) - plane);
+    const mobile = typeof isTouchUI === "function" && isTouchUI();
+    const rx = range || (mobile ? 74 : 62);
+    const ry = mobile ? 58 : 50;
+    return dx < rx && dy < ry;
+  }
+
+  function getInteriorWallRects(b) {
+    const layout = ensureInteriorLayout(b);
+    const rects = [];
+    const t = 10;
+    for (const fl of layout.floors) {
+      rects.push({ x: fl.left - t, y: fl.walkMin - 10, w: t, h: INT_WALK_H + 22 });
+      rects.push({ x: fl.right, y: fl.walkMin - 10, w: t, h: INT_WALK_H + 22 });
+      rects.push({ x: fl.left - t, y: fl.walkMin - 12, w: fl.w + t * 2, h: 8 });
+      rects.push({ x: fl.left - t, y: fl.walkMax + 4, w: fl.w + t * 2, h: 8 });
+    }
+    for (const d of layout.doors) {
+      if (d.closet) continue;
+      if (d.open || d.doorway) continue;
+      const fl = interiorFloor(layout, d.floor);
+      rects.push({ x: d.x - 7, y: fl.walkMin - 8, w: 14, h: INT_WALK_H + 16, doorId: d.id });
+    }
+    return rects;
+  }
+
+  function isInsideBuilding(x, y, b) {
+    if (!b) return false;
+    if (W && W.insidePoi === b.id) {
+      const layout = ensureInteriorLayout(b);
+      return x > layout.ox - 4 && x < layout.ox + layout.w + 4;
+    }
+    return false;
+  }
+
+  function collectSolidRects(isZombie, interior) {
+    const rects = [];
+    if (!W) return rects;
+    if (interior) {
+      const b = currentInterior();
+      if (b) for (const rc of getInteriorWallRects(b)) rects.push(rc);
+      return rects;
+    }
+    for (const b of W.buildings || []) {
+      for (const rc of getBuildingWallRects(b, isZombie)) rects.push(rc);
+    }
+    for (const n of W.lootNodes || []) {
+      if (!n.carKind) continue;
+      rects.push({ x: n.x - 32, y: (n.y || GROUND_Y) - 12, w: 64, h: 22 });
+    }
+    for (const t of W.trees || []) {
+      if (treeStage(t) < 2) continue;
+      rects.push({ x: t.x - 8, y: (t.y || GROUND_Y) - 6, w: 16, h: 12 });
+    }
+    if (W.oreNodes) for (const o of W.oreNodes) {
+      if (o.mined) continue;
+      const r = o.kind === "boulder" ? 16 : 13;
+      rects.push({ x: o.x - r, y: (o.y || GROUND_Y) - 8, w: r * 2, h: 16 });
+    }
+    for (const s of W.structures || []) {
+      if (s.interior) continue;
+      if (!structureSolidFor(s, isZombie)) continue;
+      if (STRUCTURES[s.kind] && STRUCTURES[s.kind].isFloor) continue;
+      const hw = (STRUCTURES[s.kind] && STRUCTURES[s.kind].fp) ? 18 : 14;
+      rects.push({ x: s.x - hw, y: s.y - 10, w: hw * 2, h: 20 });
+    }
+    for (const p of W.streetProps || []) {
+      if (p.solid) rects.push({ x: p.x - (p.hw || 8), y: p.y - 6, w: (p.hw || 8) * 2, h: 12 });
+    }
+    return rects;
+  }
+
+  function entityUsesInterior(ent, isZombie) {
+    if (!W || !W.insidePoi) return false;
+    if (!isZombie && ent === W) return true;
+    if (ent && ent.interior === W.insidePoi) return true;
+    return false;
+  }
+
+  function resolveEntityMove(x, y, radius, isZombie) {
+    const interior = !!(W && W.insidePoi && (!isZombie));
+    const pos = { x, y: clampWalkY(y, interior), isZombie: !!isZombie };
+    resolveSolidsAxis(pos, radius, "x", 0, isZombie, interior);
+    resolveSolidsAxis(pos, radius, "y", 0, isZombie, interior);
+    pos.y = clampWalkY(pos.y, interior);
+    if (interior) {
+      const layout = currentLayout();
+      if (layout) pos.x = clamp(pos.x, layout.ox + 16, layout.ox + layout.w - 16);
+    }
+    return pos;
+  }
+  function moveEntityAxis(ent, dx, dy, radius, isZombie) {
+    const interior = entityUsesInterior(ent, isZombie);
+    let x = ent.x != null ? ent.x : ent.px;
+    let y = ent.y != null ? ent.y : ent.py;
+    const pos = { x, y, isZombie: !!isZombie };
+    if (dx) {
+      pos.x += dx;
+      resolveSolidsAxis(pos, radius, "x", dx, isZombie, interior);
+    }
+    if (dy) {
+      pos.y += dy;
+      resolveSolidsAxis(pos, radius, "y", dy, isZombie, interior);
+    }
+    pos.y = clampWalkY(pos.y, interior);
+    if (interior) {
+      const layout = currentLayout();
+      if (layout) pos.x = clamp(pos.x, layout.ox + 16, layout.ox + layout.w - 16);
+    }
+    if (ent.x != null) { ent.x = pos.x; ent.y = pos.y; }
+    else { ent.px = pos.x; ent.py = pos.y; }
+    if (interior && ent === W) {
+      const layout = currentLayout();
+      if (layout) W.intFloor = interiorFloor(layout, W.py).id;
+    }
+    return pos;
+  }
+
+  function nearestWalkable(x, y, radius, interior) {
+    const r = radius || PLAYER_R;
+    const ix = interior || !!(W && W.insidePoi);
+    let px = x, py = clampWalkY(y, ix);
+    if (!pointInAnySolid(px, py, r, false, ix)) return { x: px, y: py };
+    for (let rad = 8; rad <= 220; rad += 8) {
+      for (let a = 0; a < 16; a++) {
+        const ang = (a / 16) * Math.PI * 2;
+        const nx = px + Math.cos(ang) * rad;
+        const ny = clampWalkY(py + Math.sin(ang) * rad, ix);
+        if (ix) {
+          const layout = currentLayout();
+          if (layout && (nx < layout.ox + 18 || nx > layout.ox + layout.w - 18)) continue;
+        }
+        if (!pointInAnySolid(nx, ny, r, false, ix)) return { x: nx, y: ny };
+      }
+    }
+    const layout = ix ? currentLayout() : null;
+    if (layout) return { x: layout.entry.x, y: layout.entry.y };
+    return { x: px, y: clampWalkY(GROUND_Y + 24, ix) };
+  }
+
+  function steerToward(ent, tx, ty, spd, dt, radius, isZombie) {
+    const x = ent.x, y = ent.y;
+    let dx = tx - x, dy = ty - y;
+    const dist = Math.hypot(dx, dy) || 1;
+    const step = Math.min(dist, spd * dt);
+    dx = (dx / dist) * step; dy = (dy / dist) * step;
+    const beforeX = ent.x, beforeY = ent.y;
+    moveEntityAxis(ent, dx, dy, radius, isZombie);
+    const moved = Math.hypot(ent.x - beforeX, ent.y - beforeY);
+    if (moved < step * 0.18 && dist > 10) {
+      const side = (ent._avoidSide || (ent.x < tx ? 1 : -1));
+      ent._avoidSide = side;
+      const interior = entityUsesInterior(ent, isZombie);
+      const bypassY = interior ? y : (y < GROUND_Y + 8 ? (GROUND_Y + 28) : (y > MEDIAN_BOT ? (LOWER_ROAD_TOP + 20) : (PLAY_MIN_Y + 14)));
+      moveEntityAxis(ent, side * step, (bypassY - ent.y) * 0.35, radius, isZombie);
+      ent._stuckT = (ent._stuckT || 0) + dt;
+      if (ent._stuckT > 0.7) {
+        ent._avoidSide = -side;
+        ent._stuckT = 0;
+        const open = nearestWalkable(ent.x + side * 28, interior ? ent.y : bypassY, radius, interior);
+        ent.x = open.x; ent.y = open.y;
+      }
+    } else ent._stuckT = 0;
+    return moved;
+  }
+
+  function snapWorldToGround() {
+    if (!W) return;
+    W.py = clampWalkY(W.py, !!W.insidePoi);
+    if (W.bedY != null && !W.bedInterior) W.bedY = clampWalkY(W.bedY, false);
+    if (W.dogY != null) W.dogY = clampWalkY(W.dogY, !!W.insidePoi);
+    const lists = [W.trees, W.grass, W.rocks, W.sticks, W.zombies, W.bandits, W.chickens, W.lootNodes, W.oreNodes, W.vehicles, W.strayDogs, W.structures];
+    for (const arr of lists) {
+      if (!arr) continue;
+      for (const o of arr) {
+        if (!o) continue;
+        if (o.carKind || arr === W.vehicles) o.y = migrateStreetY(o.y);
+        if (o.interior) {
+          const b = (W.buildings || []).find((bb) => bb.id === o.interior || bb.id === o.buildingId);
+          if (b) {
+            const layout = ensureInteriorLayout(b);
+            const fl = interiorFloor(layout, o.floor || o.y);
+            o.y = clamp(o.y, fl.walkMin, fl.walkMax);
+          }
+          continue;
+        }
+        o.y = clampWalkY(o.y, false);
+      }
+    }
+    for (const b of W.buildings || []) {
+      const def = POI_DEFS[b.kind] || POI_DEFS.house;
+      b.h = b.farSide ? Math.min(def.h || 130, 92) : (def.h || 130);
+      if (b.farSide) b.groundY = LOWER_GROUND_Y;
+      else if (b.groundY == null) b.groundY = GROUND_Y;
+      b.y = b.groundY - b.h;
+      if (b.farSide) {
+        for (const n of W.lootNodes || []) {
+          if (n.id === b.id + "_mb") n.y = LOWER_FAR_SIDEWALK - 2;
+        }
+      }
+    }
+    if (W.droppedPack && !W.droppedPack.interior) W.droppedPack.y = clampWalkY(W.droppedPack.y, false);
+    if (W.waypoint && !W.insidePoi) W.waypoint.y = clampWalkY(W.waypoint.y, false);
+  }
+
+  function enterPoi(b) {
+    if (!b || !W) return;
+    if (!b.doorOpen) b.doorOpen = true;
+    const layout = ensureInteriorLayout(b);
+    if (!(W.lootNodes || []).some((n) => n.buildingId === b.id && n.interior && n.roomId)) rebuildInteriorLoot(b, false);
+    W.outX = doorWorldX(b);
+    W.outY = clampWalkY(poiStreetY(b), false);
+    W.insidePoi = b.id;
+    W.px = layout.entry.x;
+    W.py = layout.entry.y;
+    W.intFloor = layout.entry.floor;
+    W.doorLockT = 0.45;
+    W.ridingVehicleId = null; W.ridingVehicle = null;
+    const entryRoom = interiorRoomAt(layout, W.px, W.py);
+    if (entryRoom) entryRoom.explored = true;
+    populateInterior(b);
+    if (typeof resizeView === "function") resizeView();
+    pushToast("Entered " + b.label + (isTouchUI() ? ". Explore rooms, use stairs, tap the exit door to leave." : ". Explore rooms, use stairs, press E at the exit door to leave."));
+    syncHud();
+  }
+  function exitPoi() {
+    if (!W || !W.insidePoi) return;
+    const b = currentInterior();
+    const G = b ? poiGroundY(b) : GROUND_Y;
+    W.px = (W.outX != null) ? W.outX : (b ? doorWorldX(b) : W.px);
+    W.insidePoi = null;
+    W.intFloor = null;
+    W.py = clampWalkY(W.outY != null ? W.outY : poiStreetY(b), false);
+    W.doorLockT = 0.7;
+    addFloat(W.px, (b && b.farSide) ? (G + 28) : (G - 48), "EXIT", "#fde047");
+    if (typeof resizeView === "function") resizeView();
+    syncHud();
+  }
+
+  function interiorViewScale(vw, vh) {
+    const layout = typeof currentLayout === "function" ? currentLayout() : null;
+    if (!layout) return 0;
+    const short = vh < 400;
+    const topHud = short ? 50 : 54;
+    const botHud = short ? 56 : 76;
+    const usable = Math.max(110, vh - topHud - botHud);
+    if (short) return usable / (INT_FLOOR_H + 8);
+    const houseH = Math.max(INT_FLOOR_H * 2, (layout.bot - layout.top) + 12);
+    return vh / houseH;
+  }
+
+  function populateInteriorV10(b, forceN) {
+    if (!b || b.kind === "trader" || isPoiClaimed(b)) return;
+    if (b.cleared && !forceN) return;
+    if (interiorZombieCount(b.id) > 0) return;
+    const layout = ensureInteriorLayout(b);
+    const tier = poiTierOf(b);
+    const caps = [0, 3, 4, 5, 6, 7];
+    const n = forceN || clamp((caps[tier] || 3) + Math.floor(gameStage() / 16), 2, 8);
+    const rooms = layout.rooms.filter((r) => r.type !== "entry" || layout.rooms.length < 3);
+    for (let i = 0; i < n; i++) {
+      let kind = pickZombieKind(biomeIdAtWorld(b.x, GROUND_Y), seeded((b.x + i * 17) * 0.13));
+      if (b.kind === "police" && i === 0) kind = "cop";
+      if (forceN && b._infested && i < Math.ceil(n * 0.3)) kind = i % 2 ? "feral" : "radiated";
+      const room = rooms[i % rooms.length] || layout.rooms[0];
+      const fl = interiorFloor(layout, room.floor);
+      const z = makeZombie("iz_" + b.id + "_" + i + "_" + Date.now(), kind, room.x + 40 + (i % 3) * 28, fl.y);
+      z.interior = b.id;
+      z.floor = room.floor;
+      z.sleeper = i < Math.ceil(n * 0.55);
+      z.awake = !z.sleeper;
+      z.lying = !!z.sleeper;
+      W.zombies.push(z);
+    }
+  }
+
+  function fetchSatchelSpot(poi) {
+    return deepQuestSpot(poi);
+  }
+  function spawnQuestGenerators(poi, count) {
+    W.lootNodes = (W.lootNodes || []).filter((n) => !(n.questGen && n.buildingId === poi.id));
+    const n = count || 1;
+    for (let i = 0; i < n; i++) {
+      const spot = deepQuestSpot(poi);
+      W.lootNodes.push({
+        id: "qgen_" + poi.id + "_" + i + "_" + Date.now(),
+        buildingId: poi.id, interior: true, floor: spot.floor,
+        x: spot.x + i * 36, y: spot.y, label: "Backup Generator", ico: "gen", looted: false, questGen: true, genTries: 0, powered: false
+      });
+    }
+  }
+
+  function nearestInteriorStair() {
+    const layout = currentLayout();
+    if (!layout) return null;
+    const fl = interiorFloor(layout, W.py);
+    let best = null, bd = 46;
+    for (const s of layout.stairs) {
+      if (s.from !== fl.id && s.to !== fl.id) continue;
+      const d = Math.abs(W.px - s.x);
+      if (d < bd) { bd = d; best = s; }
+    }
+    return best;
+  }
+  function nearestInteriorDoor() {
+    const layout = currentLayout();
+    if (!layout) return null;
+    const fl = interiorFloor(layout, W.py);
+    let best = null, bd = 40;
+    for (const d of layout.doors) {
+      if (d.floor !== fl.id) continue;
+      const dist = Math.abs(W.px - d.x);
+      if (dist < bd) { bd = dist; best = d; }
+    }
+    return best;
+  }
+
+  function startInteriorAction(kind, target) {
+    if (!target) return false;
+    if (kind === "stairs") {
+      startAction({
+        kind: "stairs", node: { x: target.x, y: W.py, label: target.kind === "ladder" ? "Ladder" : "Stairs" },
+        target, key: "stairs:" + target.id, keepPartial: true, noisy: false,
+        base: ACTION_CFG.times.stairs, label: (target.kind === "ladder" ? "Climbing ladder..." : "Taking stairs..."),
+        x: target.x, y: W.py, maxD: 56
+      });
+      return true;
+    }
+    if (kind === "intdoor") {
+      const bash = (target.locked || target.barricaded) && !(target.locked && countItem("house_key") > 0);
+      startAction({
+        kind: "intdoor", node: { x: target.x, y: W.py, label: target.closet ? "Closet" : "Door" },
+        target, key: "intdoor:" + target.id, keepPartial: true, noisy: true,
+        base: bash ? ACTION_CFG.times.intBash : ACTION_CFG.times.intDoor,
+        label: bash ? (target.barricaded ? "Bashing barricade..." : "Forcing lock...") : (target.open ? "Closing door..." : (target.closet ? "Opening closet..." : "Opening door...")),
+        x: target.x, y: W.py, maxD: 52
+      });
+      return true;
+    }
+    return false;
+  }
+
+  function finishInteriorAction(a) {
+    const layout = currentLayout();
+    if (!layout || !a) return;
+    if (a.kind === "stairs" && a.target) {
+      const s = a.target;
+      const fl = interiorFloor(layout, W.py);
+      const destId = s.from === fl.id ? s.to : s.from;
+      const dest = interiorFloor(layout, destId);
+      W.intFade = 0.28;
+      W.px = s.x + 18;
+      W.py = dest.y;
+      W.intFloor = dest.id;
+      const room = interiorRoomAt(layout, W.px, W.py);
+      if (room) room.explored = true;
+      addFloat(W.px, W.py - 48, dest.name.toUpperCase(), "#fde047");
+      SFX.play("chime");
+      return;
+    }
+    if (a.kind === "intdoor" && a.target) {
+      const d = a.target;
+      if (d.locked && countItem("house_key") > 0) {
+        removeItem("house_key", 1);
+        d.locked = false; d.open = true;
+        addFloat(d.x, W.py - 40, "UNLOCKED", "#86efac");
+      } else if (d.locked || d.barricaded) {
+        d.locked = false; d.barricaded = false; d.open = true; d.hp = 0;
+        addFloat(d.x, W.py - 40, "FORCED", "#fde047");
+        wakeNearbySleepers(d.x, W.py, 260);
+      } else {
+        d.open = !d.open;
+        addFloat(d.x, W.py - 40, d.open ? "OPEN" : "CLOSED", "#fde047");
+      }
+      if (d.closet && d.open) {
+        const room = interiorRoomAt(layout, d.x, W.py);
+        if (d.sleeper) {
+          const z = makeZombie("closet_" + d.id + "_" + Date.now(), "walker", d.x - 16, W.py);
+          z.interior = W.insidePoi; z.floor = d.floor; z.sleeper = false; z.awake = true;
+          W.zombies.push(z);
+          addFloat(d.x, W.py - 56, "SLEEPER!", "#f87171");
+          d.sleeper = false;
+        } else if (room) {
+          W.lootNodes.push({
+            id: d.id + "_loot", buildingId: W.insidePoi, interior: true, roomId: room.id, floor: d.floor,
+            x: d.x - 18, y: W.py, label: "Closet", ico: "locker", looted: false
+          });
+        }
+      }
+      SFX.play("loot");
+    }
+  }
+
+  function wakeNearbySleepers(x, y, range) {
+    if (!W || !W.insidePoi) return;
+    for (const z of W.zombies || []) {
+      if (z.interior !== W.insidePoi || !z.sleeper || z.awake) continue;
+      if (Math.hypot(z.x - x, z.y - y) < (range || 220)) {
+        z.awake = true; z.sleeper = false; z.lying = false;
+        addFloat(z.x, z.y - 50, "WAKE!", "#f87171");
+      }
+    }
+  }
+
+  function tryInteriorInteract() {
+    if (!W || !W.insidePoi) return false;
+    const stair = nearestInteriorStair();
+    if (stair && Math.abs(W.px - stair.x) < 34) { startInteriorAction("stairs", stair); return true; }
+    const door = nearestInteriorDoor();
+    if (door && Math.abs(W.px - door.x) < 30) { startInteriorAction("intdoor", door); return true; }
+    return false;
+  }
+
+  function tickInteriorWorld(dt) {
+    if (!W || !W.insidePoi) return;
+    const layout = currentLayout();
+    if (!layout) return;
+    if (W.intFade > 0) W.intFade = Math.max(0, W.intFade - dt);
+    const room = interiorRoomAt(layout, W.px, W.py);
+    if (room) room.explored = true;
+    const noisy = !!(W.searching && W.searching.noisy) || W.sprinting || (W.swingAnim || 0) > 0.2;
+    if (noisy) wakeNearbySleepers(W.px, W.py, W.sprinting ? 260 : 200);
+    for (const z of W.zombies || []) {
+      if (z.interior !== W.insidePoi || z.hp <= 0) continue;
+      if (z.sleeper && !z.awake) { z.lying = true; continue; }
+      const zFl = interiorFloor(layout, z.floor || z.y);
+      const pFl = interiorFloor(layout, W.py);
+      z.floor = zFl.id;
+      z.y = clamp(z.y, zFl.walkMin, zFl.walkMax);
+      if (zFl.id !== pFl.id) {
+        let stair = null, bd = 1e9;
+        for (const s of layout.stairs) {
+          if (s.from !== zFl.id && s.to !== zFl.id) continue;
+          const d = Math.abs(z.x - s.x);
+          if (d < bd) { bd = d; stair = s; }
+        }
+        if (stair) {
+          z.facing = stair.x >= z.x ? 1 : -1;
+          if (Math.abs(z.x - stair.x) < 16) {
+            z._stairT = (z._stairT || 0) + dt;
+            if (z._stairT > 0.9) {
+              const destId = stair.from === zFl.id ? stair.to : stair.from;
+              const dest = interiorFloor(layout, destId);
+              z.floor = dest.id; z.y = dest.y; z.x = stair.x + 16; z._stairT = 0;
+            }
+          } else {
+            moveEntityAxis(z, z.facing * 28 * dt, 0, 11, true);
+          }
+        }
+      }
+    }
+  }
+
+  function roomSeed(room) {
+    return hashId(room.id || room.name || "room");
+  }
+  function drawFurnitureSilhouette(ctx, room, fl) {
+    const y = fl.walkMax + 2;
+    const x = room.x + 16;
+    const s = roomSeed(room);
+    const blanket = ["#3b5e7c", "#6b3a3a", "#3f5a45", "#5a4a72", "#6a5438"][Math.floor(s * 5) % 5];
+    ctx.save();
+    ctx.lineJoin = "round";
+    const picture = (px, py, col) => {
+      hsRect(ctx, px, py, 16, 12, col, 1.4);
+      ctx.fillStyle = "#d6c7a1"; ctx.fillRect(px + 3, py + 3, 10, 6);
+    };
+    const lamp = (px) => {
+      ctx.fillStyle = "#3f3428"; ctx.fillRect(px, y - 28, 3, 16);
+      hsRect(ctx, px - 6, y - 38, 15, 10, "#e8c878", 1.3);
+    };
+    const smear = (px) => {
+      ctx.fillStyle = "rgba(120, 28, 28, 0.55)";
+      ctx.beginPath(); ctx.ellipse(px, y - 8, 10, 3.2, 0.2, 0, Math.PI * 2); ctx.fill();
+    };
+    if (s > 0.35) picture(room.x + room.w - 36, fl.top + 28, "#5a4638");
+    if (s > 0.72) smear(room.x + room.w * 0.42);
+    if (room.type === "living") {
+      hsRect(ctx, x, y - 30, 62, 24, "#4d6a52", 2);
+      ctx.fillStyle = "#6d8a70"; ctx.fillRect(x + 6, y - 24, 22, 12); ctx.fillRect(x + 32, y - 24, 22, 12);
+      hsRect(ctx, x + 78, y - 26, 28, 20, "#3a3330", 2);
+      ctx.fillStyle = "#7dd3fc"; ctx.fillRect(x + 82, y - 22, 20, 12);
+      hsRect(ctx, x + 118, y - 16, 34, 10, "#7a3030", 1.6);
+      lamp(x + 160);
+      if (s > 0.5) { ctx.save(); ctx.translate(x + 150, y - 8); ctx.rotate(-0.5); hsRect(ctx, 0, 0, 16, 10, "#6b4a2b", 1.4); ctx.restore(); }
+    } else if (room.type === "kitchen" || room.type === "diner") {
+      hsRect(ctx, x, y - 36, 78, 30, "#7c5838", 2);
+      ctx.fillStyle = "#c5ced6"; ctx.fillRect(x + 8, y - 32, 28, 8);
+      ctx.fillStyle = "#94a3b8"; ctx.fillRect(x + 44, y - 30, 22, 6);
+      hsRect(ctx, x + 88, y - 42, 24, 36, "#d5dde3", 2);
+      hsRect(ctx, x + 122, y - 28, 36, 22, "#8a6238", 2);
+      if (room.type === "diner") { hsRect(ctx, x + 168, y - 22, 40, 16, "#8f2c24", 1.6); }
+    } else if (room.type === "bedroom" || room.type === "bunk") {
+      hsRect(ctx, x + 8, y - 26, 70, 20, blanket, 2);
+      ctx.fillStyle = "#efe7d6"; ctx.fillRect(x + 12, y - 22, 16, 12);
+      ctx.fillStyle = shade(blanket, 0.18); ctx.fillRect(x + 30, y - 22, 42, 12);
+      hsRect(ctx, x + 86, y - 18, 16, 14, "#6b4a2b", 1.5);
+      lamp(x + 112);
+      hsRect(ctx, x + 128, y - 14, 40, 8, "#7a3030", 1.4);
+      if (s > 0.45) picture(x + 150, fl.top + 30, "#4a3a48");
+    } else if (room.type === "bath") {
+      hsRect(ctx, x, y - 22, 48, 16, "#d5e0e6", 2);
+      ctx.fillStyle = "#9fb4be"; ctx.fillRect(x + 6, y - 18, 36, 8);
+      hsRect(ctx, x + 58, y - 30, 16, 24, "#eef2f5", 2);
+      ctx.fillStyle = "#cbd5e1"; ctx.fillRect(x + 61, y - 18, 10, 8);
+      hsRect(ctx, x + 86, y - 34, 18, 28, "#e8eef2", 1.6);
+      ctx.fillStyle = "#7dd3fc"; ctx.fillRect(x + 90, y - 30, 10, 8);
+    } else if (room.type === "office" || room.type === "clinic") {
+      hsRect(ctx, x, y - 24, 52, 18, "#8a6238", 2);
+      hsRect(ctx, x + 60, y - 36, 18, 30, "#64748b", 1.6);
+      if (room.type === "clinic") hsRect(ctx, x + 90, y - 22, 48, 16, "#dbe4ea", 2);
+      else picture(x + 96, fl.top + 32, "#3f4a3a");
+    } else if (room.type === "shop" || room.type === "stacks" || room.type === "trade") {
+      hsRect(ctx, x, y - 40, 26, 34, "#6b4a2b", 2);
+      hsRect(ctx, x + 34, y - 40, 26, 34, "#5c4030", 2);
+      hsRect(ctx, x + 70, y - 22, 40, 16, "#7c5838", 2);
+      if (room.type === "stacks") { ctx.fillStyle = "#b45309"; ctx.fillRect(x + 4, y - 34, 18, 4); }
+    } else if (room.type === "basement" || room.type === "storage" || room.type === "bay" || room.type === "attic" || room.type === "loft" || room.type === "armory") {
+      hsRect(ctx, x, y - 22, 36, 16, "#8c5f32", 2);
+      hsRect(ctx, x + 44, y - 30, 24, 24, room.type === "armory" ? "#3f4a3a" : "#64748b", 2);
+      hsRect(ctx, x + 78, y - 18, 28, 12, "#6b5340", 1.5);
+      if (room.type === "bay") { ctx.strokeStyle = "#d9a441"; ctx.strokeRect(x + 116, y - 28, 36, 22); }
+      if (s > 0.4) smear(x + 130);
+    } else if (room.type === "entry" || room.type === "hall") {
+      hsRect(ctx, x, y - 28, 14, 24, "#6b4a2b", 1.6);
+      hsRect(ctx, x + 28, y - 12, 36, 8, "#7a3030", 1.4);
+      lamp(x + 78);
+      picture(x + 100, fl.top + 30, "#4a4038");
+    } else if (room.type === "cell") {
+      hsRect(ctx, x, y - 20, 40, 14, "#4b5563", 2);
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2;
+      for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(x + 50 + i * 8, y - 40); ctx.lineTo(x + 50 + i * 8, y - 4); ctx.stroke(); }
+    } else {
+      hsRect(ctx, x, y - 18, 30, 14, "#6b5340", 2);
+    }
+    ctx.restore();
+  }
+
+  function drawBuildingInterior(ctx, b) {
+    const layout = ensureInteriorLayout(b);
+    const hr = W.hour;
+    const dayLight = hr >= 7 && hr < 18 ? 1 : hr >= 5.5 && hr < 21 ? 0.55 : 0.18;
+    ctx.save();
+    ctx.fillStyle = "#1a1410";
+    ctx.fillRect(layout.ox - 24, layout.top - 10, layout.w + 48, layout.bot - layout.top + 28);
+    for (const fl of layout.floors) {
+      ctx.fillStyle = "#2a221c";
+      ctx.fillRect(fl.left - 12, fl.top, fl.w + 24, INT_FLOOR_H);
+      for (const room of layout.rooms.filter((r) => r.floor === fl.id)) {
+        const here = W.insidePoi === b.id && interiorRoomAt(layout, W.px, W.py) === room;
+        const tint = (seeded(roomSeed(room) * 17) - 0.5) * 0.16;
+        ctx.fillStyle = shade(ROOM_WALL[room.type] || "#3f3832", tint + (here ? 0.16 : 0));
+        ctx.fillRect(room.x, fl.top + 8, room.w, INT_FLOOR_H - 16);
+        ctx.fillStyle = shade(ROOM_FLOOR[room.type] || "#5a4634", tint * 0.6 + (here ? 0.12 : 0));
+        ctx.fillRect(room.x, fl.walkMin - 6, room.w, fl.walkMax - fl.walkMin + 16);
+        ctx.strokeStyle = "rgba(0,0,0,0.28)"; ctx.lineWidth = 1;
+        for (let fx = room.x + 8; fx < room.x + room.w; fx += 16) {
+          ctx.beginPath(); ctx.moveTo(fx, fl.walkMin - 4); ctx.lineTo(fx, fl.walkMax + 8); ctx.stroke();
+        }
+        const winLit = dayLight;
+        ctx.fillStyle = winLit > 0.7 ? "#8fb4c8" : winLit > 0.4 ? "#4a6274" : "#1a2230";
+        ctx.fillRect(room.x + room.w * 0.55, fl.top + 18, 28, 22);
+        ctx.strokeStyle = "#2a2420"; ctx.lineWidth = 2; ctx.strokeRect(room.x + room.w * 0.55, fl.top + 18, 28, 22);
+        if (winLit > 0.4) {
+          ctx.fillStyle = "rgba(255, 220, 150," + (0.08 + winLit * 0.1) + ")";
+          ctx.fillRect(room.x + room.w * 0.5, fl.top + 40, 48, 36);
+        }
+        drawFurnitureSilhouette(ctx, room, fl);
+        ctx.fillStyle = "rgba(232,220,190,0.78)";
+        ctx.font = "bold 10px monospace"; ctx.textAlign = "left";
+        ctx.fillText(room.name, room.x + 8, fl.top + 20);
+        if (!room.explored && !here) {
+          ctx.fillStyle = "rgba(6,6,8,0.42)";
+          ctx.fillRect(room.x, fl.top + 8, room.w, INT_FLOOR_H - 16);
+        }
+      }
+      ctx.fillStyle = "#3a3028";
+      ctx.fillRect(fl.left - 12, fl.bot - 8, fl.w + 24, 10);
+      ctx.strokeStyle = "#120e0c"; ctx.lineWidth = 3;
+      ctx.strokeRect(fl.left - 12, fl.top, fl.w + 24, INT_FLOOR_H);
+    }
+    for (const d of layout.doors) {
+      const fl = interiorFloor(layout, d.floor);
+      if (d.closet) {
+        hsRect(ctx, d.x - 10, fl.walkMin - 46, 20, 46, d.open ? "#3a2a1c" : "#6b4a2b", 2);
+      } else if (!d.doorway) {
+        ctx.fillStyle = d.open ? "#121016" : (d.locked || d.barricaded ? "#5a4030" : "#6b472a");
+        ctx.fillRect(d.x - 12, fl.walkMin - 50, 24, 50);
+        ctx.strokeStyle = "#120e0c"; ctx.lineWidth = 2; ctx.strokeRect(d.x - 12, fl.walkMin - 50, 24, 50);
+        if (d.locked) { ctx.fillStyle = "#eab308"; ctx.beginPath(); ctx.arc(d.x + 6, fl.walkMin - 24, 2.4, 0, Math.PI * 2); ctx.fill(); }
+        if (d.barricaded) { ctx.strokeStyle = "#c4a574"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(d.x - 12, fl.walkMin - 40); ctx.lineTo(d.x + 12, fl.walkMin - 18); ctx.stroke(); }
+      } else {
+        ctx.fillStyle = "rgba(18,16,22,0.35)";
+        ctx.fillRect(d.x - 14, fl.walkMin - 48, 28, 48);
+      }
+    }
+    for (const s of layout.stairs) {
+      const fl = interiorFloor(layout, s.from);
+      ctx.fillStyle = "#5a4634";
+      for (let i = 0; i < 5; i++) ctx.fillRect(s.x - 8 + i * 3, fl.walkMax - 4 - i * 6, 22, 5);
+      ctx.fillStyle = "#fde68a"; ctx.font = "bold 9px monospace"; ctx.textAlign = "center";
+      ctx.fillText(s.kind === "ladder" ? "LADDER" : "STAIRS", s.x + 8, fl.walkMin - 54);
+    }
+    const gfl = interiorFloor(layout, layout.groundId);
+    ctx.fillStyle = "#121016"; ctx.fillRect(layout.exit.x - 18, gfl.walkMin - 50, 36, 50);
+    ctx.strokeStyle = "#120e0c"; ctx.lineWidth = 2; ctx.strokeRect(layout.exit.x - 18, gfl.walkMin - 50, 36, 50);
+    ctx.fillStyle = "#86efac"; ctx.font = "bold 9px monospace"; ctx.textAlign = "center";
+    ctx.fillText("EXIT", layout.exit.x, gfl.walkMin - 22);
+    if (b.kind === "trader" && b.traderId) {
+      const tx = layout.entry.x + 80, ty = gfl.y;
+      ctx.fillStyle = "#22c55e"; ctx.fillRect(tx - 8, ty - 28, 16, 22);
+      ctx.fillStyle = "#e0ac82"; ctx.beginPath(); ctx.arc(tx, ty - 36, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fde047"; ctx.font = "bold 11px monospace"; ctx.textAlign = "center";
+      ctx.fillText(TRADERS[b.traderId].name, tx, ty - 48);
+    }
+    ctx.restore();
+  }
+
+  function drawInteriorLighting(ctx, VL, VT, VW, VH, camX, camY) {
+    if (!W || !W.insidePoi) return;
+    const held = heldHotbarStack();
+    const torch = held && held.id === "hand_torch";
+    ctx.save();
+    ctx.fillStyle = torch ? "rgba(6,6,10,0.22)" : "rgba(4,4,8,0.30)";
+    ctx.fillRect(VL, VT, VW, VH);
+    const pxS = W.px - camX, pyS = W.py - camY;
+    const rad = torch ? 230 : 150;
+    const g = ctx.createRadialGradient(pxS, pyS - 22, 16, pxS, pyS - 22, rad);
+    g.addColorStop(0, torch ? "rgba(255,214,140,0.62)" : "rgba(255,220,170,0.40)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(pxS, pyS - 22, rad, 0, Math.PI * 2); ctx.fill();
+    if (torch) {
+      ctx.fillStyle = "rgba(255, 200, 110, 0.16)";
+      ctx.beginPath();
+      ctx.moveTo(pxS, pyS - 22);
+      ctx.lineTo(pxS + W.facing * 240, pyS - 70);
+      ctx.lineTo(pxS + W.facing * 240, pyS + 20);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawMinimap() {
+    const c = $("minimap"); if (!c || !W) return;
+    const ctx = c.getContext("2d");
+    const w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+    if (W.insidePoi) {
+      const layout = currentLayout();
+      if (!layout) return;
+      ctx.fillStyle = "#10141a"; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "#d4af5a"; ctx.lineWidth = 2; ctx.strokeRect(1, 1, w - 2, h - 2);
+      const pad = 8;
+      const sx = (w - pad * 2) / Math.max(1, layout.w);
+      const sy = (h - pad * 2) / Math.max(1, layout.bot - layout.top);
+      const sc = Math.min(sx, sy);
+      const ox = pad - layout.ox * sc;
+      const oy = pad - layout.top * sc;
+      for (const room of layout.rooms) {
+        const fl = interiorFloor(layout, room.floor);
+        ctx.fillStyle = room.explored ? "#8aa06a" : "#3a414c";
+        ctx.fillRect(ox + room.x * sc, oy + fl.top * sc, Math.max(4, room.w * sc - 1), Math.max(6, INT_FLOOR_H * sc - 2));
+        ctx.strokeStyle = "#f6d56a"; ctx.lineWidth = 1.4;
+        ctx.strokeRect(ox + room.x * sc, oy + fl.top * sc, Math.max(4, room.w * sc - 1), Math.max(6, INT_FLOOR_H * sc - 2));
+      }
+      for (const s of layout.stairs) {
+        const fl = interiorFloor(layout, s.from);
+        ctx.fillStyle = "#fde68a";
+        ctx.fillRect(ox + s.x * sc, oy + fl.y * sc, 3, 3);
+      }
+      ctx.fillStyle = "#86efac";
+      ctx.fillRect(ox + layout.exit.x * sc - 2, oy + layout.exit.y * sc - 2, 4, 4);
+      const q = W.quests && W.quests.active;
+      if (q && q.poiId === W.insidePoi && q.x != null) {
+        ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(ox + q.x * sc, oy + (q.y || W.py) * sc, 4, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = "#67e8f9";
+      ctx.beginPath(); ctx.arc(ox + W.px * sc, oy + W.py * sc, 4.2, 0, Math.PI * 2); ctx.fill();
+      return;
+    }
+    const range = 1400;
+    const scale = w / (range * 2);
+    const ox = w / 2 - W.px * scale;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+    const cx0 = Math.floor((W.px - range) / CHUNK_W), cx1 = Math.floor((W.px + range) / CHUNK_W);
+    for (let cx = cx0; cx <= cx1; cx++) {
+      ctx.fillStyle = BIOMES[biomeIdForChunk(cx)].ground;
+      ctx.fillRect(ox + cx * CHUNK_W * scale, 8, CHUNK_W * scale + 1, h - 16);
+    }
+    const yToMap = (yy) => 10 + ((clampWalkY(yy, false) - PLAY_MIN_Y) / Math.max(1, PLAY_MAX_Y - PLAY_MIN_Y)) * (h - 20);
+    ctx.fillStyle = "rgba(47,49,54,0.95)";
+    ctx.fillRect(0, yToMap((ROAD_TOP + ROAD_BOT) / 2) - 4, w, 8);
+    ctx.fillStyle = "#c9a03c";
+    ctx.fillRect(0, yToMap((ROAD_TOP + ROAD_BOT) / 2) - 1, w, 2);
+    ctx.fillStyle = "rgba(42,44,49,0.95)";
+    ctx.fillRect(0, yToMap((LOWER_ROAD_TOP + LOWER_ROAD_BOT) / 2) - 4, w, 8);
+    ctx.fillStyle = "#d6d3c4";
+    ctx.fillRect(0, yToMap((LOWER_ROAD_TOP + LOWER_ROAD_BOT) / 2) - 1, w, 2);
+    for (const b of W.buildings) {
+      if (Math.abs(b.x - W.px) > range) continue;
+      ctx.fillStyle = b.kind === "trader" ? "#22c55e" : (b.farSide ? "#fb923c" : "#f59e0b");
+      ctx.fillRect(ox + (b.x + b.w / 2) * scale - 2, yToMap(poiGroundY(b)) - 6, 5, 8);
+    }
+    for (const v of W.vehicles || []) {
+      if (Math.abs(v.x - W.px) > range) continue;
+      ctx.fillStyle = "#fb7185"; ctx.fillRect(ox + v.x * scale - 2, yToMap(v.y) + 4, 4, 4);
+    }
+    if (W.waypoint) {
+      ctx.strokeStyle = "#fde047"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(ox + W.waypoint.x * scale, yToMap(W.waypoint.y), 4, 0, Math.PI * 2); ctx.stroke();
+    }
+    for (const z of W.zombies) {
+      if (z.interior) continue;
+      if (Math.abs(z.x - W.px) > range) continue;
+      ctx.fillStyle = z.bossId ? "#f97316" : "#ef4444";
+      ctx.beginPath(); ctx.arc(ox + z.x * scale, yToMap(z.y), z.bossId ? 3.2 : 2.1, 0, Math.PI * 2); ctx.fill();
+    }
+    if (W.hasBedroll && !W.bedInterior) { ctx.fillStyle = "#86efac"; ctx.fillRect(ox + W.bedX * scale - 2, yToMap(W.bedY) - 4, 4, 4); }
+    if (W.droppedPack && !W.insidePoi) { ctx.fillStyle = "#f8fafc"; ctx.fillRect(ox + W.droppedPack.x * scale - 2, yToMap(W.droppedPack.y) + 4, 5, 4); }
+    if (W.quests && W.quests.active && W.quests.active.x != null) {
+      ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(ox + W.quests.active.x * scale, yToMap(W.quests.active.y || GROUND_Y), 5, 0, Math.PI * 2); ctx.stroke();
+    }
+    if (W.airdrop && W.airdrop.landed && !W.airdrop.looted) {
+      ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(ox + W.airdrop.x * scale, yToMap(W.airdrop.y), 3.4, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = "#67e8f9";
+    ctx.beginPath(); ctx.arc(w / 2, yToMap(W.py), 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#f6d56a"; ctx.beginPath(); ctx.moveTo(w / 2, yToMap(W.py)); ctx.lineTo(w / 2 + W.facing * 7, yToMap(W.py)); ctx.stroke();
+    ctx.restore();
+  }
+
+  function streamChunks2D() {
+    if (!W) return;
+    const cx = Math.floor(outdoorPx() / CHUNK_W);
+    for (let dx = -2; dx <= 2; dx++) {
+      ensureChunk2D(cx + dx, 0);
+      ensureLowerStreetChunk(cx + dx);
+    }
+    for (const t of W.trees || []) {
+      if (t && onRoad(t.x, t.y)) t.y = t.y < MEDIAN_BOT ? (PLAY_MIN_Y + 18) : (LOWER_LOT_BOT - 18);
+      if (t && t.y > LOWER_ROAD_BOT && t.y < LOWER_GROUND_Y + 8) t.y = LOWER_LOT_BOT - 18;
+      for (const b of W.buildings || []) {
+        if (!b.farSide || !t) continue;
+        if (t.x > b.x - 28 && t.x < b.x + b.w + 28 && t.y > b.groundY - 20 && t.y < b.groundY + b.h + 90) {
+          t.x = b.x - 70;
+          t.y = b.groundY + 36;
+        }
+      }
+    }
+    for (const o of W.oreNodes || []) {
+      if (o && !o.mined && onRoad(o.x, o.y)) o.y = o.y < MEDIAN_BOT ? (MEDIAN_TOP + 18) : (LOWER_CURB + 16);
+    }
+    W.explored = W.explored || {};
+    W.explored[chunkKey(cx)] = true;
+  }
+
+  function drawInteriorSleepers(ctx) {
+    if (!W || !W.insidePoi) return;
+    for (const z of W.zombies || []) {
+      if (z.interior !== W.insidePoi || !z.lying) continue;
+      ctx.save(); ctx.translate(z.x, z.y);
+      ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.beginPath(); ctx.ellipse(0, 3, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#6b7280"; ctx.fillRect(-16, -8, 30, 8);
+      ctx.fillStyle = "#c4b5a0"; ctx.beginPath(); ctx.arc(14, -6, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+  }
+
   window.__2DZ = {
     get W() { return W; },
     get phase() { return phase; },
@@ -12763,7 +14107,7 @@ input[type="text"], select.mc-sel {
     nearestLootNode, claimPoi, nearTraderPost, bagSlotCount, totalInvSlots, stackMax, ensureInvSize, makeZombie,
     poiStreetY, syncHud,
     ACTION_CFG, lootSpeedBonus, applyActionSpeed, searchBaseFor, searchDurationFor, startSearch, startAction, cancelSearch, interruptAction, startPropPickup, startPackRecover, startDoorAction, nearestProp, takeProp, updateTimedAction,
-    spawnAirdrop, debugSpawnKind, showCreatureLineup, offerTraderQuests, acceptQuestOffer, addInjury, ensureV10,
+    spawnAirdrop, debugSpawnKind, showCreatureLineup, offerTraderQuests, acceptQuestOffer, addInjury, ensureV10, ensureV11, ensureInteriorLayout, currentLayout, deepQuestSpot,
     GROUND_Y, PLAY_MIN_Y, PLAY_MAX_Y, INT_MIN_Y, INT_MAX_Y, LOWER_ROAD_TOP, LOWER_ROAD_BOT, LOWER_GROUND_Y,
     get sprintToggle() { return sprintToggle; },
     setSprintToggle(v) { sprintToggle = !!v; },
@@ -12857,6 +14201,7 @@ input[type="text"], select.mc-sel {
 
       // Timed interaction progress
       updateTimedAction(dt);
+      if (typeof tickInteriorWorld === "function") tickInteriorWorld(dt);
 
       // Cooldowns & Vitals
       W.atkCd = Math.max(0, W.atkCd - dt);
@@ -12950,7 +14295,7 @@ input[type="text"], select.mc-sel {
           let k = (typeof pickHordeKind === "function") ? pickHordeKind(W.hordeStage || gameStage(), W.hordeRemaining) : (W.hordeRemaining === 0 ? "boss" : "walker");
           if (W.hordeRemaining === 0) k = "boss";
           const focus = (typeof hordeFocus === "function") ? hordeFocus() : { x: W.px, y: W.py };
-          W.zombies.push(makeZombie("bm_" + Date.now() + "_" + W.hordeRemaining, k, focus.x + side * 480, laneY(Date.now() * 0.002 + W.hordeRemaining, false)));
+          W.zombies.push(makeZombie("bm_" + Date.now() + "_" + W.hordeRemaining, k, (W.insidePoi && W.outX != null ? W.outX : focus.x) + side * 480, laneY(Date.now() * 0.002 + W.hordeRemaining, false)));
         }
       }
 
@@ -13037,6 +14382,7 @@ input[type="text"], select.mc-sel {
         if (typeof handleSpecialZombie === "function" && handleSpecialZombie(z, dt, isNight, isBM)) continue;
 
         if (z.interior && W.insidePoi !== z.interior) continue;
+        if (z.interior && z.sleeper && !z.awake) continue;
         if (!z.interior && W.insidePoi) {
           const inn = currentInterior();
           if (inn) {
@@ -13190,7 +14536,19 @@ input[type="text"], select.mc-sel {
       if (typeof drawV10World === "function") drawV10World(ctx, camX, camY, isNight, now);
     }
     if (inside) {
-      for (const z of W.zombies) if (z.interior === inside.id) drawList.push({ y: z.y, draw: () => drawZombie(ctx, z, isNight, now) });
+      const nearLoot = typeof nearestLootNode === "function" ? nearestLootNode() : null;
+      if (nearLoot) {
+        drawList.push({ y: nearLoot.y + 0.2, draw: () => {
+          ctx.save();
+          ctx.strokeStyle = "rgba(255, 226, 140, 0.9)";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(nearLoot.x, nearLoot.y - 10, 20, 16, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }});
+      }
+      for (const z of W.zombies) if (z.interior === inside.id && !z.lying) drawList.push({ y: z.y, draw: () => drawZombie(ctx, z, isNight, now) });
+      if (typeof drawInteriorSleepers === "function") drawInteriorSleepers(ctx);
+      for (const s of W.structures) if (s.interior === inside.id) drawList.push({ y: s.y, draw: () => drawStructure(ctx, s, now, isNight) });
     }
     if (W.droppedPack && !inside) drawList.push({ y: W.droppedPack.y, draw: () => drawDroppedPack(ctx, W.droppedPack) });
     if (!W.lineupMode) drawList.push({ y: W.py, draw: () => drawSurvivor(ctx, W.px, W.py, W.facing, W.appearance, W.inv, W.swingAnim, W.ridingVehicle, W.hitFlash, walkPhase, currentWeapon().id, W.sneaking) });
@@ -13226,7 +14584,13 @@ input[type="text"], select.mc-sel {
 
     // 7. Dynamic Weather Particles & Night / Torch Lighting
     drawWeatherOverlay(ctx, VL, VT, VW, VH, now);
-    if (isNight) {
+    if (W.insidePoi && typeof drawInteriorLighting === "function") drawInteriorLighting(ctx, VL, VT, VW, VH, camX, camY);
+    if (W.insidePoi && !W.lineupMode) {
+      ctx.save(); ctx.translate(-camX, -camY);
+      drawSurvivor(ctx, W.px, W.py, W.facing, W.appearance, W.inv, W.swingAnim, W.ridingVehicle, W.hitFlash, walkPhase, currentWeapon().id, W.sneaking);
+      ctx.restore();
+    }
+    if (isNight && !W.insidePoi) {
       const bmNow = W.settings.bloodMoonFreq > 0 && (W.day % W.settings.bloodMoonFreq === 0) && (W.hour >= 22 || W.hour < 4);
       ctx.fillStyle = bmNow ? "rgba(28,8,12,0.28)" : "rgba(6,10,22,0.44)"; ctx.fillRect(VL, VT, VW, VH);
       const pxS = W.px - camX, pyS = W.py - camY;
