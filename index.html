@@ -4489,7 +4489,7 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
     const wx = (a.x != null ? a.x : W.px);
     const wy = (a.y != null ? a.y : W.py);
     const x = wx - (camX || 0);
-    const y = wy - (camY || 0) - 38;
+    const y = wy - (camY || 0) - 58;
     const r = 15;
     ctx.save();
     ctx.fillStyle = "rgba(6,8,12,0.92)";
@@ -5774,8 +5774,7 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
     } else {
       poly(ctx, [[-13, -18], [13, -18], [13, 0], [-13, 0]], "#8c5f32", INK, 2);
       ctx.fillStyle = "#fbbf24"; ctx.fillRect(-3, -10, 6, 4);
-      ctx.fillStyle = "#fef08a"; ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
-      ctx.fillText(isTouchUI() ? "·" : "E", 0, -22);
+      ctx.fillStyle = "#f6d56a"; ctx.beginPath(); ctx.arc(0, -6, 2.1, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }
@@ -9128,7 +9127,8 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
       ctx.fillStyle = "#d1b27a"; ctx.fillRect(-12, -5, 2, 2); ctx.fillRect(8, -5, 2, 2);
       R(-6, -22, 12, 7, "#e7e2d6", 1.2); // papers
     } else if (ico === "locker") {
-      R(-12, -30, 24, 34, open ? "#475569" : "#64748b", 2.2);
+      const lockerCol = ["#64748b", "#6b5344", "#4d5c52", "#5c4a62"][Math.floor(Math.abs(n.x || 0) / 40) % 4];
+      R(-12, -30, 24, 34, open ? "#475569" : lockerCol, 2.2);
       ctx.fillStyle = "#7b8794"; ctx.fillRect(-10, -28, 4, 30);
       ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
       for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(-6, -25 + k * 3); ctx.lineTo(7, -25 + k * 3); ctx.stroke(); }
@@ -9153,11 +9153,8 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
       if (open) { ctx.fillStyle = "#2a1c10"; ctx.fillRect(-11, -16, 22, 6); }
     }
     if (!open) {
-      ctx.fillStyle = "#fef08a"; ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
-      ctx.strokeStyle = "#000"; ctx.lineWidth = 2.5;
-      const ly = ico === "fridge" || ico === "locker" ? -38 : ico === "shelf" || ico === "safe" || ico === "medcab" || ico === "cabinet" ? -33 : -26;
-      const mark = isTouchUI() ? "·" : "E";
-      ctx.strokeText(mark, 0, ly); ctx.fillText(mark, 0, ly);
+      ctx.fillStyle = "#f6d56a";
+      ctx.beginPath(); ctx.arc(0, -8, 2.1, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }
@@ -9283,9 +9280,13 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
     c.style.height = vh + "px";
     const portrait = vh > vw;
     viewScale = portrait ? Math.max(vw / 620, vh / 1220) : Math.max(vw / CANVAS_W, vh / CANVAS_H);
+    if (W && W.insidePoi && typeof interiorViewScale === "function") {
+      const iz = interiorViewScale(vw, vh);
+      if (iz) viewScale = iz;
+    }
     const visW = vw / viewScale, visH = vh / viewScale;
     viewOX = (CANVAS_W - visW) / 2;
-    viewOY = (CANVAS_H - visH) / 2 + (portrait ? -36 : (vh < 480 ? 18 : 12));
+    viewOY = (W && W.insidePoi) ? 0 : ((CANVAS_H - visH) / 2 + (portrait ? -36 : (vh < 480 ? 18 : 12)));
   }
   let rotateLock = false;
   function isMobilePlayDevice() {
@@ -10145,7 +10146,7 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
     if (shown) {
       const cam = worldCam();
       const sx = (W.px - cam.x - viewOX) * viewScale;
-      const sy = (W.py - 86 - cam.y - viewOY) * viewScale;
+      const sy = (W.py - (W.insidePoi ? 108 : 86) - cam.y - viewOY) * viewScale;
       const m = viewportMetrics();
       const wp = $("waypointHud");
       const wpBottom = (wp && wp.style.display !== "none" && wp.getBoundingClientRect().height) ? wp.getBoundingClientRect().bottom : 0;
@@ -12654,7 +12655,7 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
     if (!W) return;
     const night = W.hour >= 21 || W.hour < 5.5;
     const bm = W.settings.bloodMoonFreq > 0 && (W.day % W.settings.bloodMoonFreq === 0) && (W.hour >= 22 || W.hour < 4);
-    if (!night && !bm) return;
+    if (!night && !bm && !W.insidePoi) return;
     const x = W.px - camX, y = W.py - camY;
     ctx.save();
     const g = ctx.createRadialGradient(x, y - 24, 8, x, y - 24, 46);
@@ -12832,7 +12833,7 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
     kitchen:  [["Kitchen Fridge","fridge","fridge"],["Wall Cabinets","cabs","cabinet"],["Oven","oven","cabinet"],["Pantry Shelf","pantry","shelf"]],
     bath:     [["Medicine Cabinet","med","medcab"],["Toilet Tank","toilet","crate"],["Bathtub","tub","crate"]],
     hall:     [["Closet","closet","locker"],["Storage Boxes","boxes","crate"],["Wall Cabinets","cabs","cabinet"]],
-    bedroom:  [["Dresser","dresser","locker"],["Nightstand","night","desk"],["Closet","closet","locker"],["Under Bed","under","crate"],["Desk","desk","desk"]],
+    bedroom:  [["Dresser","dresser","cabinet"],["Nightstand","night","desk"],["Closet","closet","cabinet"],["Under Bed","under","crate"],["Desk","desk","desk"]],
     basement: [["Toolbox","tools","toolbox"],["Workbench","bench","desk"],["Supply Crate","crate","crate"],["Freezer","freezer","fridge"]],
     attic:    [["Storage Boxes","boxes","crate"],["Old Trunk","trunk","footlocker"],["Storage Boxes","boxes2","crate"]],
     shop:     [["Cash Register","reg","register"],["Snack Shelf","snack","shelf"],["Drink Cooler","cool","fridge"],["Supply Crate","crate","crate"]],
@@ -13284,8 +13285,21 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
         const minX = layout.ox - 28;
         const maxX = layout.ox + layout.w - visW + 28;
         const x = maxX > minX ? clamp(W.px - visW / 2, minX, maxX) : layout.ox + layout.w / 2 - visW / 2;
-        const lookY = W.py + (m.h < 360 ? 28 : 8);
-        return { x, y: followY(lookY, layout.top, layout.bot) };
+        const fl = interiorFloor(layout, W.py);
+        const short = m.h < 400;
+        if (short && fl) {
+          const topHud = 52 / Math.max(0.001, viewScale);
+          const botHud = 58 / Math.max(0.001, viewScale);
+          const usable = Math.max(80, visH - topHud - botHud);
+          const floorMid = (fl.top + fl.bot) / 2;
+          const y = floorMid - viewOY - topHud - usable * 0.52;
+          return { x, y };
+        }
+        const houseH = layout.bot - layout.top;
+        if (houseH <= visH - 24) {
+          return { x, y: (layout.top + layout.bot) / 2 - viewOY - visH / 2 };
+        }
+        return { x, y: followY(W.py, layout.top, layout.bot) };
       }
     }
     const hudPadTop = (m.h < 360 ? 58 : 36) / Math.max(0.001, viewScale);
@@ -13535,6 +13549,7 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
     const entryRoom = interiorRoomAt(layout, W.px, W.py);
     if (entryRoom) entryRoom.explored = true;
     populateInterior(b);
+    if (typeof resizeView === "function") resizeView();
     pushToast("Entered " + b.label + (isTouchUI() ? ". Explore rooms, use stairs, tap the exit door to leave." : ". Explore rooms, use stairs, press E at the exit door to leave."));
     syncHud();
   }
@@ -13548,7 +13563,20 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
     W.py = clampWalkY(W.outY != null ? W.outY : poiStreetY(b), false);
     W.doorLockT = 0.7;
     addFloat(W.px, (b && b.farSide) ? (G + 28) : (G - 48), "EXIT", "#fde047");
+    if (typeof resizeView === "function") resizeView();
     syncHud();
+  }
+
+  function interiorViewScale(vw, vh) {
+    const layout = typeof currentLayout === "function" ? currentLayout() : null;
+    if (!layout) return 0;
+    const short = vh < 400;
+    const topHud = short ? 50 : 54;
+    const botHud = short ? 56 : 76;
+    const usable = Math.max(110, vh - topHud - botHud);
+    if (short) return usable / (INT_FLOOR_H + 8);
+    const houseH = Math.max(INT_FLOOR_H * 2, (layout.bot - layout.top) + 12);
+    return vh / houseH;
   }
 
   function populateInteriorV10(b, forceN) {
@@ -13753,31 +13781,85 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
     }
   }
 
+  function roomSeed(room) {
+    return hashId(room.id || room.name || "room");
+  }
   function drawFurnitureSilhouette(ctx, room, fl) {
-    const y = fl.bot - 18;
-    const x = room.x + 18;
+    const y = fl.walkMax + 2;
+    const x = room.x + 16;
+    const s = roomSeed(room);
+    const blanket = ["#3b5e7c", "#6b3a3a", "#3f5a45", "#5a4a72", "#6a5438"][Math.floor(s * 5) % 5];
     ctx.save();
     ctx.lineJoin = "round";
+    const picture = (px, py, col) => {
+      hsRect(ctx, px, py, 16, 12, col, 1.4);
+      ctx.fillStyle = "#d6c7a1"; ctx.fillRect(px + 3, py + 3, 10, 6);
+    };
+    const lamp = (px) => {
+      ctx.fillStyle = "#3f3428"; ctx.fillRect(px, y - 28, 3, 16);
+      hsRect(ctx, px - 6, y - 38, 15, 10, "#e8c878", 1.3);
+    };
+    const smear = (px) => {
+      ctx.fillStyle = "rgba(120, 28, 28, 0.55)";
+      ctx.beginPath(); ctx.ellipse(px, y - 8, 10, 3.2, 0.2, 0, Math.PI * 2); ctx.fill();
+    };
+    if (s > 0.35) picture(room.x + room.w - 36, fl.top + 28, "#5a4638");
+    if (s > 0.72) smear(room.x + room.w * 0.42);
     if (room.type === "living") {
-      hsRect(ctx, x, y - 28, 54, 22, "#4d6a52", 2);
-      hsRect(ctx, x + 70, y - 22, 36, 16, "#5a4634", 2);
+      hsRect(ctx, x, y - 30, 62, 24, "#4d6a52", 2);
+      ctx.fillStyle = "#6d8a70"; ctx.fillRect(x + 6, y - 24, 22, 12); ctx.fillRect(x + 32, y - 24, 22, 12);
+      hsRect(ctx, x + 78, y - 26, 28, 20, "#3a3330", 2);
+      ctx.fillStyle = "#7dd3fc"; ctx.fillRect(x + 82, y - 22, 20, 12);
+      hsRect(ctx, x + 118, y - 16, 34, 10, "#7a3030", 1.6);
+      lamp(x + 160);
+      if (s > 0.5) { ctx.save(); ctx.translate(x + 150, y - 8); ctx.rotate(-0.5); hsRect(ctx, 0, 0, 16, 10, "#6b4a2b", 1.4); ctx.restore(); }
     } else if (room.type === "kitchen" || room.type === "diner") {
-      hsRect(ctx, x, y - 34, 70, 28, "#7c5838", 2);
-      hsRect(ctx, x + 80, y - 40, 22, 34, "#cfd6dc", 2);
+      hsRect(ctx, x, y - 36, 78, 30, "#7c5838", 2);
+      ctx.fillStyle = "#c5ced6"; ctx.fillRect(x + 8, y - 32, 28, 8);
+      ctx.fillStyle = "#94a3b8"; ctx.fillRect(x + 44, y - 30, 22, 6);
+      hsRect(ctx, x + 88, y - 42, 24, 36, "#d5dde3", 2);
+      hsRect(ctx, x + 122, y - 28, 36, 22, "#8a6238", 2);
+      if (room.type === "diner") { hsRect(ctx, x + 168, y - 22, 40, 16, "#8f2c24", 1.6); }
     } else if (room.type === "bedroom" || room.type === "bunk") {
-      hsRect(ctx, x, y - 24, 62, 18, "#3b5e7c", 2);
-      ctx.fillStyle = "#e5e7eb"; ctx.fillRect(x + 4, y - 20, 14, 10);
+      hsRect(ctx, x + 8, y - 26, 70, 20, blanket, 2);
+      ctx.fillStyle = "#efe7d6"; ctx.fillRect(x + 12, y - 22, 16, 12);
+      ctx.fillStyle = shade(blanket, 0.18); ctx.fillRect(x + 30, y - 22, 42, 12);
+      hsRect(ctx, x + 86, y - 18, 16, 14, "#6b4a2b", 1.5);
+      lamp(x + 112);
+      hsRect(ctx, x + 128, y - 14, 40, 8, "#7a3030", 1.4);
+      if (s > 0.45) picture(x + 150, fl.top + 30, "#4a3a48");
     } else if (room.type === "bath") {
-      hsRect(ctx, x, y - 20, 40, 14, "#dbe4ea", 2);
-      hsRect(ctx, x + 52, y - 28, 16, 22, "#eef2f5", 2);
+      hsRect(ctx, x, y - 22, 48, 16, "#d5e0e6", 2);
+      ctx.fillStyle = "#9fb4be"; ctx.fillRect(x + 6, y - 18, 36, 8);
+      hsRect(ctx, x + 58, y - 30, 16, 24, "#eef2f5", 2);
+      ctx.fillStyle = "#cbd5e1"; ctx.fillRect(x + 61, y - 18, 10, 8);
+      hsRect(ctx, x + 86, y - 34, 18, 28, "#e8eef2", 1.6);
+      ctx.fillStyle = "#7dd3fc"; ctx.fillRect(x + 90, y - 30, 10, 8);
     } else if (room.type === "office" || room.type === "clinic") {
-      hsRect(ctx, x, y - 22, 48, 16, "#8a6238", 2);
+      hsRect(ctx, x, y - 24, 52, 18, "#8a6238", 2);
+      hsRect(ctx, x + 60, y - 36, 18, 30, "#64748b", 1.6);
+      if (room.type === "clinic") hsRect(ctx, x + 90, y - 22, 48, 16, "#dbe4ea", 2);
+      else picture(x + 96, fl.top + 32, "#3f4a3a");
     } else if (room.type === "shop" || room.type === "stacks" || room.type === "trade") {
-      hsRect(ctx, x, y - 36, 28, 30, "#6b4a2b", 2);
-      hsRect(ctx, x + 40, y - 36, 28, 30, "#6b4a2b", 2);
-    } else if (room.type === "basement" || room.type === "storage" || room.type === "bay" || room.type === "attic" || room.type === "loft") {
-      hsRect(ctx, x, y - 20, 34, 16, "#8c5f32", 2);
-      hsRect(ctx, x + 44, y - 26, 22, 22, "#64748b", 2);
+      hsRect(ctx, x, y - 40, 26, 34, "#6b4a2b", 2);
+      hsRect(ctx, x + 34, y - 40, 26, 34, "#5c4030", 2);
+      hsRect(ctx, x + 70, y - 22, 40, 16, "#7c5838", 2);
+      if (room.type === "stacks") { ctx.fillStyle = "#b45309"; ctx.fillRect(x + 4, y - 34, 18, 4); }
+    } else if (room.type === "basement" || room.type === "storage" || room.type === "bay" || room.type === "attic" || room.type === "loft" || room.type === "armory") {
+      hsRect(ctx, x, y - 22, 36, 16, "#8c5f32", 2);
+      hsRect(ctx, x + 44, y - 30, 24, 24, room.type === "armory" ? "#3f4a3a" : "#64748b", 2);
+      hsRect(ctx, x + 78, y - 18, 28, 12, "#6b5340", 1.5);
+      if (room.type === "bay") { ctx.strokeStyle = "#d9a441"; ctx.strokeRect(x + 116, y - 28, 36, 22); }
+      if (s > 0.4) smear(x + 130);
+    } else if (room.type === "entry" || room.type === "hall") {
+      hsRect(ctx, x, y - 28, 14, 24, "#6b4a2b", 1.6);
+      hsRect(ctx, x + 28, y - 12, 36, 8, "#7a3030", 1.4);
+      lamp(x + 78);
+      picture(x + 100, fl.top + 30, "#4a4038");
+    } else if (room.type === "cell") {
+      hsRect(ctx, x, y - 20, 40, 14, "#4b5563", 2);
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2;
+      for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(x + 50 + i * 8, y - 40); ctx.lineTo(x + 50 + i * 8, y - 4); ctx.stroke(); }
     } else {
       hsRect(ctx, x, y - 18, 30, 14, "#6b5340", 2);
     }
@@ -13795,9 +13877,11 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
       ctx.fillStyle = "#2a221c";
       ctx.fillRect(fl.left - 12, fl.top, fl.w + 24, INT_FLOOR_H);
       for (const room of layout.rooms.filter((r) => r.floor === fl.id)) {
-        ctx.fillStyle = ROOM_WALL[room.type] || "#3f3832";
+        const here = W.insidePoi === b.id && interiorRoomAt(layout, W.px, W.py) === room;
+        const tint = (seeded(roomSeed(room) * 17) - 0.5) * 0.16;
+        ctx.fillStyle = shade(ROOM_WALL[room.type] || "#3f3832", tint + (here ? 0.16 : 0));
         ctx.fillRect(room.x, fl.top + 8, room.w, INT_FLOOR_H - 16);
-        ctx.fillStyle = ROOM_FLOOR[room.type] || "#5a4634";
+        ctx.fillStyle = shade(ROOM_FLOOR[room.type] || "#5a4634", tint * 0.6 + (here ? 0.12 : 0));
         ctx.fillRect(room.x, fl.walkMin - 6, room.w, fl.walkMax - fl.walkMin + 16);
         ctx.strokeStyle = "rgba(0,0,0,0.28)"; ctx.lineWidth = 1;
         for (let fx = room.x + 8; fx < room.x + room.w; fx += 16) {
@@ -13815,7 +13899,7 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
         ctx.fillStyle = "rgba(232,220,190,0.78)";
         ctx.font = "bold 10px monospace"; ctx.textAlign = "left";
         ctx.fillText(room.name, room.x + 8, fl.top + 20);
-        if (!room.explored) {
+        if (!room.explored && !here) {
           ctx.fillStyle = "rgba(6,6,8,0.42)";
           ctx.fillRect(room.x, fl.top + 8, room.w, INT_FLOOR_H - 16);
         }
@@ -13867,7 +13951,7 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
     const held = heldHotbarStack();
     const torch = held && held.id === "hand_torch";
     ctx.save();
-    ctx.fillStyle = torch ? "rgba(6,6,10,0.28)" : "rgba(4,4,8,0.38)";
+    ctx.fillStyle = torch ? "rgba(6,6,10,0.22)" : "rgba(4,4,8,0.30)";
     ctx.fillRect(VL, VT, VW, VH);
     const pxS = W.px - camX, pyS = W.py - camY;
     const rad = torch ? 230 : 150;
@@ -14452,6 +14536,16 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
       if (typeof drawV10World === "function") drawV10World(ctx, camX, camY, isNight, now);
     }
     if (inside) {
+      const nearLoot = typeof nearestLootNode === "function" ? nearestLootNode() : null;
+      if (nearLoot) {
+        drawList.push({ y: nearLoot.y + 0.2, draw: () => {
+          ctx.save();
+          ctx.strokeStyle = "rgba(255, 226, 140, 0.9)";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(nearLoot.x, nearLoot.y - 10, 20, 16, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }});
+      }
       for (const z of W.zombies) if (z.interior === inside.id && !z.lying) drawList.push({ y: z.y, draw: () => drawZombie(ctx, z, isNight, now) });
       if (typeof drawInteriorSleepers === "function") drawInteriorSleepers(ctx);
       for (const s of W.structures) if (s.interior === inside.id) drawList.push({ y: s.y, draw: () => drawStructure(ctx, s, now, isNight) });
@@ -14491,6 +14585,11 @@ body.inside-cutaway #minimap { width: 84px; height: 84px; }
     // 7. Dynamic Weather Particles & Night / Torch Lighting
     drawWeatherOverlay(ctx, VL, VT, VW, VH, now);
     if (W.insidePoi && typeof drawInteriorLighting === "function") drawInteriorLighting(ctx, VL, VT, VW, VH, camX, camY);
+    if (W.insidePoi && !W.lineupMode) {
+      ctx.save(); ctx.translate(-camX, -camY);
+      drawSurvivor(ctx, W.px, W.py, W.facing, W.appearance, W.inv, W.swingAnim, W.ridingVehicle, W.hitFlash, walkPhase, currentWeapon().id, W.sneaking);
+      ctx.restore();
+    }
     if (isNight && !W.insidePoi) {
       const bmNow = W.settings.bloodMoonFreq > 0 && (W.day % W.settings.bloodMoonFreq === 0) && (W.hour >= 22 || W.hour < 4);
       ctx.fillStyle = bmNow ? "rgba(28,8,12,0.28)" : "rgba(6,10,22,0.44)"; ctx.fillRect(VL, VT, VW, VH);
