@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>2DZ: Dead Horizon v10.1</title>
+<title>2DZ: Dead Horizon v10.2</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="./favicon.svg" />
 <link rel="manifest" href="./manifest.json" />
@@ -2224,7 +2224,7 @@ input[type="text"], select.mc-sel {
   <canvas id="titleBg" width="900" height="760"></canvas>
   <div class="title-box">
     <div class="title-banner">
-      <div class="mc-logo">2DZ: <span>DEAD HORIZON</span> <span class="ver-chip">v10.1</span></div>
+      <div class="mc-logo">2DZ: <span>DEAD HORIZON</span> <span class="ver-chip">v10.2</span></div>
       <div class="mc-sub">Open 2D Survival · Blood Moon Hordes · Traders · Farming · Wildlife</div>
     </div>
     <div class="creator-grid">
@@ -3038,7 +3038,7 @@ input[type="text"], select.mc-sel {
     W.doorLockT = 0.45;
     W.ridingVehicleId = null; W.ridingVehicle = null;
     populateInterior(b);
-    pushToast("Entered " + b.label + (isTouchUI() ? ". Walk to the door or tap to leave." : ". Walk to the door or press E to leave."));
+    pushToast("Entered " + b.label + (isTouchUI() ? ". Stand at the door and tap to leave." : ". Stand at the door and press E to leave."));
     syncHud();
   }
   function exitPoi() {
@@ -3074,7 +3074,7 @@ input[type="text"], select.mc-sel {
     ["cardio", "Cardio", "Max Stamina, faster regen, cheaper sprint."],
     ["brawler", "Brawler / Weaponry", "Melee & ranged damage, lower swing stamina cost."],
     ["miner", "Miner 69er", "Faster chopping / mining and bonus ore / wood yield."],
-    ["packmule", "Pack Mule", "Bonus carry / loot luck and faster looting."]
+    ["packmule", "Pack Mule", "Bonus carry / loot luck and faster looting (speed bonus capped)."]
   ];
   const BIOME_BOSSES = {
     pine_forest:  { id:"pine_brute",     name:"Pine Forest Alpha Brute",     kind:"boss",       chunk:4,  hp:920 },
@@ -3720,23 +3720,8 @@ input[type="text"], select.mc-sel {
     return moved;
   }
   function tryDoorWalk() {
-    if (!W || (W.doorLockT || 0) > 0) return;
-    const mx = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0) + touchDir.dx;
-    const my = (keys.s || keys.arrowdown ? 1 : 0) - (keys.w || keys.arrowup ? 1 : 0) + touchDir.dy;
-    if (W.insidePoi) {
-      const inn = currentInterior();
-      if (inn && nearDoor(inn, 46) && my > 0.12) exitPoi();
-      return;
-    }
-    if (Math.hypot(mx, my) < 0.12) return;
-    for (const b of W.buildings || []) {
-      if (!inDoorCorridor(b, W.px, W.py, 12)) continue;
-      if (!b.doorOpen) continue;
-      const toward = b.farSide ? my > 0.12 : my < -0.12;
-      if (!toward && Math.abs(mx) < 0.2) continue;
-      enterPoi(b);
-      return;
-    }
+    // v10.2: entering / leaving is a deliberate timed Tap/E action, not an instant walk-through.
+    if (!W) return;
   }
   function unstickWorldActors() {
     if (!W) return;
@@ -4067,7 +4052,7 @@ input[type="text"], select.mc-sel {
       quests: { active: null, completed: 0 },
       traderTier: 1, claimedPois: {}, bossHunt: {},
       dogX: 390, dogY: GROUND_Y, dogAtkCd: 0, dogBarkTimer: 0, dogTamed: false, dogHp: 80, dogMaxHp: 80,
-      droppedPack: null, searching: null,
+      droppedPack: null, searching: null, actionPartial: {}, actT: 0,
       generatedChunks: {}, buildings: [], lootNodes: [], trees: [], grass: [], rocks: [], sticks: [],
       structures: [], zombies: [], bandits: [], chickens: [], projectiles: [], floats: [], weatherParticles: [],
       oreNodes: [], vehicles: [], strayDogs: [], streetProps: [], lowerStreetChunks: {}, doorLockT: 0, explored: {}, waypoint: null, discoveredOres: {}, ridingVehicleId: null,
@@ -4087,7 +4072,7 @@ input[type="text"], select.mc-sel {
       snapWorldToGround();
       unstickWorldActors();
       ensureInvSize();
-      pushToast("Day 1: You have NOTHING. Pick up Rocks & Sticks, craft a Stone Axe, and a Stone Pickaxe (2 Wood + 3 Stone)!");
+      pushToast("Day 1: You have NOTHING. Tap rocks and sticks to pick them up — grabbing takes a moment. Then craft a Stone Axe and a Stone Pickaxe (2 Wood + 3 Stone)!");
     } else {
       W.slots = Array.isArray(W.slots) ? W.slots.slice() : new Array(BAG_SIZE).fill(null);
       ensureInvSize();
@@ -4096,7 +4081,7 @@ input[type="text"], select.mc-sel {
       W.settings = Object.assign({ bloodMoonFreq:7, dayMinutes:5, dayLen:1, diff:1, lootMult:1, bandits:false }, W.settings || {});
       if (!W.settings.dayMinutes) W.settings.dayMinutes = 5;
       W.rocks = W.rocks || []; W.sticks = W.sticks || []; W.chickens = W.chickens || []; W.bandits = W.bandits || [];
-      W.weatherParticles = []; W.searching = null;
+      W.weatherParticles = []; W.searching = null; W.actionPartial = {}; W.actT = 0;
       ensureWorldArrays();
       if (typeof ensureV10 === "function") ensureV10();
       streamChunks2D();
@@ -4116,9 +4101,9 @@ input[type="text"], select.mc-sel {
   }
 
   // ---------- Foraging & Tree Chopping (No Stumps Left Behind!) ----------
-  function harvestGrass(g) {
+  function harvestGrass(g, paid) {
     if (!g || g.harvested) return false;
-    if (!spendStamina(FORAGE_STAMINA, "Low Stamina")) return false;
+    if (!paid && !spendStamina(FORAGE_STAMINA, "Low Stamina")) return false;
     g.harvested = true;
     const qty = randInt(1, 3);
     const got = giveItems([["plant_fiber", qty]], g.x, g.y);
@@ -4128,9 +4113,9 @@ input[type="text"], select.mc-sel {
     renderHotbar(); syncHud();
     return true;
   }
-  function pickupProp(o, id, label) {
+  function pickupProp(o, id, label, paid) {
     if (!o || o.taken) return false;
-    if (!spendStamina(FORAGE_STAMINA, "Low Stamina")) return false;
+    if (!paid && !spendStamina(FORAGE_STAMINA, "Low Stamina")) return false;
     o.taken = true;
     const qty = randInt(1, 2);
     const loot = [[id, qty]];
@@ -4154,9 +4139,7 @@ input[type="text"], select.mc-sel {
   }
   function takeProp(p) {
     if (!p) return;
-    if (p.kind === "rock") pickupProp(p.o, "stone", "Rock");
-    else if (p.kind === "stick") pickupProp(p.o, "stick", "Stick");
-    else harvestGrass(p.o);
+    startPropPickup(p);
   }
 
   function treeStage(t) {
@@ -4221,42 +4204,246 @@ input[type="text"], select.mc-sel {
     renderHotbar(); syncHud();
   }
 
-  // ---------- Timed Looting / Searching System ----------
+  // ---------- Timed Interaction System (v10.2) ----------
+  const ACTION_CFG = {
+    times: {
+      pickupSmall: 0.7,
+      pickupHeavy: 1.2,
+      searchSmall: 2.5,
+      searchMedium: 3.5,
+      searchLarge: 5.5,
+      door: 0.8,
+      doorExit: 0.6,
+      doorBoarded: 2.0,
+      deathPack: 2.0,
+      dig: 5.5,
+      generator: 4.0
+    },
+    skillCap: 0.40,
+    partialKeepSec: 10,
+    searchHeatPerSec: 0.22,
+    searchNoticeRange: 210,
+    tickSfxEvery: 0.48,
+    moveCancel: 0.08
+  };
+  const SMALL_SEARCH = {
+    "Mailbox": 1, "Wall Cabinets": 1, "Medicine Cabinet": 1, "Quest Satchel": 1,
+    "Toolbox": 1, "Snack Shelf": 1, "Pantry Shelf": 1, "Trash Can": 1, "Bag": 1, "Satchel": 1
+  };
+  const LARGE_SEARCH = {
+    "Destroyed Car": 1, "Abandoned Car": 1, "Wrecked Sedan": 1, "Supply Drop": 1,
+    "Gun Safe": 1, "Military Footlocker": 1, "Buried Supplies": 1, "Infested Cache": 1
+  };
+
+  function lootSpeedBonus() {
+    if (!W) return 0;
+    const perk = (W.appearance && W.appearance.perk === "scavenger") ? 0.12 : 0;
+    return Math.min(ACTION_CFG.skillCap, skillRank("packmule") * 0.08 + perk);
+  }
+  function applyActionSpeed(base) {
+    return Math.max(0.35, +(Number(base) * (1 - lootSpeedBonus())).toFixed(2));
+  }
+  function fmtActionTime(sec) {
+    const n = Math.round(Number(sec) * 10) / 10;
+    return ((Math.abs(n - Math.round(n)) < 0.05) ? String(Math.round(n)) : n.toFixed(1)) + "s";
+  }
+  function promptWithTime(text, base) {
+    return text + " (" + fmtActionTime(applyActionSpeed(base)) + ")";
+  }
+  function isHeavyDrop(drop) {
+    if (!drop) return false;
+    const it = ITEMS[drop.id];
+    return !!(it && (it.stack === 1 || it.cat === "weapon" || it.cat === "armor" || it.cat === "tool"));
+  }
+  function searchBaseFor(node) {
+    if (!node) return ACTION_CFG.times.searchMedium;
+    if (node.drop) return isHeavyDrop(node.drop) ? ACTION_CFG.times.pickupHeavy : ACTION_CFG.times.pickupSmall;
+    if (node.carKind || node.airdrop || node.buriedCrate || LARGE_SEARCH[node.label]) return ACTION_CFG.times.searchLarge;
+    if (SMALL_SEARCH[node.label]) return ACTION_CFG.times.searchSmall;
+    return ACTION_CFG.times.searchMedium;
+  }
   function searchDurationFor(label) {
-    let base = 1.25;
-    if (W && W.searching && W.searching.node && W.searching.node.dig) return 2;
-    if (W && W.searching && W.searching.gen) return 4;
-    if (label === "Gun Safe" || label === "Military Footlocker") base = 2.6;
-    else if (label === "Abandoned Car") base = 2.0;
-    else if (label === "Destroyed Car" || label === "Wrecked Sedan") base = 1.6;
-    else if (label === "Kitchen Fridge" || label === "Drink Cooler" || label === "Medicine Cabinet") base = 1.35;
-    const speed = 1 - Math.min(0.45, skillRank("packmule") * 0.08 + (W.appearance.perk === "scavenger" ? 0.12 : 0));
-    return Math.max(0.55, +(base * speed).toFixed(2));
+    if (W && W.searching && W.searching.node && W.searching.node.dig) return applyActionSpeed(ACTION_CFG.times.dig);
+    if (W && W.searching && W.searching.gen) return applyActionSpeed(ACTION_CFG.times.generator);
+    return applyActionSpeed(searchBaseFor({ label: label }));
+  }
+  function expireActionPartials() {
+    if (!W || !W.actionPartial) return;
+    const nowT = W.actT || 0;
+    for (const k of Object.keys(W.actionPartial)) {
+      if (!W.actionPartial[k] || nowT > W.actionPartial[k].until) delete W.actionPartial[k];
+    }
+  }
+  function restoreActionPartial(key) {
+    expireActionPartials();
+    if (!W || !key || !W.actionPartial || !W.actionPartial[key]) return 0;
+    return Math.max(0, W.actionPartial[key].elapsed || 0);
+  }
+  function actionBusy() { return !!(W && W.searching); }
+  function interruptAction(reason) {
+    if (W && W.searching) cancelSearch(reason || "Interrupted!");
+  }
+
+  function startAction(opts) {
+    if (!W || !opts) return false;
+    if (W.searching) { cancelSearch("Canceled"); return false; }
+    const base = opts.base != null ? opts.base : ACTION_CFG.times.searchMedium;
+    const duration = applyActionSpeed(base);
+    const elapsed = opts.keepPartial ? restoreActionPartial(opts.key) : 0;
+    W.searching = {
+      kind: opts.kind || "search",
+      node: opts.node || null,
+      target: opts.target || null,
+      key: opts.key || null,
+      keepPartial: !!opts.keepPartial,
+      noisy: !!opts.noisy,
+      elapsed: Math.min(elapsed, Math.max(0, duration - 0.05)),
+      duration,
+      base,
+      label: opts.label || "Working...",
+      x: opts.x != null ? opts.x : W.px,
+      y: opts.y != null ? opts.y : W.py,
+      maxD: opts.maxD || 96,
+      tick: 0,
+      gen: !!opts.gen,
+      doorMode: opts.doorMode || null,
+      doorId: opts.doorId || null
+    };
+    if (elapsed > 0.08) addFloat(W.px, W.py - 62, "Resuming", "#fde68a");
+    SFX.play("loot");
+    syncHud();
+    if (W.searching.elapsed >= W.searching.duration) completeSearch();
+    return true;
   }
 
   function startSearch(node) {
     if (!node || node.looted) return;
+    if (!node.drop && !spendStamina(4, "Low Stamina")) return;
     if (node.drop) {
-      // Dropped items pick up immediately
-      const put = addItem(node.drop.id, node.drop.qty, true, node.drop.q || 1);
-      if (put <= 0) return pushToast("Inventory full (30/30)!");
-      node.drop.qty -= put;
-      if (node.drop.qty <= 0) node.looted = true;
-      addFloat(node.x, node.y - 26, "+" + put + " " + itemName(node.drop.id), "#7ee081");
-      renderHotbar(); syncHud();
+      startAction({
+        kind: "drop", node, key: "drop:" + node.id, keepPartial: true, noisy: false,
+        base: searchBaseFor(node), label: "Picking up " + itemName(node.drop.id) + "...",
+        x: node.x, y: node.y, maxD: 96
+      });
       return;
     }
-    const dur = searchDurationFor(node.label);
     const verb = (node.label === "Gun Safe" || node.label === "Military Footlocker") ? "Cracking " : "Searching ";
-    W.searching = { node, elapsed: 0, duration: dur, label: verb + node.label + "..." };
-    syncHud();
+    startAction({
+      kind: "search", node, key: "loot:" + node.id, keepPartial: true, noisy: true,
+      base: searchBaseFor(node), label: verb + node.label + "...",
+      x: node.x, y: node.y, maxD: node.carKind ? 118 : 96
+    });
+  }
+
+  function startPropPickup(p) {
+    if (!p || !p.o) return;
+    const o = p.o;
+    const gone = p.kind === "grass" ? o.harvested : o.taken;
+    if (gone) return;
+    if (!spendStamina(FORAGE_STAMINA, "Low Stamina")) return;
+    const label = p.kind === "rock" ? "Picking up Rock..." : p.kind === "stick" ? "Picking up Stick..." : "Gathering Fiber...";
+    startAction({
+      kind: "prop", node: { x: o.x, y: o.y, label: p.kind, prop: o, propKind: p.kind },
+      target: o, key: "prop:" + p.kind + ":" + (o.id || (o.x + "," + o.y)), keepPartial: true, noisy: false,
+      base: ACTION_CFG.times.pickupSmall, label,
+      x: o.x, y: o.y, maxD: 96
+    });
+  }
+
+  function startPackRecover() {
+    if (!W.droppedPack) return;
+    startAction({
+      kind: "pack", node: { x: W.droppedPack.x, y: W.droppedPack.y, label: "Backpack" },
+      key: "pack", keepPartial: true, noisy: true,
+      base: ACTION_CFG.times.deathPack, label: "Recovering backpack...",
+      x: W.droppedPack.x, y: W.droppedPack.y, maxD: 80
+    });
+  }
+
+  function startDoorAction(b, mode) {
+    if (!b) return;
+    const boarded = !!(b.boarded) || (!b.doorOpen && (b.doorHp || 0) > 0 && b.boarded);
+    const base = mode === "exit" ? ACTION_CFG.times.doorExit
+      : (mode === "boarded" || boarded) ? ACTION_CFG.times.doorBoarded
+      : ACTION_CFG.times.door;
+    const label = mode === "exit" ? "Leaving..."
+      : mode === "enter" ? ("Entering " + b.label + "...")
+      : mode === "boarded" ? ("Forcing " + b.label + "...")
+      : ((b.doorOpen ? "Closing " : "Opening ") + b.label + "...");
+    startAction({
+      kind: "door", node: { x: doorWorldX(b), y: poiGroundY(b), label: b.label },
+      key: "door:" + b.id + ":" + mode, keepPartial: true, noisy: mode !== "exit",
+      base, label, x: doorWorldX(b), y: W.insidePoi ? W.py : poiGroundY(b),
+      maxD: 78, doorMode: mode, doorId: b.id
+    });
   }
 
   function cancelSearch(reason) {
     if (!W || !W.searching) return;
+    const a = W.searching;
+    if (a.keepPartial && a.key && a.elapsed > 0.08 && a.elapsed < a.duration) {
+      W.actionPartial = W.actionPartial || {};
+      W.actionPartial[a.key] = { elapsed: a.elapsed, until: (W.actT || 0) + ACTION_CFG.partialKeepSec };
+    }
     W.searching = null;
     if (reason) addFloat(W.px, W.py - 56, reason, "#f87171");
     syncHud();
+  }
+
+  function updateTimedAction(dt) {
+    if (!W) return;
+    W.actT = (W.actT || 0) + dt;
+    expireActionPartials();
+    if (!W.searching) return;
+    const a = W.searching;
+    const n = a.node;
+    if (!n || (n.looted && a.kind !== "door" && a.kind !== "pack" && a.kind !== "dig" && a.kind !== "gen" && a.kind !== "crop" && a.kind !== "dew" && a.kind !== "prop")) {
+      cancelSearch("Moved away");
+      return;
+    }
+    if (a.kind === "prop" && a.target) {
+      const gone = a.node.propKind === "grass" ? a.target.harvested : a.target.taken;
+      if (gone) { cancelSearch(); return; }
+    }
+    if (Math.hypot(W.px - a.x, W.py - a.y) > (a.maxD || 96)) { cancelSearch("Moved away"); return; }
+    a.elapsed += dt;
+    a.tick = (a.tick || 0) + dt;
+    if (a.noisy) {
+      if (typeof addHeat === "function") addHeat(ACTION_CFG.searchHeatPerSec * dt);
+      else W.heat = (W.heat || 0) + ACTION_CFG.searchHeatPerSec * dt;
+    }
+    if (a.tick >= ACTION_CFG.tickSfxEvery) {
+      a.tick = 0;
+      SFX.play("loot");
+    }
+    if (a.elapsed >= a.duration) completeSearch();
+  }
+
+  function drawActionRing(ctx) {
+    if (!W || !W.searching) return;
+    const a = W.searching;
+    const pct = clamp(a.elapsed / Math.max(0.001, a.duration), 0, 1);
+    const x = (a.x != null ? a.x : W.px);
+    const y = (a.y != null ? a.y : W.py) - 54;
+    const r = 15;
+    ctx.save();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "rgba(8,10,14,0.88)";
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 3.2;
+    ctx.strokeStyle = "#2a3038";
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "#f5b335";
+    ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "rgba(10,12,16,0.72)";
+    ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "bold 8px monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(Math.max(0, a.duration - a.elapsed).toFixed(1), x, y + 0.5);
+    ctx.restore();
   }
 
   function rollLoot(label) {
@@ -4278,11 +4465,94 @@ input[type="text"], select.mc-sel {
     return out;
   }
 
+  function finishDropPickup(n) {
+    if (!n || !n.drop) return;
+    const put = addItem(n.drop.id, n.drop.qty, true, n.drop.q || 1);
+    if (put <= 0) { pushToast("Inventory full (30/30)!"); return; }
+    n.drop.qty -= put;
+    if (n.drop.qty <= 0) n.looted = true;
+    addFloat(n.x, n.y - 26, "+" + put + " " + itemName(n.drop.id), "#7ee081");
+    SFX.play("chime");
+    renderHotbar(); syncHud();
+  }
+
+  function finishPackRecover() {
+    if (!W.droppedPack) return;
+    const left = [];
+    for (const s of W.droppedPack.slots) {
+      if (!s) continue;
+      const put = addItem(s.id, s.qty, true, s.q || 1);
+      if (put < s.qty) left.push({ id: s.id, qty: s.qty - put, q: s.q || 1 });
+    }
+    if (left.length) { W.droppedPack.slots = left; pushToast("Recovered some items — bag full!"); }
+    else { W.droppedPack = null; pushToast("Recovered your dropped backpack!"); }
+    SFX.play("chime");
+    renderHotbar(); syncHud();
+  }
+
+  function finishDoorAction(a) {
+    const b = (W.buildings || []).find((x) => x.id === a.doorId) || currentInterior();
+    if (a.doorMode === "exit") { exitPoi(); SFX.play("chime"); return; }
+    if (!b) return;
+    if (a.doorMode === "enter") { enterPoi(b); SFX.play("chime"); return; }
+    if (a.doorMode === "boarded") {
+      b.boarded = false;
+      b.doorOpen = true;
+      addFloat(doorWorldX(b), poiGroundY(b) - 24, "DOOR FORCED", "#fde047");
+      SFX.play("chop");
+      syncHud();
+      return;
+    }
+    toggleBuildingDoor(b);
+    SFX.play("loot");
+  }
+
   function completeSearch() {
     if (!W || !W.searching) return;
-    if (W.searching.node && W.searching.node.dig) { W.searching = null; if (typeof completeDig === "function") completeDig(); return; }
-    if (W.searching.gen) { const node = W.searching.node; W.searching = null; if (typeof completeGenerator === "function") completeGenerator(node); return; }
-    const n = W.searching.node;
+    const a = W.searching;
+    if (a.key && W.actionPartial) delete W.actionPartial[a.key];
+    if ((a.node && a.node.dig) || a.kind === "dig") { W.searching = null; if (typeof completeDig === "function") completeDig(); return; }
+    if (a.gen || a.kind === "gen") { const node = a.node; W.searching = null; if (typeof completeGenerator === "function") completeGenerator(node); return; }
+    if (a.kind === "drop") { const n = a.node; W.searching = null; finishDropPickup(n); return; }
+    if (a.kind === "prop") {
+      const p = a.node;
+      W.searching = null;
+      if (p && p.propKind === "rock") pickupProp(p.prop, "stone", "Rock", true);
+      else if (p && p.propKind === "stick") pickupProp(p.prop, "stick", "Stick", true);
+      else if (p && p.prop) harvestGrass(p.prop, true);
+      SFX.play("chime");
+      return;
+    }
+    if (a.kind === "pack") { W.searching = null; finishPackRecover(); return; }
+    if (a.kind === "door") { W.searching = null; finishDoorAction(a); return; }
+    if (a.kind === "crop") {
+      const s = a.target;
+      W.searching = null;
+      if (s && s.ripe) {
+        const crop = s.crop;
+        giveItems([[crop, 2]], s.x, s.y);
+        if (Math.random() < 0.5) giveItems([[crop + "_seed", 1]], s.x, s.y);
+        s.crop = null; s.ripe = false; s.plantedDay = null;
+        pushToast("Harvested " + (CROP_DEFS[crop] ? CROP_DEFS[crop].name : crop) + ".");
+        SFX.play("chime");
+      }
+      renderHotbar(); syncHud();
+      return;
+    }
+    if (a.kind === "dew") {
+      const s = a.target;
+      W.searching = null;
+      if (s && (s.stored || 0) > 0) {
+        const id = s.filtered ? "boiled_water" : "dirty_water";
+        const n = s.stored; s.stored = 0;
+        giveItems([[id, n]], s.x, s.y);
+        pushToast("Collected " + n + " " + itemName(id) + ".");
+        SFX.play("chime");
+      }
+      renderHotbar(); syncHud();
+      return;
+    }
+    const n = a.node;
     W.searching = null;
     if (!n || n.looted) return;
     n.looted = true;
@@ -4505,7 +4775,7 @@ input[type="text"], select.mc-sel {
   // ---------- Combat (Fists, Melee, Bow/Arrows, Guns, Stealth 2x, Chickens, Bandits) ----------
   function performAttack() {
     if (!W || W.atkCd > 0) return;
-    if (W.searching) cancelSearch("Search canceled");
+    if (W.searching) { cancelSearch("Canceled"); return; }
     const wep = currentWeapon();
     const qMult = Q_MULT[currentWeaponQuality()] || 1;
     const stamCost = Math.max(2, Math.round((wep.stamina || 5) * (1 - skillRank("brawler") * 0.08)));
@@ -4632,24 +4902,28 @@ input[type="text"], select.mc-sel {
     return bestNode;
   }
 
+  function nearestDoorBuilding() {
+    if (!W || W.insidePoi) return null;
+    for (const b of W.buildings || []) if (nearDoor(b, 58)) return b;
+    return null;
+  }
+  function beginDoorInteract(b) {
+    if (!b) return false;
+    if (b.boarded) { startDoorAction(b, "boarded"); return true; }
+    if (!b.doorOpen) { startDoorAction(b, "open"); return true; }
+    startDoorAction(b, "enter");
+    return true;
+  }
+
   function performInteract() {
     if (!W) return;
-    if (W.searching) { cancelSearch(); return; }
+    if (W.searching) { cancelSearch("Canceled"); return; }
     // 1. Dropped pack
     if (W.droppedPack && Math.hypot(W.px - W.droppedPack.x, W.py - W.droppedPack.y) < 75) {
-      const left = [];
-      for (const s of W.droppedPack.slots) {
-        if (!s) continue;
-        const put = addItem(s.id, s.qty, true, s.q || 1);
-        if (put < s.qty) left.push({ id: s.id, qty: s.qty - put, q: s.q || 1 });
-      }
-      if (left.length) { W.droppedPack.slots = left; pushToast("Recovered some items — bag full!"); }
-      else { W.droppedPack = null; pushToast("Recovered your dropped backpack!"); }
-      renderHotbar(); return syncHud();
+      startPackRecover(); return;
     }
     const nearestLoot = nearestLootNode();
     if (nearestLoot && nearestLoot.questFetch) {
-      if (!spendStamina(4, "Low Stamina")) return;
       startSearch(nearestLoot); return;
     }
     if (nearestLoot && W.insidePoi) {
@@ -4657,21 +4931,16 @@ input[type="text"], select.mc-sel {
       const doorD = inn ? Math.abs(W.px - doorWorldX(inn)) : 999;
       const lootD = dist2(W.px, W.py, nearestLoot.x, nearestLoot.y);
       if (lootD <= 78 && (doorD > 32 || lootD + 6 < doorD)) {
-        if (!spendStamina(4, "Low Stamina")) return;
         startSearch(nearestLoot); return;
       }
     }
     // Doorway-only POI enter / exit. Interior exit is a tight 32px zone so containers stay searchable.
     if (W.insidePoi) {
       const inn = currentInterior();
-      if (inn && nearDoor(inn, 32)) { exitPoi(); return; }
+      if (inn && nearDoor(inn, 32)) { startDoorAction(inn, "exit"); return; }
     } else {
-      for (const b of W.buildings) {
-        if (nearDoor(b, 58)) {
-          if (!b.doorOpen) { toggleBuildingDoor(b); return; }
-          enterPoi(b); return;
-        }
-      }
+      const doorB = nearestDoorBuilding();
+      if (doorB) { beginDoorInteract(doorB); return; }
     }
     if (typeof tryV10Interact === "function" && tryV10Interact()) return;
     if (tryExpansionInteract()) return;
@@ -4712,7 +4981,6 @@ input[type="text"], select.mc-sel {
     if (curB && curB.kind === "trader" && Math.abs(W.px - (curB.x + curB.w / 2)) < 70) { togglePanel("trader"); return; }
     // 4. Lootable containers & cars (starts timed search!)
     if (nearestLoot) {
-      if (!spendStamina(4, "Low Stamina")) return;
       startSearch(nearestLoot); return;
     }
     // 6. Pickable rocks, sticks & grass
@@ -4729,6 +4997,7 @@ input[type="text"], select.mc-sel {
     if (phase !== "play" || !W || paused || openPanel !== "none") return;
     if (e.pointerType === "mouse" && e.button === 2) { if (buildMode) exitBuildMode(); return; }
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (W.searching) { cancelSearch("Canceled"); return; }
     const p = canvasPoint(e);
     const cam = worldCam();
     const camX = cam.x, camY = cam.y;
@@ -4765,7 +5034,7 @@ input[type="text"], select.mc-sel {
     for (const b of W.buildings) {
       const dx = b.x + b.doorOff, dy = b.y + b.h - 10;
       if (Math.abs(wx - dx) < 26 && Math.abs(wy - dy) < 24 && Math.hypot(W.px - dx, W.py - (b.y + b.h)) < 85) {
-        toggleBuildingDoor(b); return;
+        beginDoorInteract(b); return;
       }
     }
 
@@ -4795,7 +5064,7 @@ input[type="text"], select.mc-sel {
     let g = null, gd = 26;
     for (const t of W.grass) { if (t.harvested) continue; const d = Math.hypot(t.x - wx, (t.y - 8) - wy); if (d < gd) { gd = d; g = t; } }
     if (g) {
-      if (near2(W.px, W.py, g.x, g.y, 120, Y_HIT_TOL + 16)) harvestGrass(g);
+      if (near2(W.px, W.py, g.x, g.y, 120, Y_HIT_TOL + 16)) takeProp({ o: g, kind: "grass" });
       else pushToast("Walk closer to gather Plant Fiber.");
       return;
     }
@@ -9623,16 +9892,9 @@ input[type="text"], select.mc-sel {
       stEl.textContent = W.stealthState === "detected" ? "👁 DETECTED" : W.stealthState === "caution" ? "👁 CAUTION" : "👁 HIDDEN (2× SNEAK)";
     } else stEl.classList.add("hidden");
 
-    // Timed Searching Progress Bar
+    // Timed actions use the world progress ring; keep the old HUD bar hidden.
     const sBar = $("searchBar");
-    if (W.searching) {
-      sBar.style.display = "flex";
-      const pct = clamp((W.searching.elapsed / W.searching.duration) * 100, 0, 100);
-      const rem = Math.max(0, W.searching.duration - W.searching.elapsed).toFixed(1);
-      $("sbLabel").textContent = W.searching.label;
-      $("sbTime").textContent = rem + "s";
-      $("sbFill").style.width = pct + "%";
-    } else sBar.style.display = "none";
+    if (sBar) sBar.style.display = "none";
 
     // Live Build Mode HUD Pill
     const bBar = $("buildBar");
@@ -9715,7 +9977,7 @@ input[type="text"], select.mc-sel {
     let near = "";
     if (!buildMode && !W.searching) {
       const curB = buildingAt(W.px, W.py);
-      if (W.droppedPack && Math.hypot(W.px - W.droppedPack.x, W.py - W.droppedPack.y) < 75) near = "[E] Recover Dropped Pack";
+      if (W.droppedPack && Math.hypot(W.px - W.droppedPack.x, W.py - W.droppedPack.y) < 75) near = promptWithTime("[E] Recover Dropped Pack", ACTION_CFG.times.deathPack);
       if (!near) {
         for (const s of W.structures) {
           if (Math.hypot(W.px - s.x, W.py - s.y) >= 68) continue;
@@ -9726,20 +9988,26 @@ input[type="text"], select.mc-sel {
         }
       }
       const lootNear = nearestLootNode();
-      if (!near && lootNear && lootNear.questFetch) near = "[E / Click] Search " + lootNear.label;
+      if (!near && lootNear && lootNear.questFetch) near = promptWithTime("[E / Click] Search " + lootNear.label, searchBaseFor(lootNear));
       if (!near && lootNear && W.insidePoi) {
         const inn = currentInterior();
         const doorD = inn ? Math.abs(W.px - doorWorldX(inn)) : 999;
         const lootD = dist2(W.px, W.py, lootNear.x, lootNear.y);
-        if (lootD <= 78 && (doorD > 32 || lootD + 6 < doorD)) near = "[E / Click] Search " + lootNear.label;
+        if (lootD <= 78 && (doorD > 32 || lootD + 6 < doorD)) near = promptWithTime("[E / Click] " + (lootNear.drop ? "Pick up " : "Search ") + lootNear.label, searchBaseFor(lootNear));
       }
       if (!near) {
         if (W.insidePoi) {
           const inn = currentInterior();
-          if (inn && nearDoor(inn, 32)) near = "[E / Use] Exit " + inn.label;
+          if (inn && nearDoor(inn, 32)) near = promptWithTime("[E / Use] Exit " + inn.label, ACTION_CFG.times.doorExit);
         } else {
           for (const bld of W.buildings) {
-            if (nearDoor(bld, 58)) { near = "[E / Use] " + (bld.doorOpen ? "Enter " : "Open ") + bld.label; break; }
+            if (nearDoor(bld, 58)) {
+              const boarded = !!bld.boarded;
+              const verb = boarded ? "Force " : (bld.doorOpen ? "Enter " : "Open ");
+              const base = boarded ? ACTION_CFG.times.doorBoarded : ACTION_CFG.times.door;
+              near = promptWithTime("[E / Use] " + verb + bld.label, base);
+              break;
+            }
           }
         }
       }
@@ -9748,10 +10016,10 @@ input[type="text"], select.mc-sel {
         const cb = poiNear(W.px, 70);
         if (cb && isPoiClaimed(cb) && nearDoor(cb, 70)) near = "[E] Board up " + cb.label;
       }
-      if (!near && lootNear) near = "[E / Click] Search " + lootNear.label;
+      if (!near && lootNear) near = promptWithTime("[E / Click] " + (lootNear.drop ? "Pick up " : "Search ") + lootNear.label, searchBaseFor(lootNear));
       if (!near) {
         const p = nearestProp();
-        if (p) near = p.kind === "rock" ? "[Click / E] Pick up Rock" : p.kind === "stick" ? "[Click / E] Pick up Stick" : "[Click / E] Harvest Grass";
+        if (p) near = promptWithTime(p.kind === "rock" ? "[Click / E] Pick up Rock" : p.kind === "stick" ? "[Click / E] Pick up Stick" : "[Click / E] Harvest Grass", ACTION_CFG.times.pickupSmall);
       }
     }
     if (!near && typeof v10Prompt === "function") near = v10Prompt();
@@ -10302,7 +10570,7 @@ input[type="text"], select.mc-sel {
         if (z.boomT <= 0) {
           z.boomed = true; z.hp = 0;
           for (const s of W.structures) if (Math.hypot(s.x - z.x, s.y - z.y) < 90) s.hp -= 180;
-          if (Math.hypot(W.px - z.x, W.py - z.y) < 90) { W.hp -= 28; W.hitFlash = 0.3; }
+          if (Math.hypot(W.px - z.x, W.py - z.y) < 90) { W.hp -= 28; W.hitFlash = 0.3; interruptAction("Interrupted!"); }
           addFloat(z.x, z.y - 40, "BOOM!", "#fb923c"); SFX.play("gun");
         }
       }
@@ -11258,6 +11526,8 @@ input[type="text"], select.mc-sel {
     W.lowerStreetChunks = W.lowerStreetChunks || {};
     W.plane = W.plane || null;
     W.acidPuddles = W.acidPuddles || [];
+    W.actionPartial = W.actionPartial || {};
+    W.actT = W.actT || 0;
     W.decals = W.decals || [];
     for (const b of W.buildings || []) {
       if (b.tier == null) b.tier = POI_TIER[b.kind] != null ? POI_TIER[b.kind] : 1;
@@ -11711,6 +11981,7 @@ input[type="text"], select.mc-sel {
           else if (a.atkCd <= 0) {
             const dmg = Math.max(4, Math.round(10 * (1 - armorStats().armor * 0.06)));
             W.hp -= dmg; W.hitFlash = 0.18; a.atkCd = 1.1;
+            interruptAction("Interrupted!");
             addFloat(W.px, W.py - 50, "-" + dmg, "#ef4444");
             rollHitInjuries({ kind: "feral" });
           }
@@ -11722,6 +11993,7 @@ input[type="text"], select.mc-sel {
           else if (a.atkCd <= 0) {
             const dmg = Math.max(6, Math.round(24 * (1 - armorStats().armor * 0.06)));
             W.hp -= dmg; W.hitFlash = 0.22; a.atkCd = 1.35;
+            interruptAction("Interrupted!");
             addFloat(W.px, W.py - 50, "-" + dmg, "#ef4444");
             rollHitInjuries({ kind: "bear" });
           }
@@ -11797,7 +12069,7 @@ input[type="text"], select.mc-sel {
     if (!z || z.boomed) return;
     z.boomed = true; z.hp = 0;
     for (const s of W.structures) if (Math.hypot(s.x - z.x, s.y - z.y) < 80) s.hp -= 120;
-    if (Math.hypot(W.px - z.x, W.py - z.y) < 80) { W.hp -= 22; W.hitFlash = 0.3; }
+    if (Math.hypot(W.px - z.x, W.py - z.y) < 80) { W.hp -= 22; W.hitFlash = 0.3; interruptAction("Interrupted!"); }
     spawnBoom(z.x, z.y, 80);
     addFloat(z.x, z.y - 40, "COP BOOM!", "#fb923c");
     SFX.play("gun");
@@ -11825,6 +12097,7 @@ input[type="text"], select.mc-sel {
       if (z.swoopT > 0 && dd < 28 && z.atkCd <= 0) {
         const dmg = Math.max(3, Math.round(6 * (1 - armorStats().armor * 0.05)));
         W.hp -= dmg; z.atkCd = 1.1; W.hitFlash = 0.16;
+        interruptAction("Interrupted!");
         addFloat(W.px, W.py - 50, "-" + dmg, "#ef4444");
       }
       return true;
@@ -11931,8 +12204,12 @@ input[type="text"], select.mc-sel {
     const shovel = (held && held.id === "stone_shovel") || countItem("stone_shovel") > 0;
     if (!shovel) { pushToast("Need a Stone Shovel to dig."); return true; }
     if (Math.hypot(W.px - q.searchX, W.py - (q.searchY || GROUND_Y)) > (q.radius || 220) + 20) return false;
-    W.searching = { node: { x: W.px, y: W.py, label: "Dirt", dig: true }, elapsed: 0, duration: 2, label: "Digging..." };
-    syncHud();
+    startAction({
+      kind: "dig", node: { x: W.px, y: W.py, label: "Dirt", dig: true },
+      key: "dig", keepPartial: true, noisy: true,
+      base: ACTION_CFG.times.dig, label: "Digging...",
+      x: W.px, y: W.py, maxD: 48
+    });
     return true;
   }
 
@@ -11961,8 +12238,11 @@ input[type="text"], select.mc-sel {
 
   function tryRestoreGenerator(node) {
     if (!node || !node.questGen || node.powered) return false;
-    W.searching = { node, elapsed: 0, duration: 4, label: "Restarting generator...", gen: true };
-    syncHud();
+    startAction({
+      kind: "gen", node, gen: true, key: "gen:" + node.id, keepPartial: true, noisy: true,
+      base: ACTION_CFG.times.generator, label: "Restarting generator...",
+      x: node.x, y: node.y, maxD: 78
+    });
     return true;
   }
   function completeGenerator(node) {
@@ -11999,11 +12279,12 @@ input[type="text"], select.mc-sel {
       if (Math.hypot(W.px - s.x, W.py - s.y) >= 68) continue;
       if (s.kind === "farm_plot") {
         if (s.ripe) {
-          const crop = s.crop;
-          giveItems([[crop, 2]], s.x, s.y);
-          if (Math.random() < 0.5) giveItems([[crop + "_seed", 1]], s.x, s.y);
-          s.crop = null; s.ripe = false; s.plantedDay = null;
-          pushToast("Harvested " + (CROP_DEFS[crop] ? CROP_DEFS[crop].name : crop) + ".");
+          startAction({
+            kind: "crop", target: s, node: { x: s.x, y: s.y, label: "Crop" },
+            key: "crop:" + (s.id || (s.x + "," + s.y)), keepPartial: true, noisy: false,
+            base: ACTION_CFG.times.pickupHeavy, label: "Harvesting crop...",
+            x: s.x, y: s.y, maxD: 78
+          });
           return true;
         }
         const held = heldHotbarStack();
@@ -12026,10 +12307,12 @@ input[type="text"], select.mc-sel {
           return true;
         }
         if ((s.stored || 0) > 0) {
-          const id = s.filtered ? "boiled_water" : "dirty_water";
-          const n = s.stored; s.stored = 0;
-          giveItems([[id, n]], s.x, s.y);
-          pushToast("Collected " + n + " " + itemName(id) + ".");
+          startAction({
+            kind: "dew", target: s, node: { x: s.x, y: s.y, label: "Dew Collector" },
+            key: "dew:" + (s.id || (s.x + "," + s.y)), keepPartial: true, noisy: false,
+            base: ACTION_CFG.times.pickupHeavy, label: "Collecting water...",
+            x: s.x, y: s.y, maxD: 78
+          });
           return true;
         }
         pushToast("Dew Collector is empty (" + Math.round((s.dewAcc || 0) * 10) / 10 + "/6h).");
@@ -12051,15 +12334,15 @@ input[type="text"], select.mc-sel {
   function v10Prompt() {
     const q = W.quests && W.quests.active;
     if (q && q.kind === "buried" && Math.hypot(W.px - q.searchX, W.py - (q.searchY || GROUND_Y)) < (q.radius || 220) + 16) {
-      return "[E] Dig for Buried Supplies";
+      return promptWithTime("[E] Dig for Buried Supplies", ACTION_CFG.times.dig);
     }
     for (const n of W.lootNodes || []) {
-      if (n.questGen && !n.powered && W.insidePoi === n.buildingId && dist2(W.px, W.py, n.x, n.y) < 70) return "[E] Restart Generator";
+      if (n.questGen && !n.powered && W.insidePoi === n.buildingId && dist2(W.px, W.py, n.x, n.y) < 70) return promptWithTime("[E] Restart Generator", ACTION_CFG.times.generator);
     }
     for (const s of W.structures || []) {
       if (Math.hypot(W.px - s.x, W.py - s.y) >= 68) continue;
-      if (s.kind === "farm_plot") return s.ripe ? "[E] Harvest crop" : s.crop ? "[E] Growing crop" : "[E] Plant seed";
-      if (s.kind === "dew_collector") return (s.stored || 0) > 0 ? "[E] Collect water" : "[E] Dew Collector";
+      if (s.kind === "farm_plot") return s.ripe ? promptWithTime("[E] Harvest crop", ACTION_CFG.times.pickupHeavy) : s.crop ? "[E] Growing crop" : "[E] Plant seed";
+      if (s.kind === "dew_collector") return (s.stored || 0) > 0 ? promptWithTime("[E] Collect water", ACTION_CFG.times.pickupHeavy) : "[E] Dew Collector";
       if (s.kind === "cement_mixer") return "[E] Cement Mixer";
     }
     return "";
@@ -12094,12 +12377,6 @@ input[type="text"], select.mc-sel {
     }
     if (W.decals) for (let i = W.decals.length - 1; i >= 0; i--) { W.decals[i].t -= dt; if (W.decals[i].t <= 0) W.decals.splice(i, 1); }
     tickCorpses(dt);
-    if (W.searching && W.searching.node && W.searching.node.dig && W.searching.elapsed >= W.searching.duration) {
-      W.searching = null; completeDig();
-    }
-    if (W.searching && W.searching.gen && W.searching.elapsed >= W.searching.duration) {
-      const node = W.searching.node; W.searching = null; completeGenerator(node);
-    }
   }
 
   function drawWildlife(ctx, a, now) {
@@ -12405,6 +12682,7 @@ input[type="text"], select.mc-sel {
     startGame, streamChunks2D, toggleWorldMap, toggleRide, tryMineOre, SFX, awardXp, makeTraderQuest, grantQuestReward, respawnPlayer, showDeath, tryClaimAt, populateInterior, togglePanel, closePanel, saveWorld, addItem, tryPlaceStructure,
     biomeIdAtWorld, chunkKey, spendStamina, nearbyZombieCount, enterPoi, exitPoi, performInteract, performAttack, craftRecipe,
     nearestLootNode, claimPoi, nearTraderPost, bagSlotCount, totalInvSlots, stackMax, ensureInvSize, makeZombie,
+    ACTION_CFG, lootSpeedBonus, applyActionSpeed, searchBaseFor, searchDurationFor, startSearch, startAction, cancelSearch, interruptAction, startPropPickup, startPackRecover, startDoorAction, nearestProp, takeProp, updateTimedAction,
     spawnAirdrop, debugSpawnKind, showCreatureLineup, offerTraderQuests, acceptQuestOffer, addInjury, ensureV10,
     GROUND_Y, PLAY_MIN_Y, PLAY_MAX_Y, INT_MIN_Y, INT_MAX_Y, LOWER_ROAD_TOP, LOWER_ROAD_BOT, LOWER_GROUND_Y,
     get sprintToggle() { return sprintToggle; },
@@ -12474,7 +12752,10 @@ input[type="text"], select.mc-sel {
       }
       const baseSpd = W.sneaking ? SNEAK_SPD : (W.sprinting ? WALK_SPD * SPRINT_MULT : WALK_SPD);
       const spd = baseSpd * vehMult * (1 + skillRank("cardio") * 0.03) * ((typeof injuryMoveMult === "function") ? injuryMoveMult() : 1);
-      if (len > 0.05) {
+      if (W.searching && len > ACTION_CFG.moveCancel) cancelSearch("Canceled");
+      if (W.searching) {
+        walkPhase = 0;
+      } else if (len > 0.05) {
         if (mx !== 0) W.facing = mx > 0 ? 1 : -1;
         const inv = len > 1 ? 1 / len : 1;
         moveEntityAxis(W, mx * inv * spd * dt, my * inv * spd * dt, rideNow ? 16 : PLAYER_R, false);
@@ -12494,16 +12775,8 @@ input[type="text"], select.mc-sel {
         b.interiorFade = (W.insidePoi === b.id) ? 1 : 0;
       }
 
-      // Timed Search Progress Bar Update
-      if (W.searching) {
-        const n = W.searching.node;
-        const maxD = n.carKind ? 118 : 92;
-        if (!n || n.looted || Math.hypot(W.px - n.x, W.py - n.y) > maxD) cancelSearch("Moved away");
-        else {
-          W.searching.elapsed += dt;
-          if (W.searching.elapsed >= W.searching.duration) completeSearch();
-        }
-      }
+      // Timed interaction progress
+      updateTimedAction(dt);
 
       // Cooldowns & Vitals
       W.atkCd = Math.max(0, W.atkCd - dt);
@@ -12609,7 +12882,7 @@ input[type="text"], select.mc-sel {
         if (pr.enemy) {
           if (Math.hypot(pr.x - W.px, pr.y - (W.py - 28)) < 18) {
             const dmg = Math.max(4, Math.round(pr.dmg * (1 - aSt.armor * 0.06)));
-            W.hp -= dmg; W.hitFlash = 0.2; cancelSearch("Hit!");
+            W.hp -= dmg; W.hitFlash = 0.2; interruptAction("Hit!");
             addFloat(W.px, W.py - 54, "-" + dmg, "#ef4444"); hit = true;
             if (pr.acid && Math.random() < 0.2) W.infection = Math.min(100, W.infection + 6);
           }
@@ -12700,8 +12973,10 @@ input[type="text"], select.mc-sel {
         }
         const dist = Math.hypot(W.px - z.x, W.py - z.y);
         const detRange = (isBM ? 900 : (W.sneaking ? (130 - skillRank("cardio") * 8) : 340)) * (weaponHasMod("silencer_mod") ? 0.72 : 1);
+        const searchNotice = !!(W.searching && W.searching.noisy && dist < ACTION_CFG.searchNoticeRange);
         if (dist < closestDet) closestDet = dist;
-        if (dist < detRange || z.enraged) {
+        if (searchNotice) closestDet = Math.min(closestDet, 90);
+        if (dist < detRange || z.enraged || searchNotice) {
           const zSpd = (typeof zombieMoveSpeed === "function") ? zombieMoveSpeed(z, isNight, isBM) : ((z.kind === "crawler" ? 34 : z.kind === "feral" ? 112 : isNight || isBM ? 96 : 40) * (z.enraged ? 1.38 : 1));
           const tgt = (typeof hordeMoveTarget === "function") ? hordeMoveTarget(z, isBM) : { x: W.px, y: W.py };
           z.facing = tgt.x >= z.x ? 1 : -1;
@@ -12744,7 +13019,7 @@ input[type="text"], select.mc-sel {
             const raw = (z.kind === "boss" ? 34 : z.kind === "tank" ? 24 : 14) * (z.enraged ? 1.3 : 1) * (W.settings.diff || 1);
             const dmg = Math.max(4, Math.round(raw * (1 - aSt.armor * 0.065)));
             W.hp -= dmg; W.hitFlash = 0.22; z.atkCd = z.enraged ? 0.8 : 1.15;
-            cancelSearch("Interrupted!");
+            interruptAction("Interrupted!");
             if (Math.random() < 0.22 * (1 - skillRank("fortitude") * 0.1)) W.bleeding = true;
             const infAdd = z.kind === "hazmat" ? 12 : 8;
             if (Math.random() < 0.14 * (1 - skillRank("fortitude") * 0.1)) W.infection = Math.min(100, W.infection + infAdd);
@@ -12841,6 +13116,7 @@ input[type="text"], select.mc-sel {
     if (!W.lineupMode) drawList.push({ y: W.py, draw: () => drawSurvivor(ctx, W.px, W.py, W.facing, W.appearance, W.inv, W.swingAnim, W.ridingVehicle, W.hitFlash, walkPhase, currentWeapon().id, W.sneaking) });
     drawList.sort((a, b) => a.y - b.y);
     for (const d of drawList) d.draw();
+    drawActionRing(ctx);
 
     // 5. Live Grid-Snapped Build Highlight Ghost Preview!
     drawBooms(ctx);
